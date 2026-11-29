@@ -500,7 +500,10 @@
     .category-badge{display:inline-flex;align-items:center;width:max-content;margin-bottom:8px;padding:4px 8px;border:1px solid #77304b;border-radius:99px;background:#d3264f20;color:#ff9bb2;font-size:.65rem;font-weight:850;letter-spacing:.08em;text-transform:uppercase}
 
   
-    .official-links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:22px}
+    .official-selector-label{display:block;margin-top:18px;margin-bottom:7px;color:#f7dce4;font-size:.82rem;font-weight:750}
+    .official-selector{width:100%;max-width:440px;padding:12px;border:1px solid #633047;border-radius:10px;background:#10070a;color:#fff;font:inherit}
+    .official-current{min-height:1.4em;margin:12px 0 0;color:#c9aeb6;font-size:.86rem}
+    .official-links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:16px}
     .official-link{display:flex;flex-direction:column;gap:5px;padding:17px;border:1px solid #432033;border-radius:14px;background:#1b0c13;transition:border-color .2s,transform .2s}
     .official-link:hover{border-color:#a83a5a;transform:translateY(-2px)}
     .official-link strong{color:#fff;font-size:.95rem}.official-link span{color:#c9aeb6;font-size:.82rem}
@@ -545,7 +548,7 @@
           <button class="filter-chip" type="button" data-category-filter="platform" aria-pressed="false">Plataformas</button>
           <button class="filter-chip" type="button" data-category-filter="coming" aria-pressed="false">Próximamente</button>
         </div>
-        <div class="category-grid"><button class="category-tile" data-category-type="platform" id="roblox-category" type="button" aria-controls="roblox" aria-expanded="false"><span class="category-badge">Popular</span><span class="category-label">Plataforma</span><img class="roblox-category-logo" src="assets/images/robloxlogo1.png" alt="Roblox"><span id="roblox-category-hint">Ver los 22 paquetes <b>↗</b></span></button><div class="category-tile category-soon" data-category-type="coming"><span class="category-badge">Próximamente</span><span class="category-label">En desarrollo</span><strong>Más categorías pronto</strong><span>Estamos preparando novedades.</span></div></div>
+        <div class="category-grid"><button class="category-tile" data-category-type="platform" id="roblox-category" data-official-key="roblox" type="button" aria-controls="roblox" aria-expanded="false"><span class="category-badge">Popular</span><span class="category-label">Plataforma</span><img class="roblox-category-logo" src="assets/images/robloxlogo1.png" alt="Roblox"><span id="roblox-category-hint">Ver los 22 paquetes <b>↗</b></span></button><div class="category-tile category-soon" data-category-type="coming"><span class="category-badge">Próximamente</span><span class="category-label">En desarrollo</span><strong>Más categorías pronto</strong><span>Estamos preparando novedades.</span></div></div>
         <div id="roblox" hidden>
         <div class="section-head category-detail-head"><span class="kicker">Categoría</span><h2 class="roblox-detail-title"><img class="roblox-detail-logo" src="assets/images/robloxlogo1.png" alt="Roblox"></h2></div>
         <div class="catalog-toolbar">
@@ -589,14 +592,11 @@
           <article class="update-item"><strong>Registro de versiones · v6.3</strong><p>Se completó el historial del proyecto, desde v1.0 hasta v6.3, en el archivo VERSIONS.</p></article>
           <article class="update-item"><strong>Funciones y navegación · v6.1–v6.2</strong><p>Se añadieron favoritos, vistos recientemente, novedades, pantalla de carga, preguntas frecuentes, sugerencias, filtros de categorías y mejoras de navegación.</p></article>
         </section>
-        <section class="updates-section" id="info-oficial"><span class="kicker">Fuentes verificadas</span><h2>Centro de información oficial</h2><p style="color:#c9aeb6">Enlaces directos a páginas oficiales de Roblox. Al abrirlos, saldrás de Afterstore.</p>
-          <div class="official-links">
-            <a class="official-link" href="https://www.roblox.com/" target="_blank" rel="noopener noreferrer"><strong>Página principal</strong><span>Explora la plataforma oficial de Roblox.</span></a>
-            <a class="official-link" href="https://en.help.roblox.com/hc/es" target="_blank" rel="noopener noreferrer"><strong>Soporte y ayuda</strong><span>Consulta artículos y recibe asistencia.</span></a>
-            <a class="official-link" href="https://about.roblox.com/safety" target="_blank" rel="noopener noreferrer"><strong>Seguridad</strong><span>Información y recursos de seguridad.</span></a>
-            <a class="official-link" href="https://en.help.roblox.com/hc/en-us/articles/115004647846-Roblox-Terms-of-Use" target="_blank" rel="noopener noreferrer"><strong>Términos de uso</strong><span>Lee las condiciones oficiales de la plataforma.</span></a>
-            <a class="official-link" href="https://en.help.roblox.com/hc/es/articles/115004630823-Pol%C3%ADtica-de-privacidad-y-de-cookies-de-Roblox" target="_blank" rel="noopener noreferrer"><strong>Privacidad</strong><span>Consulta la política de privacidad y cookies.</span></a>
-          </div>
+        <section class="updates-section" id="info-oficial"><span class="kicker">Fuentes verificadas</span><h2>Centro de información oficial</h2><p style="color:#c9aeb6">Selecciona el juego o plataforma del catálogo para consultar sus canales oficiales. Al abrirlos, saldrás de Afterstore.</p>
+          <label class="official-selector-label" for="official-category-select">Categoría seleccionada</label>
+          <select class="official-selector" id="official-category-select"><option value="">Selecciona una categoría</option></select>
+          <p class="official-current" id="official-current" aria-live="polite">Elige una categoría para mostrar su información oficial.</p>
+          <div class="official-links" id="official-links"></div>
         </section>
         <section class="faq-section" id="preguntas-frecuentes"><span class="kicker">Ayuda</span><h2>Preguntas frecuentes</h2>
           <details class="faq-item"><summary>¿Afterstore procesa compras o pagos?</summary><p>No. El sitio es demostrativo y no procesa pagos ni solicita datos personales.</p></details>
@@ -748,6 +748,63 @@
     const categorySearch=document.getElementById('category-search');
     const categoryTiles=[...document.querySelectorAll('.category-grid > *')];
     const categoryEmpty=document.getElementById('category-empty');
+
+    // fuentes oficiales organizadas por categoría; añade aquí cada nuevo juego o plataforma.
+    const officialSources={
+      roblox:{
+        name:'Roblox',
+        links:[
+          {title:'Página principal',description:'Explora la plataforma oficial de Roblox.',url:'https://www.roblox.com/'},
+          {title:'Soporte y ayuda',description:'Consulta artículos y recibe asistencia.',url:'https://en.help.roblox.com/hc/es'},
+          {title:'Seguridad',description:'Información y recursos de seguridad.',url:'https://about.roblox.com/safety'},
+          {title:'Términos de uso',description:'Lee las condiciones oficiales de la plataforma.',url:'https://en.help.roblox.com/hc/en-us/articles/115004647846-Roblox-Terms-of-Use'},
+          {title:'Privacidad',description:'Consulta la política de privacidad y cookies.',url:'https://en.help.roblox.com/hc/es/articles/115004630823-Pol%C3%ADtica-de-privacidad-y-de-cookies-de-Roblox'}
+        ]
+      }
+    };
+    const officialSelect=document.getElementById('official-category-select');
+    const officialCurrent=document.getElementById('official-current');
+    const officialLinks=document.getElementById('official-links');
+    const officialCategoryTiles=categoryTiles.filter(tile=>tile.dataset.officialKey);
+    officialCategoryTiles.forEach(tile=>{
+      const key=tile.dataset.officialKey;
+      const source=officialSources[key];
+      const option=document.createElement('option');
+      option.value=key;
+      option.textContent=source?.name||tile.textContent.trim().replace(/\\s+/g,' ');
+      officialSelect.append(option);
+    });
+    function updateOfficialInfo(key){
+      officialSelect.value=key||'';
+      officialLinks.replaceChildren();
+      const source=officialSources[key];
+      if(!key){
+        officialCurrent.textContent='Elige una categoría para mostrar su información oficial.';
+        return;
+      }
+      if(!source||!source.links.length){
+        officialCurrent.textContent='Todavía no hay enlaces oficiales registrados para esta categoría.';
+        return;
+      }
+      officialCurrent.textContent='Información oficial de '+source.name+'.';
+      source.links.forEach(item=>{
+        const link=document.createElement('a');
+        link.className='official-link';
+        link.href=item.url;
+        link.target='_blank';
+        link.rel='noopener noreferrer';
+        const title=document.createElement('strong');
+        title.textContent=item.title;
+        const description=document.createElement('span');
+        description.textContent=item.description;
+        link.append(title,description);
+        officialLinks.append(link);
+      });
+    }
+    officialSelect.addEventListener('change',()=>updateOfficialInfo(officialSelect.value));
+    officialCategoryTiles.forEach(tile=>tile.addEventListener('click',()=>updateOfficialInfo(tile.dataset.officialKey)));
+    updateOfficialInfo('');
+
     categorySearch.addEventListener('input',()=>{
       const query=categorySearch.value.trim().toLocaleLowerCase('es');
       let matches=0;
