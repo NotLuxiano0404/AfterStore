@@ -348,6 +348,30 @@
 
     /* ajustes de navegación y botón principal */
     .hero-copy .actions{justify-content:center}
+
+    /* fondo fotográfico discreto para la portada */
+    #inicio{position:relative;isolation:isolate;overflow:hidden}
+    #inicio::before{
+      content:"";
+      position:absolute;
+      z-index:-1;
+      inset:0;
+      pointer-events:none;
+      background:
+        linear-gradient(180deg,rgba(16,7,10,.42) 0%,rgba(16,7,10,.52) 38%,rgba(16,7,10,.82) 72%,#10070a 100%),
+        url("assets/images/%20afterstorebackground1.jpeg") center 22% / cover no-repeat fixed;
+      opacity:.34;
+      -webkit-mask-image:linear-gradient(to bottom,#000 0%,#000 34%,rgba(0,0,0,.82) 57%,transparent 100%);
+      mask-image:linear-gradient(to bottom,#000 0%,#000 34%,rgba(0,0,0,.82) 57%,transparent 100%);
+    }
+    @media(max-width:760px){
+      #inicio::before{
+        background:
+          linear-gradient(180deg,rgba(16,7,10,.48) 0%,rgba(16,7,10,.62) 42%,rgba(16,7,10,.86) 76%,#10070a 100%),
+          url("assets/images/%20afterstorebackground1.jpeg") center 18% / cover no-repeat;
+        opacity:.3;
+      }
+    }
     .primary .button-arrow{display:inline-block;margin-left:9px;font-size:1.2em;line-height:1;transition:transform .2s}
     .primary:hover .button-arrow{transform:translateX(4px)}
 
