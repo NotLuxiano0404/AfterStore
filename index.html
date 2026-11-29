@@ -349,27 +349,30 @@
     /* ajustes de navegación y botón principal */
     .hero-copy .actions{justify-content:center}
 
-    /* el catálogo comparte el fondo fotográfico, integrado a su paleta */
-    .catalog-section{position:relative;isolation:isolate;overflow:hidden}
+    /* fondo del catálogo estable durante el scroll y optimizado para renderizado */
+    .catalog-section{position:relative;isolation:isolate;overflow:visible}
     .catalog-section::before{
       content:"";
-      position:absolute;
+      position:sticky;
       z-index:-1;
-      inset:0;
+      display:block;
+      top:0;
+      width:100%;
+      height:100vh;
+      margin-bottom:-100vh;
       pointer-events:none;
       background:
         linear-gradient(180deg,rgba(16,7,10,.48) 0%,rgba(16,7,10,.62) 38%,rgba(16,7,10,.84) 72%,#10070a 100%),
-        url("assets/images/%20afterstorebackground1.jpeg") center 22% / cover no-repeat fixed;
+        url("assets/images/%20afterstorebackground1.jpeg") center 22% / cover no-repeat;
       opacity:.3;
-      -webkit-mask-image:linear-gradient(to bottom,#000 0%,#000 32%,rgba(0,0,0,.82) 58%,transparent 100%);
-      mask-image:linear-gradient(to bottom,#000 0%,#000 32%,rgba(0,0,0,.82) 58%,transparent 100%);
+      transform:translateZ(0);
+      backface-visibility:hidden;
     }
     @media(max-width:760px){
       .catalog-section::before{
         background:
           linear-gradient(180deg,rgba(16,7,10,.52) 0%,rgba(16,7,10,.68) 44%,rgba(16,7,10,.88) 78%,#10070a 100%),
-          url("assets/images/%20afterstorebackground1.jpeg") center 18% / cover no-repeat fixed;
-        background-attachment:fixed;
+          url("assets/images/%20afterstorebackground1.jpeg") center 18% / cover no-repeat;
         opacity:.27;
       }
     }
