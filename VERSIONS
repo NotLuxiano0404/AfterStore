@@ -116,6 +116,8 @@ v6.5 - el centro de información oficial ahora permite seleccionar una categorí
 
 v6.6 - integración de EmailJS en el formulario de sugerencias, con envío por correo, estados de confirmación y control básico de frecuencia.
 
+v6.7 - rediseño visual de tarjetas, fondos dinámicos, microinteracciones, pantalla de carga mejorada y herramientas de accesibilidad con ajuste de texto, alto contraste y reducción de movimiento.
+
 NOTAS
 -----
 - algunas modificaciones menores y cargas de archivos se agruparon con la mejora visual o funcional correspondiente.
