@@ -4,6 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#17070c">
+  <link rel="icon" type="image/png" href="assets/images/afterstorelogo1.png">
+  <link rel="apple-touch-icon" href="assets/images/afterstorelogo1.png">
   <meta name="description" content="Afterstore: catálogo digital, novedades y atención.">
   <title>Afterstore — Tu espacio digital</title>
   <style>
@@ -290,13 +292,24 @@
       .package-tag{font-size:.53rem;padding:3px 6px}
     }
 
+  
+    /* identidad visual con el logotipo oficial de Afterstore */
+    .mark{padding:0;overflow:hidden;background:transparent;border-radius:11px;box-shadow:none}
+    .mark img{display:block;width:100%;height:100%;object-fit:contain;border-radius:inherit}
+    .bag{width:clamp(190px,24vw,270px);height:clamp(190px,24vw,270px);padding:18px;border-radius:28px;background:linear-gradient(145deg,#2b101d,#16080e);border:1px solid #a33a5b;transform:rotate(-5deg);box-shadow:0 25px 65px #21061188}
+    .bag:before,.bag:after{display:none}
+    .bag img{position:relative;z-index:1;width:100%;height:100%;object-fit:contain;border-radius:16px;filter:drop-shadow(0 8px 18px #0006)}
+    .footer-logo{display:block;width:min(190px,55vw);max-height:100px;object-fit:contain;margin:0 auto 4px}
+    .foot strong{display:none}
+    @media(max-width:760px){.bag{width:190px;height:190px;padding:14px}}
+
   </style>
 </head>
 <body>
   <header class="topbar">
     <nav class="nav wrap" aria-label="Navegación principal">
       <a class="brand" href="#inicio" aria-label="Afterstore, inicio">
-        <span class="mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 9h14l-1.2 11H6.2L5 9Z" stroke="white" stroke-width="1.8" stroke-linejoin="round"/><path d="M8.5 9V6.8a3.5 3.5 0 0 1 7 0V9" stroke="white" stroke-width="1.8" stroke-linecap="round"/></svg></span>
+        <span class="mark" aria-hidden="true"><img src="assets/images/afterstorelogo1.png" alt=""></span>
         AFTERSTORE
       </a>
       <button class="menu" id="menu" aria-expanded="false" aria-controls="links">Menú</button>
@@ -311,7 +324,7 @@
         <p class="lead">Bienvenido a Afterstore. Un espacio para descubrir productos digitales autorizados, conocer novedades y encontrar información clara antes de elegir.</p>
         <div class="actions"><a class="primary" href="#catalogo">Ver catálogo</a><a class="secondary" href="#ventajas">Conocer Afterstore</a></div>
       </div>
-      <div class="visual" aria-hidden="true"><div class="orbit"></div><div class="orb"></div><div class="bag"><svg viewBox="0 0 64 64" fill="none"><path d="M13 24h38l-3.5 30h-31L13 24Z" fill="#a91d43"/><path d="M23 24v-6a9 9 0 0 1 18 0v6" stroke="#a91d43" stroke-width="5" stroke-linecap="round"/></svg></div><span class="spark s1">✦</span><span class="spark s2">✧</span></div>
+      <div class="visual" aria-label="Logotipo de Afterstore"><div class="orbit"></div><div class="orb"></div><div class="bag"><img src="assets/images/afterstorelogo1.png" alt="Logo de Afterstore"></div><span class="spark s1" aria-hidden="true">✦</span><span class="spark s2" aria-hidden="true">✧</span></div>
     </section>
     <section id="catalogo" class="catalog-section">
       <div class="wrap">
@@ -367,7 +380,7 @@
       </section>
     </div>
   </main>
-  <footer class="bottom"><div class="wrap foot"><strong>AFTERSTORE</strong><span>Tu espacio digital · <span id="year"></span></span><span>Una tienda en construcción.</span></div></footer>
+  <footer class="bottom"><div class="wrap foot"><img class="footer-logo" src="assets/images/afterstorelogo1.png" alt="Logo de Afterstore"><span>Tu espacio digital · <span id="year"></span></span><span>Una tienda en construcción.</span></div></footer>
   <script>
     const menu=document.getElementById('menu'),links=document.getElementById('links');
     menu.addEventListener('click',()=>{const open=links.classList.toggle('open');menu.setAttribute('aria-expanded',String(open));});
