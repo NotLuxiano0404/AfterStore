@@ -1,34 +1,119 @@
 VERSIONS
 ========
 
-registro de versiones y cambios de afterstore.
+historial de versiones de afterstore.
+las versiones se presentan en orden cronológico, desde la primera publicación hasta la más reciente. las descripciones se reconstruyeron a partir del historial de cambios disponible en GitHub.
 
-[2026-11-29] - actualizacion de funcionalidades
-- se incorporo el sistema de favoritos para guardar paquetes en el dispositivo.
-- se agrego la seccion de novedades.
-- se incorporo el historial de elementos vistos recientemente.
-- se agrego una pantalla de carga con el logotipo de afterstore.
-- se mejoro la navegacion del menu, especialmente en dispositivos moviles.
-- se añadieron filtros para las categorias.
-- se agregaron las secciones de preguntas frecuentes y sugerencias.
-- se ampliaron los detalles informativos sobre afterstore y privacidad.
-- se añadieron etiquetas visuales para identificar categorias.
+v1.0 - creación inicial del repositorio y estructura base del proyecto.
 
-[2026-11-29] - mejoras de catalogo y navegacion
-- se agrego la seccion detalles al menu principal.
-- se reorganizo la navegacion para mostrar detalles antes de catalogo.
-- se ajustaron elementos visuales del catalogo y sus categorias.
+v1.1 - creación de la página principal adaptable a dispositivos móviles.
 
-[2026-11-29] - mejoras de identidad visual
-- se incorporaron fondos e imagenes de marca.
-- se ajustaron la presentacion del logotipo y las tarjetas.
-- se optimizo la presentacion del catalogo para dispositivos moviles.
+v1.2 - documentación inicial de la configuración del sitio.
 
-[2026-11-29] - version pwa
-- afterstore se preparo para instalarse como aplicacion web progresiva (pwa).
+v1.3 - corrección de la capitalización del título y su separador.
+
+v1.4 - restauración del título y del guion original.
+
+v1.5 - restauración del título original de la página.
+
+v1.6 - incorporación del catálogo demostrativo interactivo.
+
+v1.7 - mejoras de diseño adaptable del catálogo y de los iconos de Robux.
+
+v1.8 - ajustes de centrado y presentación en pantallas Android.
+
+v1.9 - corrección del desbordamiento horizontal y centrado de la portada en móviles.
+
+v2.0 - corrección de la distribución del encabezado y la navegación en móviles.
+
+v2.1 - organización de los paquetes de referencia de Robux dentro de la categoría Roblox.
+
+v2.2 - incorporación de precios demostrativos claramente identificados en el catálogo.
+
+v2.3 - reorganización del catálogo para mostrar primero las categorías.
+
+v2.4 - ajuste para abrir y cerrar la categoría Roblox al pulsarla repetidamente.
+
+v2.5 - mejora de la búsqueda para ocultar los paquetes que no coinciden.
+
+v2.6 - incorporación de etiquetas ficticias y sin precio en los detalles de paquetes.
+
+v2.7 - correcciones de textos, mayúsculas y ortografía del sitio.
+
+v2.8 - mejoras de alineación y presentación del pie de página.
+
+v2.9 - creación de la carpeta de recursos gráficos del sitio.
+
+v3.0 - incorporación y ajuste de imágenes para representar los paquetes de Robux.
+
+v3.1 - integración del logotipo de Robux en las tarjetas de paquetes.
+
+v3.2 - alineación del texto de las tarjetas de categorías a la izquierda.
+
+v3.3 - rediseño de las tarjetas de paquetes para hacerlas más compactas y rectangulares.
+
+v3.4 - incorporación del logotipo oficial de AfterStore a la identidad visual.
+
+v3.5 - eliminación del recuadro que rodeaba el logotipo principal.
+
+v3.6 - presentación del logotipo principal sin decoraciones adicionales.
+
+v3.7 - ajuste de la identidad visual para destacar el nombre AfterStore bajo el logotipo.
+
+v3.8 - unificación de la tipografía y estilización del nombre principal.
+
+v3.9 - ajustes de presentación para mostrar el catálogo al entrar y compactar la identidad visual.
+
+v4.0 - incorporación de búsqueda de categorías y navegación para regresar.
+
+v4.1 - correcciones de navegación hacia el catálogo y centrado del botón principal.
+
+v4.2 - corrección de la navegación hacia el inicio.
+
+v4.3 - destacado del acceso al catálogo y eliminación del botón Explorar.
+
+v4.4 - actualización del README con el estado actual del sitio.
+
+v4.5 - documentación de los recursos gráficos utilizados por AfterStore.
+
+v4.6 - actualización del favicon del sitio.
+
+v4.7 - incorporación de un fondo fotográfico degradado en la portada.
+
+v4.8 - incorporación de un fondo fotográfico degradado en el catálogo.
+
+v4.9 - incorporación y organización de imágenes para la categoría Roblox.
+
+v5.0 - eliminación de un archivo gráfico que ya no se necesitaba.
+
+v5.1 - integración de la imagen de fondo en la tarjeta de la categoría Roblox.
+
+v5.2 - ajuste del tamaño del logotipo de Roblox en la cabecera de los artículos.
+
+v5.3 - ajuste del tamaño y alineación del logotipo de Roblox en la categoría.
+
+v5.4 - sustitución de los títulos de la categoría Roblox por la imagen de su logotipo.
+
+v5.5 - ajuste de la presentación del fondo del catálogo.
+
+v5.6 - optimización del fondo del catálogo y del desplazamiento para mejorar el rendimiento.
+
+v5.7 - eliminación del aviso grande del catálogo y conservación de un aviso compacto.
+
+v5.8 - traslado de la información general del catálogo a una sección independiente de Detalles.
+
+v5.9 - corrección para restablecer el panel de Detalles al abrir el catálogo.
+
+v6.0 - reorganización del menú para mostrar Detalles antes que Catálogo.
+
+v6.1 - incorporación de favoritos, historial de elementos vistos recientemente, novedades, pantalla de carga, preguntas frecuentes, sugerencias y filtros de categorías.
+
+v6.2 - mejora de los accesos de navegación a Novedades y Favoritos, y ajuste de las etiquetas de categorías.
+
+v6.3 - creación del archivo VERSIONS para documentar el historial del proyecto.
 
 NOTAS
 -----
-- este archivo documenta cambios del proyecto; no representa un numero de version semantico.
-- los favoritos y el historial se almacenan localmente en el dispositivo del usuario.
-- afterstore mantiene su caracter informativo y demostrativo.
+- algunas modificaciones menores y cargas de archivos se agruparon con la mejora visual o funcional correspondiente.
+- las versiones v6.1 a v6.3 resumen cambios que se realizaron en varios commits.
+- afterstore mantiene su carácter informativo y demostrativo.
