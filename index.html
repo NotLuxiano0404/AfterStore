@@ -584,6 +584,32 @@
     .reduce-motion .app-loader{opacity:0;visibility:hidden}
     @media(max-width:600px){.accessibility-widget{right:12px;bottom:12px}.accessibility-trigger{min-width:46px;min-height:46px;padding:8px 12px}}
     @media(prefers-reduced-motion:reduce){body{animation:none!important}}
+
+    /* v6.8: catálogo dividido en páginas deslizables */
+    .catalog-pages-viewport{width:100%;overflow:hidden;position:relative;outline:none;touch-action:pan-y}
+    .catalog-pages-viewport:focus-visible{outline:2px solid #ff91aa;outline-offset:5px;border-radius:16px}
+    .catalog-pages-track{display:flex;align-items:flex-start;width:100%;transform:translate3d(0,0,0);transition:transform .48s cubic-bezier(.22,.75,.22,1);will-change:transform}
+    .catalog-page{flex:0 0 100%;width:100%;min-width:100%;box-sizing:border-box;padding:0 0 12px;min-height:240px;animation:catalog-page-enter .38s ease both}
+    .catalog-page>.wrap{width:min(var(--max),calc(100% - 48px));margin-inline:auto}
+    .catalog-page .feature-strip{margin-top:18px;margin-bottom:28px}
+    .catalog-page .updates-section,.catalog-page .faq-section,.catalog-page .suggestions-section{margin-top:18px;margin-bottom:18px}
+    .catalog-page-controls{display:flex;align-items:center;justify-content:center;gap:14px;padding:20px 12px 8px}
+    .catalog-page-arrow{width:42px;height:42px;display:grid;place-items:center;border:1px solid #633047;border-radius:50%;background:#21101a;color:#fff;font-size:1.2rem;cursor:pointer;transition:background .2s,border-color .2s,transform .2s}
+    .catalog-page-arrow:hover:not(:disabled){background:#5a1832;border-color:#ff91aa;transform:scale(1.06)}
+    .catalog-page-arrow:disabled{opacity:.3;cursor:not-allowed}
+    .catalog-page-dots{display:flex;align-items:center;justify-content:center;gap:9px;min-height:36px}
+    .catalog-page-dot{width:9px;height:9px;padding:0;border:0;border-radius:99px;background:#754054;cursor:pointer;transition:width .32s ease,background .32s ease,transform .32s ease}
+    .catalog-page-dot[aria-current="page"]{width:27px;background:#ff7898;box-shadow:0 0 14px #ff789866}
+    .catalog-page-dot:active{transform:scale(.88)}
+    .catalog-page-status{min-width:38px;color:#c9aeb6;font-size:.76rem;font-variant-numeric:tabular-nums}
+    @keyframes catalog-page-enter{from{opacity:.72}to{opacity:1}}
+    @media(max-width:600px){
+      .catalog-page>.wrap{width:calc(100% - 24px)}
+      .catalog-page-controls{gap:10px;padding-top:14px}
+      .catalog-page-arrow{width:38px;height:38px}
+      .catalog-page-dots{gap:7px}
+    }
+    @media(prefers-reduced-motion:reduce){.catalog-pages-track{transition:none!important}.catalog-page{animation:none!important}.catalog-page-dot,.catalog-page-arrow{transition:none!important}}
   </style>
 </head>
 <body>
@@ -613,6 +639,9 @@
       <button class="catalog-back" id="catalog-back" type="button" aria-label="Volver a la introducción"><span aria-hidden="true">←</span> Volver</button>
       <div class="catalog-brand"><img src="assets/images/afterstorelogo1.png" alt=""><span class="hero-brand">AFTERSTORE</span></div>
       <div class="category-search-wrap"><label class="category-search" for="category-search"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8" stroke="currentColor" stroke-width="1.8"/><path d="m16 16 4.5 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><input id="category-search" type="search" placeholder="Buscar categorías..." autocomplete="off"></label><p id="category-empty" hidden>No se encontraron categorías.</p></div>
+      <div class="catalog-pages-viewport" id="catalog-pages-viewport" tabindex="0" aria-label="Páginas del catálogo. Usa las flechas izquierda y derecha para cambiar de página.">
+        <div class="catalog-pages-track" id="catalog-pages-track">
+          <section class="catalog-page" aria-label="Página 1: catálogo">
       <div class="wrap">
         <div class="section-head"><span class="kicker">Catálogo</span><h2>Explora el <span class="catalog-gradient">catálogo.</span></h2><p>Descubre nuestras categorías y consulta las opciones disponibles.</p></div>
         <div class="filter-row" aria-label="Filtrar categorías">
@@ -654,11 +683,15 @@
         </div>
         <div class="empty-state" id="empty-state" hidden>No encontramos paquetes con esa búsqueda. Prueba con otra cantidad.</div>
         </div>
+          </section>
+          <section class="catalog-page" aria-label="Página 2: tu espacio">
         <div class="feature-strip" aria-label="Actividad personal">
           <section class="feature-panel" id="favoritos"><h3>Mis favoritos</h3><ul class="feature-list" id="favorite-list"><li>Aún no guardas elementos.</li></ul></section>
           <section class="feature-panel" id="vistos-recientemente"><h3>Vistos recientemente</h3><ul class="feature-list" id="recent-list"><li>Los elementos que abras aparecerán aquí.</li></ul></section>
           <section class="feature-panel"><h3>Tu espacio</h3><p>Guarda referencias y vuelve rápidamente a lo que ya consultaste. Esta información se conserva solo en este dispositivo.</p><div class="feature-actions"><button class="feature-action" type="button" id="clear-recent">Limpiar vistos</button></div></section>
         </div>
+          </section>
+          <section class="catalog-page" aria-label="Página 3: novedades e información oficial">
         <section class="updates-section" id="novedades"><span class="kicker">Lo último · versión actual</span><h2>Novedades de Afterstore</h2>
           <article class="update-item"><strong>AfterStore v6.4 <span class="current-version">· versión actual</span></strong><p>Se incorporó un centro de información oficial de Roblox y un sistema local para copiar reportes de errores desde las fichas del catálogo. Los reportes no se envían a ningún servidor.</p></article>
           <article class="update-item"><strong>Registro de versiones · v6.3</strong><p>Se completó el historial del proyecto, desde v1.0 hasta v6.3, en el archivo VERSIONS.</p></article>
@@ -670,6 +703,8 @@
           <p class="official-current" id="official-current" aria-live="polite">Elige una categoría para mostrar su información oficial.</p>
           <div class="official-links" id="official-links"></div>
         </section>
+          </section>
+          <section class="catalog-page" aria-label="Página 4: ayuda y sugerencias">
         <section class="faq-section" id="preguntas-frecuentes"><span class="kicker">Ayuda</span><h2>Preguntas frecuentes</h2>
           <details class="faq-item"><summary>¿Afterstore procesa compras o pagos?</summary><p>No. El sitio es demostrativo y no procesa pagos ni solicita datos personales.</p></details>
           <details class="faq-item"><summary>¿Qué significa guardar un favorito?</summary><p>Guarda una ficha en este dispositivo para que puedas encontrarla más fácilmente. No realiza ninguna compra.</p></details>
@@ -679,6 +714,14 @@
         <section class="suggestions-section" id="sugerencias"><span class="kicker">Tu opinión</span><h2>Enviar una sugerencia</h2><p style="color:#c9aeb6;font-size:.88rem">Escribe una idea para mejorar Afterstore. Se enviará por correo para revisar tu sugerencia. No incluyas contraseñas, datos personales ni información privada.</p>
           <form class="suggestion-form" id="suggestion-form"><textarea id="suggestion-text" name="suggestion" maxlength="500" placeholder="¿Qué te gustaría ver en Afterstore?" required></textarea><div class="feature-actions"><button class="feature-action" id="suggestion-submit" type="submit">Enviar sugerencia</button></div><div class="suggestion-status" id="suggestion-status" role="status" aria-live="polite"></div></form>
         </section>
+          </section>
+        </div>
+      </div>
+      <div class="catalog-page-controls" aria-label="Controles de páginas">
+        <button type="button" class="catalog-page-arrow" id="catalog-page-prev" aria-label="Página anterior" disabled>←</button>
+        <div class="catalog-page-dots" id="catalog-page-dots" role="group" aria-label="Seleccionar página"></div>
+        <button type="button" class="catalog-page-arrow" id="catalog-page-next" aria-label="Página siguiente">→</button>
+        <span class="catalog-page-status" id="catalog-page-status" aria-live="polite">1 de 4</span>
       </div>
       <section class="details-panel" id="detalles" hidden aria-labelledby="details-title">
         <div class="details-inner">
@@ -834,6 +877,60 @@
     menu.addEventListener('click',()=>{const open=links.classList.toggle('open');menu.setAttribute('aria-expanded',String(open));});
     links.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{links.classList.remove('open');menu.setAttribute('aria-expanded','false');}));
     document.getElementById('year').textContent=new Date().getFullYear();
+
+    // navegación por páginas del catálogo: gesto táctil, ratón, teclado y puntos
+    const catalogViewport=document.getElementById('catalog-pages-viewport');
+    const catalogTrack=document.getElementById('catalog-pages-track');
+    const catalogPages=[...catalogTrack.querySelectorAll('.catalog-page')];
+    const catalogDots=document.getElementById('catalog-page-dots');
+    const catalogPrev=document.getElementById('catalog-page-prev');
+    const catalogNext=document.getElementById('catalog-page-next');
+    const catalogPageStatus=document.getElementById('catalog-page-status');
+    let activeCatalogPage=0;
+    let swipeStart=null;
+    catalogPages.forEach((page,index)=>{
+      const dot=document.createElement('button');
+      dot.type='button';dot.className='catalog-page-dot';
+      dot.setAttribute('aria-label','Ir a la página '+(index+1));
+      dot.addEventListener('click',()=>goToCatalogPage(index));
+      catalogDots.append(dot);
+    });
+    const catalogDotButtons=[...catalogDots.querySelectorAll('button')];
+    function goToCatalogPage(index){
+      activeCatalogPage=Math.max(0,Math.min(catalogPages.length-1,index));
+      catalogTrack.style.transform='translate3d(-'+(activeCatalogPage*100)+'%,0,0)';
+      catalogDotButtons.forEach((dot,i)=>{
+        if(i===activeCatalogPage)dot.setAttribute('aria-current','page');
+        else dot.removeAttribute('aria-current');
+      });
+      catalogPrev.disabled=activeCatalogPage===0;
+      catalogNext.disabled=activeCatalogPage===catalogPages.length-1;
+      catalogPageStatus.textContent=(activeCatalogPage+1)+' de '+catalogPages.length;
+      catalogPages.forEach((page,i)=>page.setAttribute('aria-hidden',String(i!==activeCatalogPage)));
+    }
+    catalogPrev.addEventListener('click',()=>goToCatalogPage(activeCatalogPage-1));
+    catalogNext.addEventListener('click',()=>goToCatalogPage(activeCatalogPage+1));
+    catalogViewport.addEventListener('keydown',event=>{
+      if(event.key==='ArrowRight'){event.preventDefault();goToCatalogPage(activeCatalogPage+1);}
+      if(event.key==='ArrowLeft'){event.preventDefault();goToCatalogPage(activeCatalogPage-1);}
+      if(event.key==='Home'){event.preventDefault();goToCatalogPage(0);}
+      if(event.key==='End'){event.preventDefault();goToCatalogPage(catalogPages.length-1);}
+    });
+    catalogViewport.addEventListener('pointerdown',event=>{
+      if(event.pointerType==='mouse'&&event.button!==0)return;
+      swipeStart={x:event.clientX,y:event.clientY,id:event.pointerId};
+    });
+    catalogViewport.addEventListener('pointerup',event=>{
+      if(!swipeStart||swipeStart.id!==event.pointerId)return;
+      const dx=event.clientX-swipeStart.x,dy=event.clientY-swipeStart.y;
+      swipeStart=null;
+      if(Math.abs(dx)>55&&Math.abs(dx)>Math.abs(dy)*1.25){
+        goToCatalogPage(activeCatalogPage+(dx<0?1:-1));
+      }
+    });
+    catalogViewport.addEventListener('pointercancel',()=>{swipeStart=null;});
+    goToCatalogPage(0);
+
     const intro=document.getElementById('inicio');
     const catalog=document.getElementById('catalogo');
     function showCatalog(){
@@ -891,7 +988,10 @@
         detailsPanel.hidden=true;
         robloxPanel.hidden=true;
         categoryLink.setAttribute('aria-expanded','false');
-        const target=document.querySelector(link.getAttribute('href'));
+        const href=link.getAttribute('href');
+        if(href==='#favoritos')goToCatalogPage(1);
+        else if(href==='#novedades'||href==='#info-oficial')goToCatalogPage(2);
+        const target=document.querySelector(href);
         if(target)target.scrollIntoView({behavior:'smooth',block:'center'});
       });
     });
