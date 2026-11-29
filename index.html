@@ -588,7 +588,10 @@
     /* v6.8: catálogo dividido en páginas deslizables */
     .catalog-pages-viewport{width:100%;overflow:hidden;position:relative;outline:none;touch-action:pan-y}
     .catalog-pages-viewport:focus-visible{outline:2px solid #ff91aa;outline-offset:5px;border-radius:16px}
-    .catalog-pages-track{display:flex;align-items:flex-start;width:100%;transform:translate3d(0,0,0);transition:transform .48s cubic-bezier(.22,.75,.22,1);will-change:transform}
+    .catalog-pages-track{display:flex;align-items:stretch;width:100%;transform:translate3d(0,0,0);transition:transform .48s cubic-bezier(.22,.75,.22,1);will-change:transform}
+    .catalog-page{height:var(--catalog-pages-height,auto);min-height:var(--catalog-pages-height,240px);overflow:visible}
+    #roblox{width:min(var(--max),calc(100% - 48px));margin:26px auto 0;scroll-margin-top:100px}
+    @media(max-width:600px){#roblox{width:calc(100% - 24px);margin-top:20px}}
     .catalog-page{flex:0 0 100%;width:100%;min-width:100%;box-sizing:border-box;padding:0 0 12px;min-height:240px;animation:catalog-page-enter .38s ease both}
     .catalog-page>.wrap{width:min(var(--max),calc(100% - 48px));margin-inline:auto}
     .catalog-page .feature-strip{margin-top:18px;margin-bottom:28px}
@@ -693,7 +696,7 @@
           </section>
           <section class="catalog-page" aria-label="Página 3: novedades e información oficial">
         <section class="updates-section" id="novedades"><span class="kicker">Lo último · versión actual</span><h2>Novedades de Afterstore</h2>
-          <article class="update-item"><strong>AfterStore v6.8 <span class="current-version">· versión actual</span></strong><p>El catálogo ahora se organiza en cuatro páginas deslizables: catálogo, tu espacio, novedades e información oficial, y sugerencias. Incluye puntos animados, controles de navegación y compatibilidad con teclado.</p></article>
+          <article class="update-item"><strong>AfterStore v6.9 <span class="current-version">· versión actual</span></strong><p>Las cuatro páginas del carrusel mantienen la misma altura. Los artículos de una categoría seleccionada aparecen debajo de los controles y permanecen visibles al cambiar de página.</p></article>
           <article class="update-item"><strong>AfterStore v6.7</strong><p>Rediseño visual, fondos dinámicos, microinteracciones, pantalla de carga mejorada y herramientas de accesibilidad.</p></article>
           <article class="update-item"><strong>AfterStore v6.4–v6.6</strong><p>Centro de información oficial por categoría e integración del formulario de sugerencias mediante EmailJS.</p></article>
           <article class="update-item"><strong>Registro de versiones · v6.3</strong><p>Se completó el historial del proyecto, desde v1.0 hasta v6.3, en el archivo VERSIONS.</p></article>
@@ -884,6 +887,14 @@
     const catalogViewport=document.getElementById('catalog-pages-viewport');
     const catalogTrack=document.getElementById('catalog-pages-track');
     const catalogPages=[...catalogTrack.querySelectorAll('.catalog-page')];
+    function equalizeCatalogPages(){
+      catalogPages.forEach(page=>page.style.height='auto');
+      const height=Math.max(240,...catalogPages.map(page=>page.scrollHeight));
+      catalogViewport.style.setProperty('--catalog-pages-height',height+'px');
+      catalogPages.forEach(page=>page.style.height=height+'px');
+    }
+    window.addEventListener('resize',equalizeCatalogPages);
+    if(document.fonts?.ready)document.fonts.ready.then(equalizeCatalogPages);
     const catalogDots=document.getElementById('catalog-page-dots');
     const catalogPrev=document.getElementById('catalog-page-prev');
     const catalogNext=document.getElementById('catalog-page-next');
@@ -1083,6 +1094,10 @@
 
     const categoryLink=document.getElementById('roblox-category');
     const robloxPanel=document.getElementById('roblox');
+    // los artículos permanecen debajo del carrusel, fuera de las páginas deslizables.
+    document.querySelector('.catalog-page-controls').after(robloxPanel);
+    equalizeCatalogPages();
+    document.querySelectorAll('.faq-item').forEach(item=>item.addEventListener('toggle',equalizeCatalogPages));
     const categoryHint=document.getElementById('roblox-category-hint');
     categoryLink.addEventListener('click',()=>{
       const opening=robloxPanel.hidden;
