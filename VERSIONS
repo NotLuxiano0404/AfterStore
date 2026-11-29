@@ -122,6 +122,8 @@ v6.8 - reorganización del catálogo en cuatro páginas deslizables con gestos t
 
 v6.9 - igualación de altura de las cuatro páginas deslizables y traslado de los artículos de categoría debajo del carrusel para mantenerlos visibles al navegar entre páginas.
 
+v6.10 - traslado de Novedades y Preguntas frecuentes al panel de Detalles accesible desde el menú; indicadores de navegación fijos bajo las categorías y slides adaptados a la altura de la primera página.
+
 NOTAS
 -----
 - algunas modificaciones menores y cargas de archivos se agruparon con la mejora visual o funcional correspondiente.
