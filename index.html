@@ -443,7 +443,17 @@
     .foot span:last-child{font-size:.7rem}
 
 
-    .catalog-disclaimer{max-width:900px;margin:18px auto 0;padding:0 8px;color:#9f8790;text-align:center;font-size:.72rem;line-height:1.5}
+
+  
+    .details-panel{padding:28px 24px 64px;background:linear-gradient(180deg,transparent,#17090f55)}
+    .details-inner{width:min(900px,100%);margin:0 auto;padding:28px;border:1px solid #452033;border-radius:18px;background:#190b12}
+    .details-inner>.kicker{display:block;text-align:center}
+    .details-inner>h2{text-align:center;margin:8px 0 22px}
+    .details-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+    .details-card{padding:18px;border:1px solid #392031;border-radius:12px;background:#21101a}
+    .details-card h3{margin:0 0 7px;color:#ff91aa;font-size:.9rem;text-transform:uppercase;letter-spacing:.06em}
+    .details-card p{margin:0;color:#c9aeb6;font-size:.86rem;line-height:1.65}
+    @media(max-width:600px){.details-panel{padding:18px 14px 44px}.details-inner{padding:20px 15px}.details-grid{grid-template-columns:1fr}}
 
   </style>
 </head>
@@ -455,7 +465,7 @@
         AFTERSTORE
       </a>
       <button class="menu" id="menu" aria-expanded="false" aria-controls="links">Menú</button>
-      <div class="links" id="links"><a href="#inicio">Inicio</a><a class="nav-cta" href="#catalogo">Catálogo</a></div>
+      <div class="links" id="links"><a href="#inicio">Inicio</a><a class="nav-cta" href="#catalogo">Catálogo</a><a href="#detalles">DETALLES</a></div>
     </nav>
   </header>
   <main>
@@ -476,7 +486,7 @@
         <div class="section-head"><span class="kicker">Catálogo</span><h2>Explora el <span class="catalog-gradient">catálogo.</span></h2><p>Descubre nuestras categorías y consulta las opciones disponibles.</p></div>
         <div class="category-grid"><button class="category-tile" id="roblox-category" type="button" aria-controls="roblox" aria-expanded="false"><span class="category-label">Categoría</span><img class="roblox-category-logo" src="assets/images/robloxlogo1.png" alt="Roblox"><span id="roblox-category-hint">Ver los 22 paquetes <b>↗</b></span></button><div class="category-tile category-soon"><span class="category-label">Próximamente</span><strong>Más categorías pronto</strong><span>Estamos preparando novedades.</span></div></div>
         <div id="roblox" hidden>
-        <div class="section-head category-detail-head"><span class="kicker">Categoría</span><h2 class="roblox-detail-title"><img class="roblox-detail-logo" src="assets/images/robloxlogo1.png" alt="Roblox"></h2><p>Consulta las cantidades de referencia en esta sección demostrativa.</p></div>
+        <div class="section-head category-detail-head"><span class="kicker">Categoría</span><h2 class="roblox-detail-title"><img class="roblox-detail-logo" src="assets/images/robloxlogo1.png" alt="Roblox"></h2></div>
         <div class="catalog-toolbar">
           <label class="searchbox" for="package-search"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8" stroke="currentColor" stroke-width="1.8"/><path d="m16 16 4.5 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><input id="package-search" type="search" placeholder="Buscar por cantidad... Ej.: 500" autocomplete="off"><kbd>/</kbd></label>
           <div class="suggest-area"><div class="suggest-label"><span>Tendencias para ti</span><span class="live-dot"></span></div><div class="suggestions" id="suggestions" aria-label="Sugerencias principales"></div></div>
@@ -507,9 +517,20 @@
           <button class="package-card" data-amount="7500" type="button"><span class="package-tag">Máximo</span><span class="package-icon" aria-hidden="true"><img src="assets/images/robuxlogo1.png" alt=""></span><strong>7.500 Robux</strong><span class="package-sub">Paquete de referencia</span><span class="package-action">Ver detalles <b>↗</b></span></button>
         </div>
         <div class="empty-state" id="empty-state" hidden>No encontramos paquetes con esa búsqueda. Prueba con otra cantidad.</div>
-        <p class="catalog-disclaimer">cantidades de referencia · demostración sin compras ni pagos. los productos de terceros deben adquirirse únicamente por canales oficiales autorizados.</p>
         </div>
       </div>
+      <section class="details-panel" id="detalles" hidden aria-labelledby="details-title">
+        <div class="details-inner">
+          <span class="kicker">información de afterstore</span>
+          <h2 id="details-title">detalles.</h2>
+          <div class="details-grid">
+            <article class="details-card"><h3>sobre afterstore</h3><p>afterstore es un espacio digital en construcción, pensado para presentar categorías, referencias y novedades de forma clara y sencilla.</p></article>
+            <article class="details-card"><h3>catálogo demostrativo</h3><p>las cantidades que aparecen en las tarjetas son referencias visuales. no representan inventario, disponibilidad ni una oferta de compra.</p></article>
+            <article class="details-card"><h3>compras y pagos</h3><p>esta página no vende productos, no procesa pagos ni solicita datos personales. las opciones de compra deben consultarse directamente en los canales oficiales autorizados de cada plataforma.</p></article>
+            <article class="details-card"><h3>novedades</h3><p>afterstore continúa en desarrollo. nuevas categorías y mejoras de presentación podrán incorporarse más adelante.</p></article>
+          </div>
+        </div>
+      </section>
     </section>
     <div class="modal-backdrop" id="package-modal" hidden>
       <section class="package-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
@@ -560,6 +581,22 @@
         event.preventDefault();
         showCatalog();
       });
+    });
+
+    const detailsPanel=document.getElementById('detalles');
+    links.querySelectorAll('a[href="#detalles"]').forEach(link=>{
+      link.addEventListener('click',event=>{
+        event.preventDefault();
+        showCatalog();
+        document.getElementById('roblox').hidden=true;
+        document.getElementById('roblox-category').setAttribute('aria-expanded','false');
+        detailsPanel.hidden=false;
+        history.replaceState(null,'','#detalles');
+        detailsPanel.scrollIntoView({behavior:'smooth',block:'start'});
+      });
+    });
+    document.getElementById('catalog-back').addEventListener('click',()=>{
+      detailsPanel.hidden=true;
     });
 
 
