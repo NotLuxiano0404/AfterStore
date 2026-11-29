@@ -399,7 +399,16 @@
     .primary .button-arrow{display:inline-block;margin-left:9px;font-size:1.2em;line-height:1;transition:transform .2s}
     .primary:hover .button-arrow{transform:translateX(4px)}
 
-  </style>
+  
+    /* logotipo de roblox en las dos cabeceras de categoría */
+    .roblox-category-logo{display:block;width:min(190px,70%);height:58px;object-fit:contain;object-position:left center;filter:drop-shadow(0 5px 12px #0005)}
+    .roblox-detail-title{display:flex;justify-content:center;align-items:center;margin:12px 0 14px}
+    .roblox-detail-logo{display:block;width:min(230px,62vw);height:76px;object-fit:contain;filter:drop-shadow(0 6px 16px #0006)}
+    @media(max-width:600px){
+      .roblox-category-logo{width:min(170px,75%);height:50px;object-position:center}
+      .roblox-detail-logo{width:min(205px,70vw);height:66px}
+    }
+</style>
 </head>
 <body>
   <header class="topbar">
@@ -428,9 +437,9 @@
       <div class="category-search-wrap"><label class="category-search" for="category-search"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8" stroke="currentColor" stroke-width="1.8"/><path d="m16 16 4.5 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><input id="category-search" type="search" placeholder="Buscar categorías..." autocomplete="off"></label><p id="category-empty" hidden>No se encontraron categorías.</p></div>
       <div class="wrap">
         <div class="section-head"><span class="kicker">Catálogo</span><h2>Explora el <span class="catalog-gradient">catálogo.</span></h2><p>Descubre nuestras categorías y consulta las opciones disponibles.</p></div>
-        <div class="category-grid"><button class="category-tile" id="roblox-category" type="button" aria-controls="roblox" aria-expanded="false"><span class="category-label">Categoría</span><strong>Roblox</strong><span id="roblox-category-hint">Ver los 22 paquetes <b>↗</b></span></button><div class="category-tile category-soon"><span class="category-label">Próximamente</span><strong>Más categorías pronto</strong><span>Estamos preparando novedades.</span></div></div>
+        <div class="category-grid"><button class="category-tile" id="roblox-category" type="button" aria-controls="roblox" aria-expanded="false"><span class="category-label">Categoría</span><img class="roblox-category-logo" src="assets/images/robloxlogo1.png" alt="Roblox"><span id="roblox-category-hint">Ver los 22 paquetes <b>↗</b></span></button><div class="category-tile category-soon"><span class="category-label">Próximamente</span><strong>Más categorías pronto</strong><span>Estamos preparando novedades.</span></div></div>
         <div id="roblox" hidden>
-        <div class="section-head category-detail-head"><span class="kicker">Categoría</span><h2><span class="catalog-gradient">Roblox.</span></h2><p>Consulta las cantidades de referencia en esta sección demostrativa.</p></div>
+        <div class="section-head category-detail-head"><span class="kicker">Categoría</span><h2 class="roblox-detail-title"><img class="roblox-detail-logo" src="assets/images/robloxlogo1.png" alt="Roblox"></h2><p>Consulta las cantidades de referencia en esta sección demostrativa.</p></div>
         <div class="catalog-toolbar">
           <label class="searchbox" for="package-search"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8" stroke="currentColor" stroke-width="1.8"/><path d="m16 16 4.5 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><input id="package-search" type="search" placeholder="Buscar por cantidad... Ej.: 500" autocomplete="off"><kbd>/</kbd></label>
           <div class="suggest-area"><div class="suggest-label"><span>Tendencias para ti</span><span class="live-dot"></span></div><div class="suggestions" id="suggestions" aria-label="Sugerencias principales"></div></div>
