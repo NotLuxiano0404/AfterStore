@@ -310,6 +310,11 @@
     .hero-logo{display:block;width:min(100%,340px);height:auto;max-height:340px;object-fit:contain;background:transparent;border:0;border-radius:0;box-shadow:none;filter:none}
     @media(max-width:760px){.visual{min-height:0;height:auto;padding:0}.hero-logo{width:min(76vw,250px);max-height:250px}}
 
+  
+    /* nombre de marca destacado bajo el logotipo */
+    .hero-brand{display:block;width:max-content;max-width:100%;margin:0 auto 18px;padding:0;border:0;border-radius:0;background:transparent;color:#fff;font-size:clamp(2rem,5vw,3.25rem);font-weight:1000;letter-spacing:.16em;line-height:1.05;text-transform:uppercase;background-image:linear-gradient(100deg,#fff 0%,#ffb8c8 18%,#ff315f 38%,#fff 52%,#d80b3e 72%,#fff 100%);background-size:220% auto;background-clip:text;-webkit-background-clip:text;-webkit-text-fill-color:transparent;text-shadow:0 0 22px #ed174955;filter:drop-shadow(0 3px 8px #a8003455)}
+    @media(max-width:760px){.hero-brand{font-size:clamp(2rem,9vw,2.8rem);letter-spacing:.13em;margin-bottom:14px}}
+
   </style>
 </head>
 <body>
@@ -326,7 +331,7 @@
   <main>
     <section class="hero wrap" id="inicio">
       <div class="hero-copy">
-        <span class="eyebrow">Tu espacio digital</span>
+        <span class="hero-brand">AFTERSTORE</span>
         <h1>Lo digital, <span>más simple.</span></h1>
         <p class="lead">Bienvenido a Afterstore. Un espacio para descubrir productos digitales autorizados, conocer novedades y encontrar información clara antes de elegir.</p>
         <div class="actions"><a class="primary" href="#catalogo">Ver catálogo</a><a class="secondary" href="#ventajas">Conocer Afterstore</a></div>
