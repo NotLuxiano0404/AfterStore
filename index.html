@@ -513,21 +513,93 @@
     .report-box textarea{min-height:90px;resize:vertical;font-size:.8rem}
     .report-box p{margin:0;font-size:.76rem;color:#c9aeb6}
     @media(max-width:600px){.official-links{grid-template-columns:1fr}}
+
+    /* v6.7: acabado visual, movimiento ambiental y accesibilidad */
+    :root{--access-font-scale:1}
+    html{font-size:calc(16px * var(--access-font-scale))}
+    body{
+      background-image:radial-gradient(ellipse at 12% 18%,#421027 0,transparent 34%),radial-gradient(ellipse at 88% 12%,#2c1027 0,transparent 32%),linear-gradient(135deg,#10070a,#180812 48%,#10070a);
+      background-size:160% 160%;
+      animation:afterstore-ambient 24s ease-in-out infinite alternate;
+    }
+    @keyframes afterstore-ambient{0%{background-position:0% 0%}100%{background-position:100% 100%}}
+    .card,.category-tile,.package-card,.feature-panel,.updates-section,.faq-section,.suggestions-section,.details-card{
+      transition:transform .24s ease,border-color .24s ease,box-shadow .24s ease,background-color .24s ease;
+    }
+    .card:hover,.category-tile:hover,.feature-panel:hover,.details-card:hover{
+      transform:translateY(-4px);border-color:#9d3858;box-shadow:0 16px 34px #0005,0 0 22px #d3264f12;
+    }
+    .package-card{
+      background:linear-gradient(145deg,#29101d 0%,#1b0c13 58%,#14080e 100%);
+      box-shadow:0 8px 22px #0003,inset 0 1px #ffffff08;
+    }
+    .package-card:after{
+      content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;
+      background:linear-gradient(115deg,transparent 20%,#ffffff08 48%,transparent 72%);
+      opacity:0;transform:translateX(-18%);transition:opacity .25s,transform .35s;
+    }
+    .package-card:hover:after,.package-card:focus-visible:after{opacity:1;transform:translateX(18%)}
+    .package-card:hover{transform:translateY(-5px) scale(1.012);box-shadow:0 18px 32px #0006,0 0 25px #d3264f20}
+    .primary,.nav-cta,.secondary,.suggestion,.feature-action,.favorite-action,.filter-chip,.official-link,.modal-close{
+      transition:transform .2s ease,background-color .2s ease,border-color .2s ease,box-shadow .2s ease;
+    }
+    button:active,.primary:active,.nav-cta:active,.secondary:active{transform:scale(.97)}
+    a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,summary:focus-visible,[tabindex]:focus-visible{
+      outline:3px solid #ff9bb2!important;outline-offset:3px!important;
+    }
+    .skip-link{
+      position:fixed;top:10px;left:10px;z-index:1200;padding:11px 15px;border-radius:10px;
+      background:#fff;color:#180812;font-weight:800;transform:translateY(-160%);transition:transform .2s;
+    }
+    .skip-link:focus{transform:translateY(0)}
+    .accessibility-widget{position:fixed;right:18px;bottom:18px;z-index:80;display:grid;justify-items:end;gap:10px}
+    .accessibility-trigger{
+      min-width:50px;min-height:50px;padding:10px 15px;border:1px solid #ff91aa;border-radius:999px;
+      background:linear-gradient(135deg,#d3264f,#74132f);color:#fff;font:inherit;font-weight:800;
+      box-shadow:0 8px 25px #0007;cursor:pointer
+    }
+    .accessibility-panel{
+      width:min(310px,calc(100vw - 36px));padding:17px;border:1px solid #80405a;border-radius:17px;
+      background:#180a12f5;box-shadow:0 18px 50px #0009;backdrop-filter:blur(14px)
+    }
+    .accessibility-panel[hidden]{display:none}
+    .accessibility-panel h2{font-size:1.05rem;margin:0 0 5px}
+    .accessibility-panel p{margin:0 0 12px;color:#d2b9c2;font-size:.8rem}
+    .accessibility-controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+    .accessibility-controls button{
+      min-height:43px;padding:9px;border:1px solid #704057;border-radius:10px;
+      background:#2a101d;color:#fff;font:inherit;font-size:.82rem;font-weight:700;cursor:pointer
+    }
+    .accessibility-controls button:hover{background:#49172d;border-color:#ff91aa}
+    .accessibility-controls button[aria-pressed="true"]{background:#70203b;border-color:#ff91aa}
+    .accessibility-panel .accessibility-reset{grid-column:1/-1}
+    .high-contrast{--muted:#f1e5e9}
+    .high-contrast body{color:#fff}
+    .high-contrast .card,.high-contrast .package-card,.high-contrast .feature-panel,.high-contrast .details-card{
+      border-color:#c77b98;background:#10070a
+    }
+    .reduce-motion,.reduce-motion *,.reduce-motion *:before,.reduce-motion *:after{
+      scroll-behavior:auto!important;animation:none!important;transition:none!important
+    }
+    .reduce-motion .app-loader{opacity:0;visibility:hidden}
+    @media(max-width:600px){.accessibility-widget{right:12px;bottom:12px}.accessibility-trigger{min-width:46px;min-height:46px;padding:8px 12px}}
+    @media(prefers-reduced-motion:reduce){body{animation:none!important}}
   </style>
 </head>
 <body>
-  <div class="app-loader" id="app-loader" aria-label="Cargando Afterstore"><div class="loader-content"><img src="assets/images/afterstorelogo1.png" alt=""><span>AFTERSTORE</span><span class="loader-line" aria-hidden="true"></span></div></div>
+  <a class="skip-link" href="#main-content">saltar al contenido</a>
+    <div class="app-loader" id="app-loader" aria-label="Cargando Afterstore"><div class="loader-content"><img src="assets/images/afterstorelogo1.png" alt=""><span>AFTERSTORE</span><span class="loader-line" aria-hidden="true"></span></div></div>
   <header class="topbar">
     <nav class="nav wrap" aria-label="Navegación principal">
       <a class="brand" href="#inicio" aria-label="Afterstore, inicio">
         <span class="mark" aria-hidden="true"><img src="assets/images/afterstorelogo1.png" alt=""></span>
         AFTERSTORE
       </a>
-      <button class="menu" id="menu" aria-expanded="false" aria-controls="links">Menú</button>
+      <button class="menu" id="menu" aria-expanded="false" aria-controls="links" aria-label="Abrir menú">Menú</button>
       <div class="links" id="links"><a href="#inicio">Inicio</a><a href="#detalles">Detalles</a><a href="#novedades">Novedades</a><a href="#info-oficial">Información oficial</a><a href="#favoritos">Favoritos</a><a class="nav-cta" href="#catalogo">Catálogo</a></div>
     </nav>
   </header>
-  <main>
+  <main id="main-content" tabindex="-1">
     <section class="hero wrap" id="inicio">
       <div class="hero-copy">
         <span class="hero-brand">AFTERSTORE</span>
@@ -639,6 +711,21 @@
       </section>
     </div>
   </main>
+
+  <aside class="accessibility-widget" aria-label="Opciones de accesibilidad">
+    <section class="accessibility-panel" id="accessibility-panel" aria-labelledby="accessibility-title" hidden>
+      <h2 id="accessibility-title">accesibilidad</h2>
+      <p>ajusta la lectura y el movimiento de la página.</p>
+      <div class="accessibility-controls">
+        <button type="button" id="font-decrease" aria-label="Reducir tamaño del texto">a− texto</button>
+        <button type="button" id="font-increase" aria-label="Aumentar tamaño del texto">a+ texto</button>
+        <button type="button" id="contrast-toggle" aria-pressed="false">alto contraste</button>
+        <button type="button" id="motion-toggle" aria-pressed="false">reducir movimiento</button>
+        <button type="button" class="accessibility-reset" id="accessibility-reset">restablecer ajustes</button>
+      </div>
+    </section>
+    <button type="button" class="accessibility-trigger" id="accessibility-trigger" aria-expanded="false" aria-controls="accessibility-panel" aria-label="Abrir opciones de accesibilidad">accesibilidad</button>
+  </aside>
   <footer class="bottom"><div class="wrap foot"><img class="footer-logo" src="assets/images/afterstorelogo1.png" alt="Logo de Afterstore"><span>Tu espacio digital · <span id="year"></span></span><span>Una tienda en construcción.</span></div></footer>
   <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@5/dist/email.min.js"></script>
   <script>
@@ -648,6 +735,44 @@
     const finishLoader=()=>{if(appLoader)appLoader.classList.add('is-done');};
     if(document.readyState==='complete')setTimeout(finishLoader,250);
     else window.addEventListener('load',()=>setTimeout(finishLoader,250),{once:true});
+
+
+    // herramientas de accesibilidad: ajustes locales del navegador
+    const accessPanel=document.getElementById('accessibility-panel');
+    const accessTrigger=document.getElementById('accessibility-trigger');
+    const accessRoot=document.documentElement;
+    const accessPrefs={font:1,contrast:false,motion:window.matchMedia('(prefers-reduced-motion: reduce)').matches};
+    try{
+      const saved=JSON.parse(localStorage.getItem('afterstore-accessibility')||'{}');
+      if(saved.font===0.9||saved.font===1||saved.font===1.1||saved.font===1.2)accessPrefs.font=saved.font;
+      accessPrefs.contrast=!!saved.contrast;
+      if(typeof saved.motion==='boolean')accessPrefs.motion=saved.motion;
+    }catch{}
+    function applyAccessPrefs(){
+      accessRoot.style.setProperty('--access-font-scale',String(accessPrefs.font));
+      accessRoot.classList.toggle('high-contrast',accessPrefs.contrast);
+      accessRoot.classList.toggle('reduce-motion',accessPrefs.motion);
+      document.getElementById('contrast-toggle').setAttribute('aria-pressed',String(accessPrefs.contrast));
+      document.getElementById('motion-toggle').setAttribute('aria-pressed',String(accessPrefs.motion));
+      try{localStorage.setItem('afterstore-accessibility',JSON.stringify(accessPrefs));}catch{}
+    }
+    accessTrigger.addEventListener('click',()=>{
+      const opening=accessPanel.hidden;
+      accessPanel.hidden=!opening;
+      accessTrigger.setAttribute('aria-expanded',String(opening));
+      if(opening)document.getElementById('font-increase').focus();
+    });
+    document.getElementById('font-decrease').addEventListener('click',()=>{accessPrefs.font=Math.max(.9,Math.round((accessPrefs.font-.1)*10)/10);applyAccessPrefs();});
+    document.getElementById('font-increase').addEventListener('click',()=>{accessPrefs.font=Math.min(1.2,Math.round((accessPrefs.font+.1)*10)/10);applyAccessPrefs();});
+    document.getElementById('contrast-toggle').addEventListener('click',()=>{accessPrefs.contrast=!accessPrefs.contrast;applyAccessPrefs();});
+    document.getElementById('motion-toggle').addEventListener('click',()=>{accessPrefs.motion=!accessPrefs.motion;applyAccessPrefs();});
+    document.getElementById('accessibility-reset').addEventListener('click',()=>{
+      accessPrefs.font=1;accessPrefs.contrast=false;accessPrefs.motion=window.matchMedia('(prefers-reduced-motion: reduce)').matches;applyAccessPrefs();
+    });
+    document.addEventListener('keydown',event=>{
+      if(event.key==='Escape'&&!accessPanel.hidden){accessPanel.hidden=true;accessTrigger.setAttribute('aria-expanded','false');accessTrigger.focus();}
+    });
+    applyAccessPrefs();
 
     // datos locales: no se transmiten ni requieren cuenta
     const safeRead=(key,fallback)=>{try{return JSON.parse(localStorage.getItem(key))||fallback}catch{return fallback}};
