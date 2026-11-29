@@ -604,8 +604,8 @@
           <details class="faq-item"><summary>¿Cómo se actualiza el catálogo?</summary><p>Las novedades aparecen cuando se publica una nueva versión del sitio.</p></details>
           <details class="faq-item"><summary>¿Dónde puedo consultar opciones autorizadas?</summary><p>Consulta directamente los canales oficiales de cada plataforma.</p></details>
         </section>
-        <section class="suggestions-section" id="sugerencias"><span class="kicker">Tu opinión</span><h2>Enviar una sugerencia</h2><p style="color:#c9aeb6;font-size:.88rem">Escribe una idea para mejorar Afterstore. No se envía ni almacena en servidores; puedes copiarla para compartirla por tu cuenta.</p>
-          <form class="suggestion-form" id="suggestion-form"><textarea id="suggestion-text" maxlength="500" placeholder="¿Qué te gustaría ver en Afterstore?" required></textarea><div class="feature-actions"><button class="feature-action" type="submit">Copiar sugerencia</button></div><div class="suggestion-status" id="suggestion-status" role="status" aria-live="polite"></div></form>
+        <section class="suggestions-section" id="sugerencias"><span class="kicker">Tu opinión</span><h2>Enviar una sugerencia</h2><p style="color:#c9aeb6;font-size:.88rem">Escribe una idea para mejorar Afterstore. Se enviará por correo para revisar tu sugerencia. No incluyas contraseñas, datos personales ni información privada.</p>
+          <form class="suggestion-form" id="suggestion-form"><textarea id="suggestion-text" name="suggestion" maxlength="500" placeholder="¿Qué te gustaría ver en Afterstore?" required></textarea><div class="feature-actions"><button class="feature-action" id="suggestion-submit" type="submit">Enviar sugerencia</button></div><div class="suggestion-status" id="suggestion-status" role="status" aria-live="polite"></div></form>
         </section>
       </div>
       <section class="details-panel" id="detalles" hidden aria-labelledby="details-title">
@@ -640,6 +640,7 @@
     </div>
   </main>
   <footer class="bottom"><div class="wrap foot"><img class="footer-logo" src="assets/images/afterstorelogo1.png" alt="Logo de Afterstore"><span>Tu espacio digital · <span id="year"></span></span><span>Una tienda en construcción.</span></div></footer>
+  <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@5/dist/email.min.js"></script>
   <script>
 
     // carga visual breve; no bloquea la navegación si el evento load ya ocurrió
@@ -672,11 +673,36 @@
       categoryEmpty.hidden=categoryTiles.some(tile=>!tile.hidden);
     }));
 
-    // formulario de sugerencias: copia local, sin envío de datos
+    // envío de sugerencias mediante EmailJS
+    emailjs.init({
+      publicKey:'tggUJEbUoZbgMFzw8',
+      limitRate:{id:'afterstore-suggestions',throttle:10000}
+    });
     document.getElementById('suggestion-form').addEventListener('submit',async event=>{
-      event.preventDefault();const field=document.getElementById('suggestion-text');const status=document.getElementById('suggestion-status');const value=field.value.trim();if(!value)return;
-      try{await navigator.clipboard.writeText(value);status.textContent='Sugerencia copiada. Puedes compartirla donde prefieras.';}
-      catch{status.textContent='No se pudo copiar automáticamente. Selecciona el texto y cópialo manualmente.';}
+      event.preventDefault();
+      const field=document.getElementById('suggestion-text');
+      const status=document.getElementById('suggestion-status');
+      const submit=document.getElementById('suggestion-submit');
+      const value=field.value.trim();
+      if(!value)return;
+      submit.disabled=true;
+      submit.textContent='Enviando...';
+      status.textContent='Enviando tu sugerencia...';
+      try{
+        await emailjs.send('service_tg8owyx','template_3h7ry3g',{
+          suggestion:value,
+          site:window.location.hostname,
+          sent_at:new Date().toLocaleString('es-CO')
+        });
+        field.value='';
+        status.textContent='¡Sugerencia enviada! Gracias por ayudar a mejorar Afterstore.';
+      }catch(error){
+        console.error('EmailJS suggestion error:',error);
+        status.textContent='No se pudo enviar. Inténtalo de nuevo más tarde.';
+      }finally{
+        submit.disabled=false;
+        submit.textContent='Enviar sugerencia';
+      }
     });
 
     const menu=document.getElementById('menu'),links=document.getElementById('links');
