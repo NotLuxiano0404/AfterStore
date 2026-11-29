@@ -266,7 +266,7 @@
     <section id="catalogo" class="catalog-section">
       <div class="wrap">
         <div class="section-head"><span class="kicker">catálogo</span><h2>explora el <span class="catalog-gradient">catálogo.</span></h2><p>descubre nuestras categorías y consulta sus opciones disponibles.</p></div>
-        <div class="category-grid"><a class="category-tile" id="roblox-category" href="#roblox"><span class="category-label">categoría</span><strong>roblox</strong><span>ver los 22 paquetes <b>↗</b></span></a><div class="category-tile category-soon"><span class="category-label">próximamente</span><strong>más categorías pronto</strong><span>estamos preparando novedades</span></div></div>
+        <div class="category-grid"><button class="category-tile" id="roblox-category" type="button" aria-controls="roblox" aria-expanded="false"><span class="category-label">categoría</span><strong>roblox</strong><span id="roblox-category-hint">ver los 22 paquetes <b>↗</b></span></button><div class="category-tile category-soon"><span class="category-label">próximamente</span><strong>más categorías pronto</strong><span>estamos preparando novedades</span></div></div>
         <div id="roblox" hidden>
         <div class="section-head category-detail-head"><span class="kicker">categoría</span><h2><span class="catalog-gradient">roblox.</span></h2><p>consulta las cantidades de referencia en esta sección demostrativa.</p></div>
         <div class="catalog-toolbar">
@@ -325,7 +325,16 @@
 
     const categoryLink=document.getElementById('roblox-category');
     const robloxPanel=document.getElementById('roblox');
-    categoryLink.addEventListener('click',event=>{event.preventDefault();robloxPanel.hidden=false;history.replaceState(null,'','#roblox');robloxPanel.scrollIntoView({behavior:'smooth',block:'start'});});
+    const categoryHint=document.getElementById('roblox-category-hint');
+    categoryLink.addEventListener('click',()=>{
+      const opening=robloxPanel.hidden;
+      robloxPanel.hidden=!opening;
+      categoryLink.setAttribute('aria-expanded',String(opening));
+      categoryHint.innerHTML=opening?'ocultar paquetes <b>−</b>':'ver los 22 paquetes <b>↗</b>';
+      history.replaceState(null,'',opening?'#roblox':'#catalogo');
+      if(opening){robloxPanel.scrollIntoView({behavior:'smooth',block:'start'});}
+      else{categoryLink.scrollIntoView({behavior:'smooth',block:'center'});}
+    });
     const search=document.getElementById('package-search');
     const cards=[...document.querySelectorAll('.package-card')];
     const grid=document.getElementById('package-grid');
