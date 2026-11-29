@@ -586,21 +586,21 @@
     @media(prefers-reduced-motion:reduce){body{animation:none!important}}
 
     /* v6.8: catálogo dividido en páginas deslizables */
-    .catalog-pages-viewport{width:100%;height:var(--catalog-pages-height,auto);overflow:hidden;position:relative;outline:none;touch-action:pan-y}
+    .catalog-pages-viewport{width:100%;height:var(--catalog-pages-height,auto);min-height:0;overflow:hidden;position:relative;outline:none;touch-action:pan-y}
     .catalog-pages-viewport:focus-visible{outline:2px solid #ff91aa;outline-offset:5px;border-radius:16px}
-    .catalog-pages-track{display:flex;align-items:stretch;width:100%;height:100%;transform:translate3d(0,0,0);transition:transform .48s cubic-bezier(.22,.75,.22,1);will-change:transform}
-    .catalog-page{height:var(--catalog-pages-height,auto);min-height:0;overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin}
+    .catalog-pages-track{display:flex;align-items:stretch;width:100%;height:100%;min-height:0;transform:translate3d(0,0,0);transition:transform .48s cubic-bezier(.22,.75,.22,1);will-change:transform}
+    .catalog-page{height:var(--catalog-pages-height,auto);min-height:0;box-sizing:border-box;overflow-x:hidden;overflow-y:auto;overscroll-behavior-y:contain;-webkit-overflow-scrolling:touch;touch-action:pan-y;scrollbar-width:thin}
     #roblox{width:min(var(--max),calc(100% - 48px));margin:26px auto 0;scroll-margin-top:100px}
     @media(max-width:600px){#roblox{width:calc(100% - 24px);margin-top:20px}}
     .catalog-page{flex:0 0 100%;width:100%;min-width:100%;box-sizing:border-box;padding:0 0 12px;min-height:0;animation:catalog-page-enter .38s ease both}
     .catalog-page>.wrap{width:min(var(--max),calc(100% - 48px));margin-inline:auto}
     .catalog-page .feature-strip{margin-top:18px;margin-bottom:28px}
     .catalog-page .updates-section,.catalog-page .faq-section,.catalog-page .suggestions-section{margin-top:18px;margin-bottom:18px}
-    .catalog-page-controls{display:flex;align-items:center;justify-content:center;gap:14px;padding:20px 12px 8px}
+    .catalog-page-controls{display:flex;align-items:center;justify-content:center;gap:14px;padding:6px 12px 0;margin:0}
     .catalog-page-arrow{width:42px;height:42px;display:grid;place-items:center;border:1px solid #633047;border-radius:50%;background:#21101a;color:#fff;font-size:1.2rem;cursor:pointer;transition:background .2s,border-color .2s,transform .2s}
     .catalog-page-arrow:hover:not(:disabled){background:#5a1832;border-color:#ff91aa;transform:scale(1.06)}
     .catalog-page-arrow:disabled{opacity:.3;cursor:not-allowed}
-    .catalog-page-dots{display:flex;align-items:center;justify-content:center;gap:9px;min-height:36px}
+    .catalog-page-dots{display:flex;align-items:center;justify-content:center;gap:9px;min-height:30px}
     .catalog-page-dot{width:9px;height:9px;padding:0;border:0;border-radius:99px;background:#754054;cursor:pointer;transition:width .32s ease,background .32s ease,transform .32s ease}
     .catalog-page-dot[aria-current="page"]{width:27px;background:#ff7898;box-shadow:0 0 14px #ff789866}
     .catalog-page-dot:active{transform:scale(.88)}
@@ -608,7 +608,7 @@
     @keyframes catalog-page-enter{from{opacity:.72}to{opacity:1}}
     @media(max-width:600px){
       .catalog-page>.wrap{width:calc(100% - 24px)}
-      .catalog-page-controls{gap:10px;padding-top:14px}
+      .catalog-page-controls{gap:10px;padding-top:4px}
       .catalog-page-arrow{width:38px;height:38px}
       .catalog-page-dots{gap:7px}
     }
@@ -728,7 +728,8 @@
             <article class="details-card"><h3>privacidad</h3><p>los favoritos y el historial se guardan localmente en tu dispositivo. las sugerencias no se envían automáticamente.</p></article>
           </div>
           <section class="updates-section" id="novedades"><span class="kicker">Lo último · versión actual</span><h2>Novedades de Afterstore</h2>
-          <article class="update-item"><strong>AfterStore v7.0 <span class="current-version">· versión actual</span></strong><p>Novedades y preguntas frecuentes ahora están disponibles desde el menú, dentro de Detalles. Los indicadores de página permanecen fijos debajo de las categorías y los demás slides se ajustan al alto de la primera página.</p></article>
+          <article class="update-item"><strong>AfterStore v7.1 <span class="current-version">· versión actual</span></strong><p>Se corrigió el desplazamiento vertical del catálogo, se igualó la altura de las cuatro páginas y se acercaron los indicadores al contenido para mantenerlos justo debajo del área de categorías.</p></article>
+          <article class="update-item"><strong>AfterStore v7.0</strong><p>Novedades y preguntas frecuentes ahora están disponibles desde el menú, dentro de Detalles. Los indicadores de página permanecen fijos debajo de las categorías y los demás slides se ajustan al alto de la primera página.</p></article>
           <article class="update-item"><strong>AfterStore v6.7</strong><p>Rediseño visual, fondos dinámicos, microinteracciones, pantalla de carga mejorada y herramientas de accesibilidad.</p></article>
           <article class="update-item"><strong>AfterStore v6.4–v6.6</strong><p>Centro de información oficial por categoría e integración del formulario de sugerencias mediante EmailJS.</p></article>
           <article class="update-item"><strong>Registro de versiones · v6.3</strong><p>Se completó el historial del proyecto, desde v1.0 hasta v6.3, en el archivo VERSIONS.</p></article>
@@ -888,15 +889,38 @@
     const catalogTrack=document.getElementById('catalog-pages-track');
     const catalogPages=[...catalogTrack.querySelectorAll('.catalog-page')];
     function equalizeCatalogPages(){
+      // mide la primera página en flujo natural y aplica exactamente ese alto a todas.
       catalogViewport.style.height='auto';
-      catalogPages.forEach(page=>page.style.height='auto');
-      const height=Math.max(240,catalogPages[0].scrollHeight);
-      catalogViewport.style.height=height+'px';
+      catalogViewport.style.removeProperty('--catalog-pages-height');
+      catalogTrack.style.height='auto';
+      catalogPages.forEach(page=>{
+        page.style.height='auto';
+        page.style.overflowY='visible';
+      });
+      const height=Math.max(240,Math.ceil(catalogPages[0].getBoundingClientRect().height));
       catalogViewport.style.setProperty('--catalog-pages-height',height+'px');
-      catalogPages.forEach(page=>page.style.height=height+'px');
+      catalogViewport.style.height=height+'px';
+      catalogTrack.style.height=height+'px';
+      catalogPages.forEach(page=>{
+        page.style.height=height+'px';
+        page.style.overflowY='auto';
+      });
     }
-    window.addEventListener('resize',equalizeCatalogPages);
-    if(document.fonts?.ready)document.fonts.ready.then(equalizeCatalogPages);
+    let catalogMeasureFrame=0;
+    function scheduleCatalogMeasure(){
+      cancelAnimationFrame(catalogMeasureFrame);
+      catalogMeasureFrame=requestAnimationFrame(equalizeCatalogPages);
+    }
+    window.addEventListener('resize',scheduleCatalogMeasure,{passive:true});
+    window.addEventListener('load',scheduleCatalogMeasure,{once:true});
+    if(document.fonts?.ready)document.fonts.ready.then(scheduleCatalogMeasure);
+    if('ResizeObserver' in window){
+      const catalogFirstContent=catalogPages[0].querySelector('.wrap');
+      if(catalogFirstContent){
+        const catalogSizeObserver=new ResizeObserver(scheduleCatalogMeasure);
+        catalogSizeObserver.observe(catalogFirstContent);
+      }
+    }
     const catalogDots=document.getElementById('catalog-page-dots');
     const catalogPrev=document.getElementById('catalog-page-prev');
     const catalogNext=document.getElementById('catalog-page-next');
