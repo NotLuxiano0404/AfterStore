@@ -303,6 +303,13 @@
     .foot strong{display:none}
     @media(max-width:760px){.bag{width:190px;height:190px;padding:0}}
 
+  
+    /* logo principal limpio, sin elementos decorativos */
+    .visual{min-height:0;height:auto;display:flex;align-items:center;justify-content:center;position:relative;overflow:visible;background:transparent;border:0;box-shadow:none}
+    .visual>.orb,.visual>.orbit,.visual>.spark{display:none!important}
+    .hero-logo{display:block;width:min(100%,340px);height:auto;max-height:340px;object-fit:contain;background:transparent;border:0;border-radius:0;box-shadow:none;filter:none}
+    @media(max-width:760px){.visual{min-height:0;height:auto;padding:0}.hero-logo{width:min(76vw,250px);max-height:250px}}
+
   </style>
 </head>
 <body>
@@ -324,7 +331,7 @@
         <p class="lead">Bienvenido a Afterstore. Un espacio para descubrir productos digitales autorizados, conocer novedades y encontrar información clara antes de elegir.</p>
         <div class="actions"><a class="primary" href="#catalogo">Ver catálogo</a><a class="secondary" href="#ventajas">Conocer Afterstore</a></div>
       </div>
-      <div class="visual" aria-label="Logotipo de Afterstore"><div class="orbit"></div><div class="orb"></div><div class="bag"><img src="assets/images/afterstorelogo1.png" alt="Logo de Afterstore"></div><span class="spark s1" aria-hidden="true">✦</span><span class="spark s2" aria-hidden="true">✧</span></div>
+      <div class="visual" aria-label="Logotipo de Afterstore"><img class="hero-logo" src="assets/images/afterstorelogo1.png" alt="Logo de Afterstore"></div>
     </section>
     <section id="catalogo" class="catalog-section">
       <div class="wrap">
