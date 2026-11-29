@@ -330,6 +330,21 @@
     .catalog-brand .hero-brand{width:auto;margin:0;font-size:1.45rem;letter-spacing:.1em;line-height:1}
     @media(max-width:760px){.catalog-brand{padding-top:22px;margin-bottom:22px;gap:9px}.catalog-brand img{width:38px;height:38px}.catalog-brand .hero-brand{font-size:1.15rem;letter-spacing:.08em}}
 
+
+    /* navegación y búsqueda de categorías */
+    .catalog-section{padding-top:34px}
+    .catalog-back{position:absolute;top:28px;left:max(24px,calc((100% - var(--max))/2));display:inline-flex;align-items:center;gap:9px;padding:10px 15px;border:1px solid #512033;border-radius:11px;background:#1b0b11;color:#fff7f8;font:inherit;font-weight:700;cursor:pointer;transition:background .2s,border-color .2s}
+    .catalog-back:hover{background:#351322;border-color:#a83a5a}
+    .catalog-back span{font-size:1.35rem;line-height:1}
+    .category-search-wrap{max-width:700px;margin:0 auto 28px}
+    .category-search{height:52px;display:flex;align-items:center;gap:12px;padding:0 16px;border:1px solid #4a2636;border-radius:12px;background:#10070a;color:#ff91aa}
+    .category-search:focus-within{border-color:#ff6689;box-shadow:0 0 0 3px #d3264f25}
+    .category-search svg{width:21px;flex:none}
+    .category-search input{width:100%;min-width:0;border:0;outline:0;background:transparent;color:white;font:inherit}
+    .category-search input::placeholder{color:#987b85}
+    #category-empty{margin:12px 0 0;text-align:center;color:#c9aeb6;font-size:.9rem}
+    @media(max-width:760px){.catalog-section{padding-top:76px}.catalog-back{top:16px;left:16px;padding:8px 11px;font-size:.85rem}.catalog-brand{padding-top:20px}.category-search-wrap{margin-bottom:24px}}
+
   </style>
 </head>
 <body>
@@ -349,12 +364,14 @@
         <span class="hero-brand">AFTERSTORE</span>
         <h1>Lo digital, <span>más simple.</span></h1>
         <p class="lead">Bienvenido a Afterstore. Un espacio para descubrir productos digitales autorizados, conocer novedades y encontrar información clara antes de elegir.</p>
-        <div class="actions"><a class="primary" id="open-catalog" href="#catalogo">Ver catálogo</a><a class="secondary" href="#ventajas">Conocer Afterstore</a></div>
+        <div class="actions"><a class="primary" id="open-catalog" href="#catalogo">Ver catálogo</a></div>
       </div>
       <div class="visual" aria-label="Logotipo de Afterstore"><img class="hero-logo" src="assets/images/afterstorelogo1.png" alt="Logo de Afterstore"></div>
     </section>
     <section id="catalogo" class="catalog-section" hidden>
+      <button class="catalog-back" id="catalog-back" type="button" aria-label="Volver a la introducción"><span aria-hidden="true">←</span> Volver</button>
       <div class="catalog-brand"><img src="assets/images/afterstorelogo1.png" alt=""><span class="hero-brand">AFTERSTORE</span></div>
+      <div class="category-search-wrap"><label class="category-search" for="category-search"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8" stroke="currentColor" stroke-width="1.8"/><path d="m16 16 4.5 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><input id="category-search" type="search" placeholder="Buscar categorías..." autocomplete="off"></label><p id="category-empty" hidden>No se encontraron categorías.</p></div>
       <div class="wrap">
         <div class="section-head"><span class="kicker">Catálogo</span><h2>Explora el <span class="catalog-gradient">catálogo.</span></h2><p>Descubre nuestras categorías y consulta las opciones disponibles.</p></div>
         <div class="category-grid"><button class="category-tile" id="roblox-category" type="button" aria-controls="roblox" aria-expanded="false"><span class="category-label">Categoría</span><strong>Roblox</strong><span id="roblox-category-hint">Ver los 22 paquetes <b>↗</b></span></button><div class="category-tile category-soon"><span class="category-label">Próximamente</span><strong>Más categorías pronto</strong><span>Estamos preparando novedades.</span></div></div>
@@ -422,6 +439,30 @@
       catalog.hidden=false;
       history.replaceState(null,'','#catalogo');
       catalog.scrollIntoView({behavior:'smooth',block:'start'});
+    });
+
+
+    const categorySearch=document.getElementById('category-search');
+    const categoryTiles=[...document.querySelectorAll('.category-grid > *')];
+    const categoryEmpty=document.getElementById('category-empty');
+    categorySearch.addEventListener('input',()=>{
+      const query=categorySearch.value.trim().toLocaleLowerCase('es');
+      let matches=0;
+      categoryTiles.forEach(tile=>{
+        const visible=tile.textContent.toLocaleLowerCase('es').includes(query);
+        tile.hidden=!visible;
+        if(visible)matches++;
+      });
+      categoryEmpty.hidden=matches!==0;
+    });
+    document.getElementById('catalog-back').addEventListener('click',()=>{
+      catalog.hidden=true;
+      intro.hidden=false;
+      history.replaceState(null,'','#inicio');
+      intro.scrollIntoView({behavior:'smooth',block:'start'});
+      categorySearch.value='';
+      categoryTiles.forEach(tile=>tile.hidden=false);
+      categoryEmpty.hidden=true;
     });
 
     const categoryLink=document.getElementById('roblox-category');
