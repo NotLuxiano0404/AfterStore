@@ -495,6 +495,10 @@
     @media(max-width:760px){.feature-strip{grid-template-columns:1fr}.updates-section,.faq-section,.suggestions-section{padding:18px}.details-grid{grid-template-columns:1fr}}
     @media(prefers-reduced-motion:reduce){.app-loader,.loader-content img,.loader-line:after{animation:none!important;transition:none!important}}
 
+
+    .category-tile{position:relative}
+    .category-badge{display:inline-flex;align-items:center;width:max-content;margin-bottom:8px;padding:4px 8px;border:1px solid #77304b;border-radius:99px;background:#d3264f20;color:#ff9bb2;font-size:.65rem;font-weight:850;letter-spacing:.08em;text-transform:uppercase}
+
   </style>
 </head>
 <body>
@@ -530,7 +534,7 @@
           <button class="filter-chip" type="button" data-category-filter="platform" aria-pressed="false">Plataformas</button>
           <button class="filter-chip" type="button" data-category-filter="coming" aria-pressed="false">Próximamente</button>
         </div>
-        <div class="category-grid"><button class="category-tile" data-category-type="platform" id="roblox-category" type="button" aria-controls="roblox" aria-expanded="false"><span class="category-label">Categoría</span><img class="roblox-category-logo" src="assets/images/robloxlogo1.png" alt="Roblox"><span id="roblox-category-hint">Ver los 22 paquetes <b>↗</b></span></button><div class="category-tile category-soon" data-category-type="coming"><span class="category-label">Próximamente</span><strong>Más categorías pronto</strong><span>Estamos preparando novedades.</span></div></div>
+        <div class="category-grid"><button class="category-tile" data-category-type="platform" id="roblox-category" type="button" aria-controls="roblox" aria-expanded="false"><span class="category-badge">Popular</span><span class="category-label">Plataforma</span><img class="roblox-category-logo" src="assets/images/robloxlogo1.png" alt="Roblox"><span id="roblox-category-hint">Ver los 22 paquetes <b>↗</b></span></button><div class="category-tile category-soon" data-category-type="coming"><span class="category-badge">Próximamente</span><span class="category-label">En desarrollo</span><strong>Más categorías pronto</strong><span>Estamos preparando novedades.</span></div></div>
         <div id="roblox" hidden>
         <div class="section-head category-detail-head"><span class="kicker">Categoría</span><h2 class="roblox-detail-title"><img class="roblox-detail-logo" src="assets/images/robloxlogo1.png" alt="Roblox"></h2></div>
         <div class="catalog-toolbar">
@@ -706,6 +710,19 @@
       detailsPanel.hidden=true;
     });
 
+
+
+    links.querySelectorAll('a[href="#novedades"],a[href="#favoritos"]').forEach(link=>{
+      link.addEventListener('click',event=>{
+        event.preventDefault();
+        showCatalog();
+        detailsPanel.hidden=true;
+        robloxPanel.hidden=true;
+        categoryLink.setAttribute('aria-expanded','false');
+        const target=document.querySelector(link.getAttribute('href'));
+        if(target)target.scrollIntoView({behavior:'smooth',block:'center'});
+      });
+    });
 
     const categorySearch=document.getElementById('category-search');
     const categoryTiles=[...document.querySelectorAll('.category-grid > *')];
