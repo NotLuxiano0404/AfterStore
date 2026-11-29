@@ -120,6 +120,8 @@ v6.7 - rediseño visual de tarjetas, fondos dinámicos, microinteracciones, pant
 
 v6.8 - reorganización del catálogo en cuatro páginas deslizables con gestos táctiles, controles de flechas, puntos de navegación animados y compatibilidad con teclado.
 
+v6.9 - igualación de altura de las cuatro páginas deslizables y traslado de los artículos de categoría debajo del carrusel para mantenerlos visibles al navegar entre páginas.
+
 NOTAS
 -----
 - algunas modificaciones menores y cargas de archivos se agruparon con la mejora visual o funcional correspondiente.
