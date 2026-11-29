@@ -455,9 +455,50 @@
     .details-card p{margin:0;color:#c9aeb6;font-size:.86rem;line-height:1.65}
     @media(max-width:600px){.details-panel{padding:18px 14px 44px}.details-inner{padding:20px 15px}.details-grid{grid-template-columns:1fr}}
 
+
+    /* nuevas funciones afterstore: paneles, navegación y estados */
+    .app-loader{position:fixed;inset:0;z-index:1000;display:grid;place-items:center;background:#10070a;transition:opacity .35s,visibility .35s}
+    .app-loader.is-done{opacity:0;visibility:hidden;pointer-events:none}
+    .loader-content{display:grid;justify-items:center;gap:15px;color:#f8e8ed;font-weight:800;letter-spacing:.18em}
+    .loader-content img{width:86px;height:86px;object-fit:contain;filter:drop-shadow(0 0 24px #d3264f66);animation:loader-pulse 1.1s ease-in-out infinite alternate}
+    .loader-line{width:112px;height:3px;border-radius:99px;background:#3b1727;overflow:hidden}
+    .loader-line:after{content:"";display:block;width:45%;height:100%;border-radius:99px;background:#f15a7c;animation:loader-slide .9s ease-in-out infinite}
+    @keyframes loader-pulse{to{transform:scale(1.06);opacity:.75}}@keyframes loader-slide{from{transform:translateX(-110%)}to{transform:translateX(245%)}}
+    .links{transition:opacity .2s,transform .2s}
+    @media(max-width:760px){.links{opacity:0;transform:translateY(-8px);pointer-events:none}.links.open{opacity:1;transform:none;pointer-events:auto}.menu{min-width:44px;font-weight:750}}
+    .feature-strip{width:min(1000px,calc(100% - 32px));margin:22px auto 30px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+    .feature-panel{min-width:0;padding:17px;border:1px solid #452033;border-radius:15px;background:linear-gradient(145deg,#21101a,#16090e)}
+    .feature-panel h3{margin:0 0 10px;font-size:1rem;color:#ff91aa}
+    .feature-panel p{margin:0;color:#c9aeb6;font-size:.82rem}
+    .feature-list{display:grid;gap:7px;margin:0;padding:0;list-style:none}
+    .feature-list li{display:flex;justify-content:space-between;gap:10px;color:#ead6dc;font-size:.82rem}
+    .feature-list button,.favorite-action,.filter-chip,.feature-action{border:1px solid #633047;border-radius:9px;background:#2b101c;color:#f7dce4;padding:7px 10px;font:inherit;font-size:.78rem;cursor:pointer}
+    .feature-list button:hover,.favorite-action:hover,.filter-chip:hover,.feature-action:hover{border-color:#ff7898;background:#3a1527}
+    .feature-actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:12px}
+    .filter-row{width:min(1000px,calc(100% - 32px));margin:0 auto 18px;display:flex;justify-content:center;gap:8px;flex-wrap:wrap}
+    .filter-chip[aria-pressed="true"]{background:#8e1535;border-color:#e64b70;color:white}
+    .updates-section,.faq-section,.suggestions-section{width:min(900px,calc(100% - 32px));margin:25px auto;padding:24px;border:1px solid #452033;border-radius:17px;background:#190b12}
+    .updates-section h2,.faq-section h2,.suggestions-section h2{font-size:1.45rem;margin:0 0 15px}
+    .update-item{padding:13px 0;border-top:1px solid #ffffff16}
+    .update-item:first-of-type{border-top:0}
+    .update-item strong{color:#ff91aa}.update-item p{margin:4px 0 0;color:#c9aeb6;font-size:.88rem}
+    .faq-item{border-top:1px solid #ffffff16;padding:12px 0}
+    .faq-item summary{cursor:pointer;color:#f8e8ed;font-weight:700}
+    .faq-item p{margin:8px 0 0;color:#c9aeb6;font-size:.88rem}
+    .suggestion-form{display:grid;gap:10px}
+    .suggestion-form textarea{width:100%;min-height:100px;resize:vertical;border:1px solid #633047;border-radius:11px;background:#10070a;color:white;padding:12px;font:inherit}
+    .suggestion-form textarea:focus{outline:2px solid #d3264f;outline-offset:1px}
+    .suggestion-status{min-height:1.4em;color:#ff91aa;font-size:.82rem}
+    .favorite-action{display:block;width:100%;margin-top:15px;padding:11px}
+    .favorite-action[aria-pressed="true"]{background:#6e1733;border-color:#ff7898}
+    .details-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+    @media(max-width:760px){.feature-strip{grid-template-columns:1fr}.updates-section,.faq-section,.suggestions-section{padding:18px}.details-grid{grid-template-columns:1fr}}
+    @media(prefers-reduced-motion:reduce){.app-loader,.loader-content img,.loader-line:after{animation:none!important;transition:none!important}}
+
   </style>
 </head>
 <body>
+  <div class="app-loader" id="app-loader" aria-label="Cargando Afterstore"><div class="loader-content"><img src="assets/images/afterstorelogo1.png" alt=""><span>AFTERSTORE</span><span class="loader-line" aria-hidden="true"></span></div></div>
   <header class="topbar">
     <nav class="nav wrap" aria-label="Navegación principal">
       <a class="brand" href="#inicio" aria-label="Afterstore, inicio">
@@ -465,7 +506,7 @@
         AFTERSTORE
       </a>
       <button class="menu" id="menu" aria-expanded="false" aria-controls="links">Menú</button>
-      <div class="links" id="links"><a href="#inicio">Inicio</a><a href="#detalles">Detalles</a><a class="nav-cta" href="#catalogo">Catálogo</a></div>
+      <div class="links" id="links"><a href="#inicio">Inicio</a><a href="#detalles">Detalles</a><a href="#novedades">Novedades</a><a href="#favoritos">Favoritos</a><a class="nav-cta" href="#catalogo">Catálogo</a></div>
     </nav>
   </header>
   <main>
@@ -484,7 +525,12 @@
       <div class="category-search-wrap"><label class="category-search" for="category-search"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8" stroke="currentColor" stroke-width="1.8"/><path d="m16 16 4.5 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><input id="category-search" type="search" placeholder="Buscar categorías..." autocomplete="off"></label><p id="category-empty" hidden>No se encontraron categorías.</p></div>
       <div class="wrap">
         <div class="section-head"><span class="kicker">Catálogo</span><h2>Explora el <span class="catalog-gradient">catálogo.</span></h2><p>Descubre nuestras categorías y consulta las opciones disponibles.</p></div>
-        <div class="category-grid"><button class="category-tile" id="roblox-category" type="button" aria-controls="roblox" aria-expanded="false"><span class="category-label">Categoría</span><img class="roblox-category-logo" src="assets/images/robloxlogo1.png" alt="Roblox"><span id="roblox-category-hint">Ver los 22 paquetes <b>↗</b></span></button><div class="category-tile category-soon"><span class="category-label">Próximamente</span><strong>Más categorías pronto</strong><span>Estamos preparando novedades.</span></div></div>
+        <div class="filter-row" aria-label="Filtrar categorías">
+          <button class="filter-chip" type="button" data-category-filter="all" aria-pressed="true">Todas</button>
+          <button class="filter-chip" type="button" data-category-filter="platform" aria-pressed="false">Plataformas</button>
+          <button class="filter-chip" type="button" data-category-filter="coming" aria-pressed="false">Próximamente</button>
+        </div>
+        <div class="category-grid"><button class="category-tile" data-category-type="platform" id="roblox-category" type="button" aria-controls="roblox" aria-expanded="false"><span class="category-label">Categoría</span><img class="roblox-category-logo" src="assets/images/robloxlogo1.png" alt="Roblox"><span id="roblox-category-hint">Ver los 22 paquetes <b>↗</b></span></button><div class="category-tile category-soon" data-category-type="coming"><span class="category-label">Próximamente</span><strong>Más categorías pronto</strong><span>Estamos preparando novedades.</span></div></div>
         <div id="roblox" hidden>
         <div class="section-head category-detail-head"><span class="kicker">Categoría</span><h2 class="roblox-detail-title"><img class="roblox-detail-logo" src="assets/images/robloxlogo1.png" alt="Roblox"></h2></div>
         <div class="catalog-toolbar">
@@ -518,6 +564,25 @@
         </div>
         <div class="empty-state" id="empty-state" hidden>No encontramos paquetes con esa búsqueda. Prueba con otra cantidad.</div>
         </div>
+        <div class="feature-strip" aria-label="Actividad personal">
+          <section class="feature-panel" id="favoritos"><h3>Mis favoritos</h3><ul class="feature-list" id="favorite-list"><li>Aún no guardas elementos.</li></ul></section>
+          <section class="feature-panel" id="vistos-recientemente"><h3>Vistos recientemente</h3><ul class="feature-list" id="recent-list"><li>Los elementos que abras aparecerán aquí.</li></ul></section>
+          <section class="feature-panel"><h3>Tu espacio</h3><p>Guarda referencias y vuelve rápidamente a lo que ya consultaste. Esta información se conserva solo en este dispositivo.</p><div class="feature-actions"><button class="feature-action" type="button" id="clear-recent">Limpiar vistos</button></div></section>
+        </div>
+        <section class="updates-section" id="novedades"><span class="kicker">Lo último</span><h2>Novedades de Afterstore</h2>
+          <article class="update-item"><strong>Catálogo demostrativo</strong><p>Consulta la categoría Roblox y sus fichas de referencia.</p></article>
+          <article class="update-item"><strong>Experiencia renovada</strong><p>Se incorporaron favoritos, vistos recientemente y mejoras de navegación.</p></article>
+          <article class="update-item"><strong>Próximamente</strong><p>Seguiremos ampliando las categorías y el contenido informativo.</p></article>
+        </section>
+        <section class="faq-section" id="preguntas-frecuentes"><span class="kicker">Ayuda</span><h2>Preguntas frecuentes</h2>
+          <details class="faq-item"><summary>¿Afterstore procesa compras o pagos?</summary><p>No. El sitio es demostrativo y no procesa pagos ni solicita datos personales.</p></details>
+          <details class="faq-item"><summary>¿Qué significa guardar un favorito?</summary><p>Guarda una ficha en este dispositivo para que puedas encontrarla más fácilmente. No realiza ninguna compra.</p></details>
+          <details class="faq-item"><summary>¿Cómo se actualiza el catálogo?</summary><p>Las novedades aparecen cuando se publica una nueva versión del sitio.</p></details>
+          <details class="faq-item"><summary>¿Dónde puedo consultar opciones autorizadas?</summary><p>Consulta directamente los canales oficiales de cada plataforma.</p></details>
+        </section>
+        <section class="suggestions-section" id="sugerencias"><span class="kicker">Tu opinión</span><h2>Enviar una sugerencia</h2><p style="color:#c9aeb6;font-size:.88rem">Escribe una idea para mejorar Afterstore. No se envía ni almacena en servidores; puedes copiarla para compartirla por tu cuenta.</p>
+          <form class="suggestion-form" id="suggestion-form"><textarea id="suggestion-text" maxlength="500" placeholder="¿Qué te gustaría ver en Afterstore?" required></textarea><div class="feature-actions"><button class="feature-action" type="submit">Copiar sugerencia</button></div><div class="suggestion-status" id="suggestion-status" role="status" aria-live="polite"></div></form>
+        </section>
       </div>
       <section class="details-panel" id="detalles" hidden aria-labelledby="details-title">
         <div class="details-inner">
@@ -528,6 +593,8 @@
             <article class="details-card"><h3>catálogo demostrativo</h3><p>las cantidades que aparecen en las tarjetas son referencias visuales. no representan inventario, disponibilidad ni una oferta de compra.</p></article>
             <article class="details-card"><h3>compras y pagos</h3><p>esta página no vende productos, no procesa pagos ni solicita datos personales. las opciones de compra deben consultarse directamente en los canales oficiales autorizados de cada plataforma.</p></article>
             <article class="details-card"><h3>novedades</h3><p>afterstore continúa en desarrollo. nuevas categorías y mejoras de presentación podrán incorporarse más adelante.</p></article>
+            <article class="details-card"><h3>preguntas frecuentes</h3><p>consulta la sección de ayuda del catálogo para conocer cómo funcionan los favoritos, las sugerencias y las actualizaciones.</p></article>
+            <article class="details-card"><h3>privacidad</h3><p>los favoritos y el historial se guardan localmente en tu dispositivo. las sugerencias no se envían automáticamente.</p></article>
           </div>
         </div>
       </section>
@@ -542,12 +609,51 @@
         <div class="modal-detail"><span>Cantidad de referencia</span><strong id="modal-amount">500 Robux</strong></div>
          <div class="modal-detail"><span>Precio</span><strong class="demo-status">Productos ficticios sin precio</strong></div>
         <div class="modal-detail"><span>Estado</span><strong class="demo-status">Solo demostración</strong></div>
+        <button class="favorite-action" id="favorite-toggle" type="button" aria-pressed="false">☆ Guardar en favoritos</button>
         <div class="modal-footnote">No está disponible para su compra desde esta página. Consulta los canales oficiales de la plataforma para conocer las opciones autorizadas.</div>
       </section>
     </div>
   </main>
   <footer class="bottom"><div class="wrap foot"><img class="footer-logo" src="assets/images/afterstorelogo1.png" alt="Logo de Afterstore"><span>Tu espacio digital · <span id="year"></span></span><span>Una tienda en construcción.</span></div></footer>
   <script>
+
+    // carga visual breve; no bloquea la navegación si el evento load ya ocurrió
+    const appLoader=document.getElementById('app-loader');
+    const finishLoader=()=>{if(appLoader)appLoader.classList.add('is-done');};
+    if(document.readyState==='complete')setTimeout(finishLoader,250);
+    else window.addEventListener('load',()=>setTimeout(finishLoader,250),{once:true});
+
+    // datos locales: no se transmiten ni requieren cuenta
+    const safeRead=(key,fallback)=>{try{return JSON.parse(localStorage.getItem(key))||fallback}catch{return fallback}};
+    const safeWrite=(key,value)=>{try{localStorage.setItem(key,JSON.stringify(value));return true}catch{return false}};
+    let favorites=safeRead('afterstore-favorites',[]);
+    let recentlyViewed=safeRead('afterstore-recent',[]);
+    let activePackage=null;
+    const favoriteList=document.getElementById('favorite-list');
+    const recentList=document.getElementById('recent-list');
+    const favoriteToggle=document.getElementById('favorite-toggle');
+    const renderSaved=(list,items,emptyText)=>{list.replaceChildren();if(!items.length){const li=document.createElement('li');li.textContent=emptyText;list.append(li);return;}items.forEach(item=>{const li=document.createElement('li');const label=document.createElement('span');label.textContent=item+' Robux';const open=document.createElement('button');open.type='button';open.textContent='Ver';open.addEventListener('click',()=>{const card=cards.find(c=>Number(c.dataset.amount)===Number(item));if(card){if(robloxPanel.hidden){robloxPanel.hidden=false;categoryLink.setAttribute('aria-expanded','true');}openPackage(card);}});li.append(label,open);list.append(li);});};
+    const renderSavedLists=()=>{renderSaved(favoriteList,favorites,'Aún no guardas elementos.');renderSaved(recentList,recentlyViewed,'Los elementos que abras aparecerán aquí.');};
+    const syncFavoriteButton=()=>{if(!activePackage)return;const saved=favorites.includes(activePackage);favoriteToggle.setAttribute('aria-pressed',String(saved));favoriteToggle.textContent=saved?'★ Quitar de favoritos':'☆ Guardar en favoritos';};
+    favoriteToggle.addEventListener('click',()=>{if(!activePackage)return;favorites=favorites.includes(activePackage)?favorites.filter(n=>n!==activePackage):[activePackage,...favorites].slice(0,30);safeWrite('afterstore-favorites',favorites);renderSavedLists();syncFavoriteButton();});
+    document.getElementById('clear-recent').addEventListener('click',()=>{recentlyViewed=[];safeWrite('afterstore-recent',recentlyViewed);renderSavedLists();});
+    renderSavedLists();
+
+    // filtros de categorías
+    document.querySelectorAll('[data-category-filter]').forEach(button=>button.addEventListener('click',()=>{
+      const filter=button.dataset.categoryFilter;
+      document.querySelectorAll('[data-category-filter]').forEach(b=>b.setAttribute('aria-pressed',String(b===button)));
+      categoryTiles.forEach(tile=>{tile.hidden=filter!=='all'&&tile.dataset.categoryType!==filter;});
+      categoryEmpty.hidden=categoryTiles.some(tile=>!tile.hidden);
+    }));
+
+    // formulario de sugerencias: copia local, sin envío de datos
+    document.getElementById('suggestion-form').addEventListener('submit',async event=>{
+      event.preventDefault();const field=document.getElementById('suggestion-text');const status=document.getElementById('suggestion-status');const value=field.value.trim();if(!value)return;
+      try{await navigator.clipboard.writeText(value);status.textContent='Sugerencia copiada. Puedes compartirla donde prefieras.';}
+      catch{status.textContent='No se pudo copiar automáticamente. Selecciona el texto y cópialo manualmente.';}
+    });
+
     const menu=document.getElementById('menu'),links=document.getElementById('links');
     menu.addEventListener('click',()=>{const open=links.classList.toggle('open');menu.setAttribute('aria-expanded',String(open));});
     links.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{links.classList.remove('open');menu.setAttribute('aria-expanded','false');}));
@@ -665,7 +771,7 @@
       count.textContent=visible+' de '+cards.length+' paquetes';empty.hidden=visible!==0;updateSuggestions();
     }
     function openPackage(card){
-      const amount=Number(card.dataset.amount);interest[amount]=(interest[amount]||0)+1;
+      const amount=Number(card.dataset.amount);activePackage=amount;recentlyViewed=[amount,...recentlyViewed.filter(n=>Number(n)!==amount)].slice(0,6);safeWrite('afterstore-recent',recentlyViewed);renderSavedLists();syncFavoriteButton();interest[amount]=(interest[amount]||0)+1;
       document.getElementById('modal-orb').setAttribute('aria-label',numberFormat(amount)+' Robux');
       document.getElementById('modal-title').textContent=numberFormat(amount)+' Robux';
       document.getElementById('modal-amount').textContent=numberFormat(amount)+' Robux';
