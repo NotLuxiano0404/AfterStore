@@ -771,7 +771,7 @@
       const source=officialSources[key];
       const option=document.createElement('option');
       option.value=key;
-      option.textContent=source?.name||tile.textContent.trim().replace(/\\s+/g,' ');
+      option.textContent=source?.name||tile.textContent.trim().replace(/\s+/g,' ');
       officialSelect.append(option);
     });
     function updateOfficialInfo(key){
