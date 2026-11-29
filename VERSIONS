@@ -129,3 +129,6 @@ NOTAS
 - algunas modificaciones menores y cargas de archivos se agruparon con la mejora visual o funcional correspondiente.
 - las versiones v6.1 a v6.3 resumen cambios que se realizaron en varios commits.
 - afterstore mantiene su carácter informativo y demostrativo.
+
+
+v7.1 - corrección del desplazamiento vertical del catálogo, altura idéntica para las cuatro páginas y ajuste de los indicadores para situarlos más cerca del contenido, justo debajo del área de categorías.
