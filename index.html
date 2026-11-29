@@ -322,6 +322,14 @@
     .hero-brand{font-family:Georgia,"Times New Roman",serif;font-weight:700;letter-spacing:.12em}
     @media(max-width:760px){.hero-brand{letter-spacing:.09em}}
 
+  
+    /* vista compacta del catálogo */
+    #catalogo[hidden]{display:none!important}
+    .catalog-brand{display:flex;align-items:center;justify-content:center;gap:12px;margin:0 auto 28px;padding-top:30px}
+    .catalog-brand img{display:block;width:48px;height:48px;object-fit:contain}
+    .catalog-brand .hero-brand{width:auto;margin:0;font-size:1.45rem;letter-spacing:.1em;line-height:1}
+    @media(max-width:760px){.catalog-brand{padding-top:22px;margin-bottom:22px;gap:9px}.catalog-brand img{width:38px;height:38px}.catalog-brand .hero-brand{font-size:1.15rem;letter-spacing:.08em}}
+
   </style>
 </head>
 <body>
@@ -341,11 +349,12 @@
         <span class="hero-brand">AFTERSTORE</span>
         <h1>Lo digital, <span>más simple.</span></h1>
         <p class="lead">Bienvenido a Afterstore. Un espacio para descubrir productos digitales autorizados, conocer novedades y encontrar información clara antes de elegir.</p>
-        <div class="actions"><a class="primary" href="#catalogo">Ver catálogo</a><a class="secondary" href="#ventajas">Conocer Afterstore</a></div>
+        <div class="actions"><a class="primary" id="open-catalog" href="#catalogo">Ver catálogo</a><a class="secondary" href="#ventajas">Conocer Afterstore</a></div>
       </div>
       <div class="visual" aria-label="Logotipo de Afterstore"><img class="hero-logo" src="assets/images/afterstorelogo1.png" alt="Logo de Afterstore"></div>
     </section>
-    <section id="catalogo" class="catalog-section">
+    <section id="catalogo" class="catalog-section" hidden>
+      <div class="catalog-brand"><img src="assets/images/afterstorelogo1.png" alt=""><span class="hero-brand">AFTERSTORE</span></div>
       <div class="wrap">
         <div class="section-head"><span class="kicker">Catálogo</span><h2>Explora el <span class="catalog-gradient">catálogo.</span></h2><p>Descubre nuestras categorías y consulta las opciones disponibles.</p></div>
         <div class="category-grid"><button class="category-tile" id="roblox-category" type="button" aria-controls="roblox" aria-expanded="false"><span class="category-label">Categoría</span><strong>Roblox</strong><span id="roblox-category-hint">Ver los 22 paquetes <b>↗</b></span></button><div class="category-tile category-soon"><span class="category-label">Próximamente</span><strong>Más categorías pronto</strong><span>Estamos preparando novedades.</span></div></div>
@@ -405,6 +414,15 @@
     menu.addEventListener('click',()=>{const open=links.classList.toggle('open');menu.setAttribute('aria-expanded',String(open));});
     links.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{links.classList.remove('open');menu.setAttribute('aria-expanded','false');}));
     document.getElementById('year').textContent=new Date().getFullYear();
+    const intro=document.getElementById('inicio');
+    const catalog=document.getElementById('catalogo');
+    document.getElementById('open-catalog').addEventListener('click',event=>{
+      event.preventDefault();
+      intro.hidden=true;
+      catalog.hidden=false;
+      history.replaceState(null,'','#catalogo');
+      catalog.scrollIntoView({behavior:'smooth',block:'start'});
+    });
 
     const categoryLink=document.getElementById('roblox-category');
     const robloxPanel=document.getElementById('roblox');
