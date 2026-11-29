@@ -586,13 +586,13 @@
     @media(prefers-reduced-motion:reduce){body{animation:none!important}}
 
     /* v6.8: catálogo dividido en páginas deslizables */
-    .catalog-pages-viewport{width:100%;overflow:hidden;position:relative;outline:none;touch-action:pan-y}
+    .catalog-pages-viewport{width:100%;height:var(--catalog-pages-height,auto);overflow:hidden;position:relative;outline:none;touch-action:pan-y}
     .catalog-pages-viewport:focus-visible{outline:2px solid #ff91aa;outline-offset:5px;border-radius:16px}
-    .catalog-pages-track{display:flex;align-items:stretch;width:100%;transform:translate3d(0,0,0);transition:transform .48s cubic-bezier(.22,.75,.22,1);will-change:transform}
-    .catalog-page{height:var(--catalog-pages-height,auto);min-height:240px;overflow:visible}
+    .catalog-pages-track{display:flex;align-items:stretch;width:100%;height:100%;transform:translate3d(0,0,0);transition:transform .48s cubic-bezier(.22,.75,.22,1);will-change:transform}
+    .catalog-page{height:var(--catalog-pages-height,auto);min-height:0;overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin}
     #roblox{width:min(var(--max),calc(100% - 48px));margin:26px auto 0;scroll-margin-top:100px}
     @media(max-width:600px){#roblox{width:calc(100% - 24px);margin-top:20px}}
-    .catalog-page{flex:0 0 100%;width:100%;min-width:100%;box-sizing:border-box;padding:0 0 12px;min-height:240px;animation:catalog-page-enter .38s ease both}
+    .catalog-page{flex:0 0 100%;width:100%;min-width:100%;box-sizing:border-box;padding:0 0 12px;min-height:0;animation:catalog-page-enter .38s ease both}
     .catalog-page>.wrap{width:min(var(--max),calc(100% - 48px));margin-inline:auto}
     .catalog-page .feature-strip{margin-top:18px;margin-bottom:28px}
     .catalog-page .updates-section,.catalog-page .faq-section,.catalog-page .suggestions-section{margin-top:18px;margin-bottom:18px}
@@ -625,7 +625,7 @@
         AFTERSTORE
       </a>
       <button class="menu" id="menu" aria-expanded="false" aria-controls="links" aria-label="Abrir menú">Menú</button>
-      <div class="links" id="links"><a href="#inicio">Inicio</a><a href="#detalles">Detalles</a><a href="#novedades">Novedades</a><a href="#info-oficial">Información oficial</a><a href="#favoritos">Favoritos</a><a class="nav-cta" href="#catalogo">Catálogo</a></div>
+      <div class="links" id="links"><a href="#inicio">Inicio</a><a href="#detalles">Detalles</a><a href="#novedades">Novedades</a><a href="#preguntas-frecuentes">Preguntas frecuentes</a><a href="#info-oficial">Información oficial</a><a href="#favoritos">Favoritos</a><a class="nav-cta" href="#catalogo">Catálogo</a></div>
     </nav>
   </header>
   <main id="main-content" tabindex="-1">
@@ -695,13 +695,6 @@
         </div>
           </section>
           <section class="catalog-page" aria-label="Página 3: novedades e información oficial">
-        <section class="updates-section" id="novedades"><span class="kicker">Lo último · versión actual</span><h2>Novedades de Afterstore</h2>
-          <article class="update-item"><strong>AfterStore v6.9 <span class="current-version">· versión actual</span></strong><p>Las cuatro páginas del carrusel mantienen la misma altura. Los artículos de una categoría seleccionada aparecen debajo de los controles y permanecen visibles al cambiar de página.</p></article>
-          <article class="update-item"><strong>AfterStore v6.7</strong><p>Rediseño visual, fondos dinámicos, microinteracciones, pantalla de carga mejorada y herramientas de accesibilidad.</p></article>
-          <article class="update-item"><strong>AfterStore v6.4–v6.6</strong><p>Centro de información oficial por categoría e integración del formulario de sugerencias mediante EmailJS.</p></article>
-          <article class="update-item"><strong>Registro de versiones · v6.3</strong><p>Se completó el historial del proyecto, desde v1.0 hasta v6.3, en el archivo VERSIONS.</p></article>
-          <article class="update-item"><strong>Funciones y navegación · v6.1–v6.2</strong><p>Se añadieron favoritos, vistos recientemente, novedades, pantalla de carga, preguntas frecuentes, sugerencias, filtros de categorías y mejoras de navegación.</p></article>
-        </section>
         <section class="updates-section" id="info-oficial"><span class="kicker">Fuentes verificadas</span><h2>Centro de información oficial</h2><p style="color:#c9aeb6">Selecciona el juego o plataforma del catálogo para consultar sus canales oficiales. Al abrirlos, saldrás de Afterstore.</p>
           <label class="official-selector-label" for="official-category-select">Categoría seleccionada</label>
           <select class="official-selector" id="official-category-select"><option value="">Selecciona una categoría</option></select>
@@ -710,12 +703,6 @@
         </section>
           </section>
           <section class="catalog-page" aria-label="Página 4: ayuda y sugerencias">
-        <section class="faq-section" id="preguntas-frecuentes"><span class="kicker">Ayuda</span><h2>Preguntas frecuentes</h2>
-          <details class="faq-item"><summary>¿Afterstore procesa compras o pagos?</summary><p>No. El sitio es demostrativo y no procesa pagos ni solicita datos personales.</p></details>
-          <details class="faq-item"><summary>¿Qué significa guardar un favorito?</summary><p>Guarda una ficha en este dispositivo para que puedas encontrarla más fácilmente. No realiza ninguna compra.</p></details>
-          <details class="faq-item"><summary>¿Cómo se actualiza el catálogo?</summary><p>Las novedades aparecen cuando se publica una nueva versión del sitio.</p></details>
-          <details class="faq-item"><summary>¿Dónde puedo consultar opciones autorizadas?</summary><p>Consulta directamente los canales oficiales de cada plataforma.</p></details>
-        </section>
         <section class="suggestions-section" id="sugerencias"><span class="kicker">Tu opinión</span><h2>Enviar una sugerencia</h2><p style="color:#c9aeb6;font-size:.88rem">Escribe una idea para mejorar Afterstore. Se enviará por correo para revisar tu sugerencia. No incluyas contraseñas, datos personales ni información privada.</p>
           <form class="suggestion-form" id="suggestion-form"><textarea id="suggestion-text" name="suggestion" maxlength="500" placeholder="¿Qué te gustaría ver en Afterstore?" required></textarea><div class="feature-actions"><button class="feature-action" id="suggestion-submit" type="submit">Enviar sugerencia</button></div><div class="suggestion-status" id="suggestion-status" role="status" aria-live="polite"></div></form>
         </section>
@@ -740,6 +727,19 @@
             <article class="details-card"><h3>preguntas frecuentes</h3><p>consulta la sección de ayuda del catálogo para conocer cómo funcionan los favoritos, las sugerencias y las actualizaciones.</p></article>
             <article class="details-card"><h3>privacidad</h3><p>los favoritos y el historial se guardan localmente en tu dispositivo. las sugerencias no se envían automáticamente.</p></article>
           </div>
+          <section class="updates-section" id="novedades"><span class="kicker">Lo último · versión actual</span><h2>Novedades de Afterstore</h2>
+          <article class="update-item"><strong>AfterStore v6.10 <span class="current-version">· versión actual</span></strong><p>Novedades y preguntas frecuentes ahora están disponibles desde el menú, dentro de Detalles. Los indicadores de página permanecen fijos debajo de las categorías y los demás slides se ajustan al alto de la primera página.</p></article>
+          <article class="update-item"><strong>AfterStore v6.7</strong><p>Rediseño visual, fondos dinámicos, microinteracciones, pantalla de carga mejorada y herramientas de accesibilidad.</p></article>
+          <article class="update-item"><strong>AfterStore v6.4–v6.6</strong><p>Centro de información oficial por categoría e integración del formulario de sugerencias mediante EmailJS.</p></article>
+          <article class="update-item"><strong>Registro de versiones · v6.3</strong><p>Se completó el historial del proyecto, desde v1.0 hasta v6.3, en el archivo VERSIONS.</p></article>
+          <article class="update-item"><strong>Funciones y navegación · v6.1–v6.2</strong><p>Se añadieron favoritos, vistos recientemente, novedades, pantalla de carga, preguntas frecuentes, sugerencias, filtros de categorías y mejoras de navegación.</p></article>
+        </section>
+          <section class="faq-section" id="preguntas-frecuentes"><span class="kicker">Ayuda</span><h2>Preguntas frecuentes</h2>
+          <details class="faq-item"><summary>¿Afterstore procesa compras o pagos?</summary><p>No. El sitio es demostrativo y no procesa pagos ni solicita datos personales.</p></details>
+          <details class="faq-item"><summary>¿Qué significa guardar un favorito?</summary><p>Guarda una ficha en este dispositivo para que puedas encontrarla más fácilmente. No realiza ninguna compra.</p></details>
+          <details class="faq-item"><summary>¿Cómo se actualiza el catálogo?</summary><p>Las novedades aparecen cuando se publica una nueva versión del sitio.</p></details>
+          <details class="faq-item"><summary>¿Dónde puedo consultar opciones autorizadas?</summary><p>Consulta directamente los canales oficiales de cada plataforma.</p></details>
+        </section>
         </div>
       </section>
     </section>
@@ -888,8 +888,10 @@
     const catalogTrack=document.getElementById('catalog-pages-track');
     const catalogPages=[...catalogTrack.querySelectorAll('.catalog-page')];
     function equalizeCatalogPages(){
+      catalogViewport.style.height='auto';
       catalogPages.forEach(page=>page.style.height='auto');
-      const height=Math.max(240,...catalogPages.map(page=>page.scrollHeight));
+      const height=Math.max(240,catalogPages[0].scrollHeight);
+      catalogViewport.style.height=height+'px';
       catalogViewport.style.setProperty('--catalog-pages-height',height+'px');
       catalogPages.forEach(page=>page.style.height=height+'px');
     }
@@ -954,6 +956,7 @@
       intro.hidden=true;
       catalog.hidden=false;
       detailsPanel.hidden=true;
+      requestAnimationFrame(equalizeCatalogPages);
       history.replaceState(null,'','#catalogo');
       catalog.scrollIntoView({behavior:'smooth',block:'start'});
     }
@@ -981,15 +984,19 @@
     });
 
     const detailsPanel=document.getElementById('detalles');
-    links.querySelectorAll('a[href="#detalles"]').forEach(link=>{
+    links.querySelectorAll('a[href="#detalles"],a[href="#novedades"],a[href="#preguntas-frecuentes"]').forEach(link=>{
       link.addEventListener('click',event=>{
         event.preventDefault();
         showCatalog();
         document.getElementById('roblox').hidden=true;
         document.getElementById('roblox-category').setAttribute('aria-expanded','false');
         detailsPanel.hidden=false;
-        history.replaceState(null,'','#detalles');
-        detailsPanel.scrollIntoView({behavior:'smooth',block:'start'});
+        const targetId=link.getAttribute('href').slice(1);
+        history.replaceState(null,'','#'+targetId);
+        requestAnimationFrame(()=>{
+          const target=document.getElementById(targetId);
+          (target||detailsPanel).scrollIntoView({behavior:'smooth',block:'start'});
+        });
       });
     });
     document.getElementById('catalog-back').addEventListener('click',()=>{
@@ -998,7 +1005,7 @@
 
 
 
-    links.querySelectorAll('a[href="#novedades"],a[href="#favoritos"],a[href="#info-oficial"]').forEach(link=>{
+    links.querySelectorAll('a[href="#favoritos"],a[href="#info-oficial"]').forEach(link=>{
       link.addEventListener('click',event=>{
         event.preventDefault();
         showCatalog();
@@ -1007,7 +1014,7 @@
         categoryLink.setAttribute('aria-expanded','false');
         const href=link.getAttribute('href');
         if(href==='#favoritos')goToCatalogPage(1);
-        else if(href==='#novedades'||href==='#info-oficial')goToCatalogPage(2);
+        else if(href==='#info-oficial')goToCatalogPage(2);
         catalogViewport.scrollIntoView({behavior:'smooth',block:'start'});
       });
     });
