@@ -345,6 +345,12 @@
     #category-empty{margin:12px 0 0;text-align:center;color:#c9aeb6;font-size:.9rem}
     @media(max-width:760px){.catalog-section{padding-top:76px}.catalog-back{top:16px;left:16px;padding:8px 11px;font-size:.85rem}.catalog-brand{padding-top:20px}.category-search-wrap{margin-bottom:24px}}
 
+
+    /* ajustes de navegación y botón principal */
+    .hero-copy .actions{justify-content:center}
+    .primary .button-arrow{display:inline-block;margin-left:9px;font-size:1.2em;line-height:1;transition:transform .2s}
+    .primary:hover .button-arrow{transform:translateX(4px)}
+
   </style>
 </head>
 <body>
@@ -364,7 +370,7 @@
         <span class="hero-brand">AFTERSTORE</span>
         <h1>Lo digital, <span>más simple.</span></h1>
         <p class="lead">Bienvenido a Afterstore. Un espacio para descubrir productos digitales autorizados, conocer novedades y encontrar información clara antes de elegir.</p>
-        <div class="actions"><a class="primary" id="open-catalog" href="#catalogo">Ver catálogo</a></div>
+        <div class="actions"><a class="primary" id="open-catalog" href="#catalogo">Ver catálogo <span class="button-arrow" aria-hidden="true">→</span></a></div>
       </div>
       <div class="visual" aria-label="Logotipo de Afterstore"><img class="hero-logo" src="assets/images/afterstorelogo1.png" alt="Logo de Afterstore"></div>
     </section>
@@ -433,12 +439,21 @@
     document.getElementById('year').textContent=new Date().getFullYear();
     const intro=document.getElementById('inicio');
     const catalog=document.getElementById('catalogo');
-    document.getElementById('open-catalog').addEventListener('click',event=>{
-      event.preventDefault();
+    function showCatalog(){
       intro.hidden=true;
       catalog.hidden=false;
       history.replaceState(null,'','#catalogo');
       catalog.scrollIntoView({behavior:'smooth',block:'start'});
+    }
+    document.getElementById('open-catalog').addEventListener('click',event=>{
+      event.preventDefault();
+      showCatalog();
+    });
+    links.querySelectorAll('a[href="#catalogo"]').forEach(link=>{
+      link.addEventListener('click',event=>{
+        event.preventDefault();
+        showCatalog();
+      });
     });
 
 
