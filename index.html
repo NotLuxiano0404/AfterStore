@@ -38,7 +38,36 @@
     .card h3{margin:0 0 8px;font-size:1.12rem}.card p{margin:0;font-size:.94rem}
     .notice{margin-top:22px;padding:18px 20px;border:1px solid #d3264f55;background:#d3264f12;border-radius:16px;color:#e8cbd4;font-size:.9rem}
     .bottom{padding:45px 0 30px;border-top:1px solid #ffffff16}.foot{display:flex;align-items:center;justify-content:space-between;gap:20px;color:var(--muted);font-size:.88rem}.foot strong{color:white;letter-spacing:.12em}
-    @media(max-width:760px){.wrap{width:min(100% - 30px,var(--max))}.nav{min-height:66px}.menu{display:block}.links{display:none;position:absolute;top:66px;left:0;right:0;padding:18px 22px 22px;background:#16090ef7;border-bottom:1px solid var(--line);flex-direction:column;align-items:stretch;gap:17px}.links.open{display:flex}.links .nav-cta{text-align:center}.hero{padding:65px 0 45px;grid-template-columns:1fr;gap:15px;min-height:auto}.hero-copy{text-align:center}.hero .lead{margin-inline:auto}.actions{justify-content:center}.visual{min-height:300px}.orb{width:235px}.orbit{width:315px}.bag{transform:scale(.82) rotate(-7deg)}section{padding:48px 0}.grid{grid-template-columns:1fr}.card{min-height:0}.foot{flex-direction:column;text-align:center}}
+
+    .catalog-section{position:relative;overflow:hidden;background:radial-gradient(ellipse at 50% 15%,#48102666,transparent 58%)}
+    .catalog-gradient{background:linear-gradient(100deg,#ff8ba7,#d3264f);background-clip:text;color:transparent}
+    .catalog-toolbar{max-width:850px;margin:0 auto 28px;padding:18px;border:1px solid #73304a;background:linear-gradient(145deg,#24101bdf,#17090ff2);border-radius:22px;box-shadow:0 18px 55px #0005}
+    .searchbox{height:56px;display:flex;align-items:center;gap:12px;padding:0 16px;background:#10070a;border:1px solid #673047;border-radius:15px;color:#ff9bb2}
+    .searchbox:focus-within{border-color:#ff6689;box-shadow:0 0 0 3px #d3264f25}
+    .searchbox svg{width:22px;flex:none}.searchbox input{width:100%;border:0;outline:0;background:transparent;color:white;font:inherit;font-size:1rem}.searchbox input::placeholder{color:#987b85}.searchbox kbd{border:1px solid #633047;border-radius:6px;padding:2px 7px;color:#c9aeb6;font-size:.75rem}
+    .suggest-area{padding:15px 2px 0}.suggest-label{display:flex;align-items:center;gap:9px;color:#c9aeb6;font-size:.75rem;font-weight:800;text-transform:uppercase;letter-spacing:.13em;margin-bottom:10px}.live-dot{width:7px;height:7px;border-radius:50%;background:#ff6689;box-shadow:0 0 12px #ff6689}
+    .suggestions{display:flex;gap:9px;flex-wrap:wrap}.suggestion{border:1px solid #663047;background:#2b101c;color:#f7dce4;border-radius:99px;padding:8px 13px;font:inherit;font-size:.82rem;cursor:pointer;transition:.2s}.suggestion:hover{background:#7f1737;border-color:#ff7898;transform:translateY(-2px)}
+    .catalog-meta{display:flex;justify-content:space-between;gap:12px;color:#b99aa5;font-size:.82rem;margin:0 2px 14px}
+    .package-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:15px}
+    .package-card{position:relative;overflow:hidden;display:flex;flex-direction:column;align-items:center;min-height:225px;padding:18px 14px 16px;border:1px solid #5a263d;border-radius:20px;background:linear-gradient(155deg,#2b1020,#17090f 75%);color:#fff7f8;text-align:center;cursor:pointer;transition:transform .22s,border-color .22s,box-shadow .22s}
+    .package-card:before{content:"";position:absolute;width:150px;height:150px;border-radius:50%;background:#d3264f18;filter:blur(20px);top:-90px;right:-50px;transition:.25s}
+    .package-card:hover,.package-card:focus-visible{transform:translateY(-5px);border-color:#f15a7c;box-shadow:0 15px 35px #d3264f24;outline:none}
+    .package-tag{align-self:flex-end;position:relative;padding:4px 8px;border-radius:99px;background:#d3264f22;color:#ff9bb2;font-size:.65rem;text-transform:uppercase;letter-spacing:.1em;font-weight:850}
+    .package-orb{position:relative;display:grid;place-items:center;width:82px;height:82px;margin:8px 0 12px;border-radius:50%;background:radial-gradient(circle at 32% 25%,#ff91aa,#c51f49 65%,#650d2a);box-shadow:0 8px 24px #d3264f45,inset 0 1px 8px #ffffff55;font-size:1.15rem;font-weight:900;letter-spacing:-.04em}
+    .package-card strong{font-size:1.03rem}.package-sub{color:#b99aa5;font-size:.75rem;margin-top:3px}.package-action{margin-top:auto;padding-top:13px;color:#ff91aa;font-size:.78rem;font-weight:800}.package-action b{padding-left:5px}
+    .empty-state{padding:35px 15px;text-align:center;color:#d9bac5;border:1px dashed #71324b;border-radius:18px;margin-top:12px}
+    .modal-backdrop{position:fixed;inset:0;z-index:30;display:grid;place-items:center;padding:18px;background:#080307d9;backdrop-filter:blur(9px)}
+    .modal-backdrop[hidden]{display:none}.package-modal{position:relative;width:min(100%,440px);padding:34px 28px 27px;border:1px solid #a53a5c;border-radius:27px;background:radial-gradient(circle at 50% 0%,#52142c,#1b0b12 58%);box-shadow:0 25px 90px #000b;text-align:center;animation:modal-in .2s ease-out}
+    @keyframes modal-in{from{opacity:0;transform:translateY(12px) scale(.98)}to{opacity:1;transform:none}}
+    .modal-close{position:absolute;top:13px;right:15px;width:36px;height:36px;border:1px solid #71324b;border-radius:50%;background:#2b101c;color:white;font-size:1.5rem;cursor:pointer}
+    .modal-kicker{color:#ff91aa;font-size:.72rem;font-weight:850;letter-spacing:.13em;text-transform:uppercase}
+    .modal-orb{display:grid;place-items:center;width:106px;height:106px;margin:20px auto 13px;border-radius:50%;background:radial-gradient(circle at 32% 25%,#ff91aa,#c51f49 65%,#650d2a);box-shadow:0 12px 35px #d3264f55;font-size:1.35rem;font-weight:900}
+    .package-modal h2{font-size:1.8rem;margin:0 0 8px}.package-modal p{color:#c9aeb6;margin:0 auto 20px;max-width:330px}
+    .modal-detail{display:flex;justify-content:space-between;gap:15px;padding:13px 0;border-top:1px solid #ffffff18;text-align:left;font-size:.88rem}.modal-detail span{color:#c9aeb6}.demo-status{color:#ff91aa}
+    .modal-footnote{margin-top:18px;padding:12px;border-radius:12px;background:#d3264f16;color:#e8cbd4;font-size:.78rem}
+    @media(max-width:900px){.package-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+    @media(max-width:600px){.package-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.package-card{min-height:205px;padding:13px 9px}.package-orb{width:72px;height:72px;font-size:1rem}.catalog-toolbar{padding:13px}.catalog-meta{font-size:.72rem}.package-modal{padding:32px 20px 22px}}
+\n    @media(max-width:760px){.wrap{width:min(100% - 30px,var(--max))}.nav{min-height:66px}.menu{display:block}.links{display:none;position:absolute;top:66px;left:0;right:0;padding:18px 22px 22px;background:#16090ef7;border-bottom:1px solid var(--line);flex-direction:column;align-items:stretch;gap:17px}.links.open{display:flex}.links .nav-cta{text-align:center}.hero{padding:65px 0 45px;grid-template-columns:1fr;gap:15px;min-height:auto}.hero-copy{text-align:center}.hero .lead{margin-inline:auto}.actions{justify-content:center}.visual{min-height:300px}.orb{width:235px}.orbit{width:315px}.bag{transform:scale(.82) rotate(-7deg)}section{padding:48px 0}.grid{grid-template-columns:1fr}.card{min-height:0}.foot{flex-direction:column;text-align:center}}
     @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important}}
   </style>
 </head>
@@ -73,12 +102,54 @@
         </div>
       </div>
     </section>
-    <section id="catalogo">
+    <section id="catalogo" class="catalog-section">
       <div class="wrap">
-        <div class="section-head"><span class="kicker">Próximamente</span><h2>El catálogo está tomando forma.</h2><p>Estamos preparando esta sección para mostrar productos digitales que podamos ofrecer de manera autorizada.</p></div>
-        <div class="notice"><strong>Importante:</strong> Afterstore no está afiliada a Roblox ni a otras plataformas. Cualquier producto relacionado con terceros deberá ofrecerse únicamente mediante canales y autorizaciones oficiales. Por ahora, esta web es una presentación informativa y no procesa pagos ni recopila datos personales.</div>
+        <div class="section-head"><span class="kicker">explora el catálogo</span><h2>encuentra tu próximo <span class="catalog-gradient">favorito.</span></h2><p>explora los paquetes de referencia y abre cada ficha para conocer sus detalles.</p></div>
+        <div class="catalog-toolbar">
+          <label class="searchbox" for="package-search"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8" stroke="currentColor" stroke-width="1.8"/><path d="m16 16 4.5 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><input id="package-search" type="search" placeholder="busca por cantidad... ej. 500" autocomplete="off"><kbd>/</kbd></label>
+          <div class="suggest-area"><div class="suggest-label"><span>tendencias para ti</span><span class="live-dot"></span></div><div class="suggestions" id="suggestions" aria-label="Sugerencias principales"></div></div>
+        </div>
+        <div class="catalog-meta"><span id="result-count">22 paquetes de referencia</span><span>selecciona una tarjeta para ver más</span></div>
+        <div class="package-grid" id="package-grid">
+          <button class="package-card" data-amount="50" type="button"><span class="package-tag">inicial</span><span class="package-orb">50</span><strong>50 robux</strong><span class="package-sub">paquete de referencia</span><span class="package-action">ver detalles <b>↗</b></span></button>
+          <button class="package-card" data-amount="100" type="button"><span class="package-tag">popular</span><span class="package-orb">100</span><strong>100 robux</strong><span class="package-sub">paquete de referencia</span><span class="package-action">ver detalles <b>↗</b></span></button>
+          <button class="package-card" data-amount="150" type="button"><span class="package-tag">inicial</span><span class="package-orb">150</span><strong>150 robux</strong><span class="package-sub">paquete de referencia</span><span class="package-action">ver detalles <b>↗</b></span></button>
+          <button class="package-card" data-amount="200" type="button"><span class="package-tag">popular</span><span class="package-orb">200</span><strong>200 robux</strong><span class="package-sub">paquete de referencia</span><span class="package-action">ver detalles <b>↗</b></span></button>
+          <button class="package-card" data-amount="300" type="button"><span class="package-tag">popular</span><span class="package-orb">300</span><strong>300 robux</strong><span class="package-sub">paquete de referencia</span><span class="package-action">ver detalles <b>↗</b></span></button>
+          <button class="package-card" data-amount="400" type="button"><span class="package-tag">popular</span><span class="package-orb">400</span><strong>400 robux</strong><span class="package-sub">paquete de referencia</span><span class="package-action">ver detalles <b>↗</b></span></button>
+          <button class="package-card" data-amount="500" type="button"><span class="package-tag">destacado</span><span class="package-orb">500</span><strong>500 robux</strong><span class="package-sub">paquete de referencia</span><span class="package-action">ver detalles <b>↗</b></span></button>
+          <button class="package-card" data-amount="600" type="button"><span class="package-tag">popular</span><span class="package-orb">600</span><strong>600 robux</strong><span class="package-sub">paquete de referencia</span><span class="package-action">ver detalles <b>↗</b></span></button>
+          <button class="package-card" data-amount="800" type="button"><span class="package-tag">destacado</span><span class="package-orb">800</span><strong>800 robux</strong><span class="package-sub">paquete de referencia</span><span class="package-action">ver detalles <b>↗</b></span></button>
+          <button class="package-card" data-amount="1000" type="button"><span class="package-tag">destacado</span><span class="package-orb">1.000</span><strong>1.000 robux</strong><span class="package-sub">paquete de referencia</span><span class="package-action">ver detalles <b>↗</b></span></button>
+          <button class="package-card" data-amount="1200" type="button"><span class="package-tag">plus</span><span class="package-orb">1.200</span><strong>1.200 robux</strong><span class="package-sub">paquete de referencia</span><span class="package-action">ver detalles <b>↗</b></span></button>
+          <button class="package-card" data-amount="1500" type="button"><span class="package-tag">plus</span><span class="package-orb">1.500</span><strong>1.500 robux</strong><span class="package-sub">paquete de referencia</span><span class="package-action">ver detalles <b>↗</b></span></button>
+          <button class="package-card" data-amount="1700" type="button"><span class="package-tag">plus</span><span class="package-orb">1.700</span><strong>1.700 robux</strong><span class="package-sub">paquete de referencia</span><span class="package-action">ver detalles <b>↗</b></span></button>
+          <button class="package-card" data-amount="2000" type="button"><span class="package-tag">plus</span><span class="package-orb">2.000</span><strong>2.000 robux</strong><span class="package-sub">paquete de referencia</span><span class="package-action">ver detalles <b>↗</b></span></button>
+          <button class="package-card" data-amount="2500" type="button"><span class="package-tag">plus</span><span class="package-orb">2.500</span><strong>2.500 robux</strong><span class="package-sub">paquete de referencia</span><span class="package-action">ver detalles <b>↗</b></span></button>
+          <button class="package-card" data-amount="2800" type="button"><span class="package-tag">plus</span><span class="package-orb">2.800</span><strong>2.800 robux</strong><span class="package-sub">paquete de referencia</span><span class="package-action">ver detalles <b>↗</b></span></button>
+          <button class="package-card" data-amount="3000" type="button"><span class="package-tag">plus</span><span class="package-orb">3.000</span><strong>3.000 robux</strong><span class="package-sub">paquete de referencia</span><span class="package-action">ver detalles <b>↗</b></span></button>
+          <button class="package-card" data-amount="3500" type="button"><span class="package-tag">plus</span><span class="package-orb">3.500</span><strong>3.500 robux</strong><span class="package-sub">paquete de referencia</span><span class="package-action">ver detalles <b>↗</b></span></button>
+          <button class="package-card" data-amount="4000" type="button"><span class="package-tag">plus</span><span class="package-orb">4.000</span><strong>4.000 robux</strong><span class="package-sub">paquete de referencia</span><span class="package-action">ver detalles <b>↗</b></span></button>
+          <button class="package-card" data-amount="4500" type="button"><span class="package-tag">plus</span><span class="package-orb">4.500</span><strong>4.500 robux</strong><span class="package-sub">paquete de referencia</span><span class="package-action">ver detalles <b>↗</b></span></button>
+          <button class="package-card" data-amount="5000" type="button"><span class="package-tag">plus</span><span class="package-orb">5.000</span><strong>5.000 robux</strong><span class="package-sub">paquete de referencia</span><span class="package-action">ver detalles <b>↗</b></span></button>
+          <button class="package-card" data-amount="7500" type="button"><span class="package-tag">máximo</span><span class="package-orb">7.500</span><strong>7.500 robux</strong><span class="package-sub">paquete de referencia</span><span class="package-action">ver detalles <b>↗</b></span></button>
+        </div>
+        <div class="empty-state" id="empty-state" hidden>no encontramos paquetes con esa búsqueda. prueba con otra cantidad.</div>
+        <div class="notice"><strong>modo demostración:</strong> estos paquetes son referencias visuales. no tienen precio ni disponibilidad de compra en afterstore. no se procesan pagos ni se recopilan datos personales. cualquier producto de terceros debe adquirirse únicamente por canales oficiales autorizados.</div>
       </div>
     </section>
+    <div class="modal-backdrop" id="package-modal" hidden>
+      <section class="package-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+        <button class="modal-close" id="modal-close" type="button" aria-label="cerrar">×</button>
+        <span class="modal-kicker">ficha del paquete · demostración</span>
+        <div class="modal-orb" id="modal-orb">500</div>
+        <h2 id="modal-title">paquete de referencia</h2>
+        <p id="modal-description">esta ficha muestra cómo se vería la información de un paquete.</p>
+        <div class="modal-detail"><span>cantidad de referencia</span><strong id="modal-amount">500 robux</strong></div>
+        <div class="modal-detail"><span>estado</span><strong class="demo-status">solo demostración</strong></div>
+        <div class="modal-footnote">no disponible para compra desde esta página. consulta los canales oficiales de la plataforma para opciones autorizadas.</div>
+      </section>
+    </div>
   </main>
   <footer class="bottom"><div class="wrap foot"><strong>AFTERSTORE</strong><span>Tu espacio digital · <span id="year"></span></span><span>Una tienda en construcción.</span></div></footer>
   <script>
@@ -86,6 +157,50 @@
     menu.addEventListener('click',()=>{const open=links.classList.toggle('open');menu.setAttribute('aria-expanded',String(open));});
     links.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{links.classList.remove('open');menu.setAttribute('aria-expanded','false');}));
     document.getElementById('year').textContent=new Date().getFullYear();
+
+    const search=document.getElementById('package-search');
+    const cards=[...document.querySelectorAll('.package-card')];
+    const grid=document.getElementById('package-grid');
+    const count=document.getElementById('result-count');
+    const empty=document.getElementById('empty-state');
+    const suggestions=document.getElementById('suggestions');
+    const modal=document.getElementById('package-modal');
+    const closeModal=document.getElementById('modal-close');
+    const interest={};
+    const numberFormat=n=>Number(n).toLocaleString('es-CO');
+    function updateSuggestions(){
+      const query=search.value.trim().replace(/[^0-9]/g,'');
+      let pool=cards.map(card=>Number(card.dataset.amount));
+      if(query){const matching=pool.filter(n=>String(n).includes(query));if(matching.length)pool=matching;}
+      pool.sort((a,b)=>(interest[b]||0)-(interest[a]||0)||Math.abs(a-(query?Number(query):500))-Math.abs(b-(query?Number(query):500)));
+      const picks=pool.slice(0,3);
+      suggestions.replaceChildren(...picks.map(amount=>{
+        const button=document.createElement('button');
+        button.type='button';button.className='suggestion';button.textContent=numberFormat(amount)+' robux';button.addEventListener('click',()=>{search.value=String(amount);filterPackages();const target=cards.find(card=>Number(card.dataset.amount)===amount);if(target)openPackage(target);});
+        return button;
+      }));
+    }
+    function filterPackages(){
+      const query=search.value.trim().toLowerCase().replace(/[.\s]/g,'');
+      let visible=0;
+      cards.forEach(card=>{const amount=card.dataset.amount;const matches=!query||amount.includes(query)||('robux'+amount).includes(query)||('robux'+numberFormat(amount).replace(/\./g,'')).includes(query);card.hidden=!matches;if(matches)visible++;});
+      count.textContent=visible+' de '+cards.length+' paquetes';empty.hidden=visible!==0;updateSuggestions();
+    }
+    function openPackage(card){
+      const amount=Number(card.dataset.amount);interest[amount]=(interest[amount]||0)+1;
+      document.getElementById('modal-orb').textContent=numberFormat(amount);
+      document.getElementById('modal-title').textContent=numberFormat(amount)+' robux';
+      document.getElementById('modal-amount').textContent=numberFormat(amount)+' robux';
+      document.getElementById('modal-description').textContent='ficha demostrativa del paquete de '+numberFormat(amount)+' robux. aquí se mostrarían sus características y condiciones cuando exista una oferta autorizada.';
+      modal.hidden=false;document.body.style.overflow='hidden';closeModal.focus();updateSuggestions();
+    }
+    cards.forEach(card=>card.addEventListener('click',()=>openPackage(card)));
+    search.addEventListener('input',filterPackages);
+    function hideModal(){modal.hidden=true;document.body.style.overflow='';}
+    closeModal.addEventListener('click',hideModal);
+    modal.addEventListener('click',event=>{if(event.target===modal)hideModal();});
+    document.addEventListener('keydown',event=>{if(event.key==='Escape'&&!modal.hidden)hideModal();if(event.key==='/'&&document.activeElement!==search){event.preventDefault();search.focus();}});
+    filterPackages();
   </script>
 </body>
 </html>
