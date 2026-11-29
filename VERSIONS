@@ -1,0 +1,34 @@
+VERSIONS
+========
+
+registro de versiones y cambios de afterstore.
+
+[2026-11-29] - actualizacion de funcionalidades
+- se incorporo el sistema de favoritos para guardar paquetes en el dispositivo.
+- se agrego la seccion de novedades.
+- se incorporo el historial de elementos vistos recientemente.
+- se agrego una pantalla de carga con el logotipo de afterstore.
+- se mejoro la navegacion del menu, especialmente en dispositivos moviles.
+- se añadieron filtros para las categorias.
+- se agregaron las secciones de preguntas frecuentes y sugerencias.
+- se ampliaron los detalles informativos sobre afterstore y privacidad.
+- se añadieron etiquetas visuales para identificar categorias.
+
+[2026-11-29] - mejoras de catalogo y navegacion
+- se agrego la seccion detalles al menu principal.
+- se reorganizo la navegacion para mostrar detalles antes de catalogo.
+- se ajustaron elementos visuales del catalogo y sus categorias.
+
+[2026-11-29] - mejoras de identidad visual
+- se incorporaron fondos e imagenes de marca.
+- se ajustaron la presentacion del logotipo y las tarjetas.
+- se optimizo la presentacion del catalogo para dispositivos moviles.
+
+[2026-11-29] - version pwa
+- afterstore se preparo para instalarse como aplicacion web progresiva (pwa).
+
+NOTAS
+-----
+- este archivo documenta cambios del proyecto; no representa un numero de version semantico.
+- los favoritos y el historial se almacenan localmente en el dispositivo del usuario.
+- afterstore mantiene su caracter informativo y demostrativo.
