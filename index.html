@@ -445,6 +445,18 @@
       history.replaceState(null,'','#catalogo');
       catalog.scrollIntoView({behavior:'smooth',block:'start'});
     }
+    function showIntro(){
+      catalog.hidden=true;
+      intro.hidden=false;
+      history.replaceState(null,'','#inicio');
+      intro.scrollIntoView({behavior:'smooth',block:'start'});
+    }
+    links.querySelectorAll('a[href="#inicio"]').forEach(link=>{
+      link.addEventListener('click',event=>{
+        event.preventDefault();
+        showIntro();
+      });
+    });
     document.getElementById('open-catalog').addEventListener('click',event=>{
       event.preventDefault();
       showCatalog();
