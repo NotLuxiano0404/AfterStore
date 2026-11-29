@@ -557,6 +557,7 @@
     function showCatalog(){
       intro.hidden=true;
       catalog.hidden=false;
+      detailsPanel.hidden=true;
       history.replaceState(null,'','#catalogo');
       catalog.scrollIntoView({behavior:'smooth',block:'start'});
     }
