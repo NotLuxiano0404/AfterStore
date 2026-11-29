@@ -114,6 +114,8 @@ v6.3 - creación del archivo VERSIONS para documentar el historial del proyecto.
 
 v6.5 - el centro de información oficial ahora permite seleccionar una categoría y muestra los enlaces correspondientes; queda preparado para incorporar fuentes de nuevos juegos y plataformas.
 
+v6.6 - integración de EmailJS en el formulario de sugerencias, con envío por correo, estados de confirmación y control básico de frecuencia.
+
 NOTAS
 -----
 - algunas modificaciones menores y cargas de archivos se agruparon con la mejora visual o funcional correspondiente.
