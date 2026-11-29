@@ -126,6 +126,54 @@
       .searchbox kbd{display:none}
     }
     @media(prefers-reduced-motion:reduce){.package-card,.suggestion{transition:none}}
+\n
+    /* Android y móviles: composición centrada */
+    @media(max-width:760px){
+      .hero-copy,.hero-copy .lead,.section-head{text-align:center;margin-left:auto;margin-right:auto}
+      .hero-copy .eyebrow{margin-inline:auto}
+      .actions{justify-content:center}
+      #ventajas .grid{justify-items:center}
+      #ventajas .card{width:100%;text-align:center}
+      #ventajas .iconbox{margin:0 auto 16px}
+      .catalog-section .section-head{text-align:center}
+      .catalog-toolbar{width:100%;margin-inline:auto;text-align:center}
+      .searchbox{justify-content:center;text-align:left}
+      .suggest-area{text-align:center}
+      .suggest-label{justify-content:center}
+      .suggestions{justify-content:center}
+      .catalog-meta{justify-content:center;flex-wrap:wrap;text-align:center}
+      .catalog-meta span:last-child{max-width:none;text-align:center}
+      .package-grid{justify-items:stretch}
+      .package-card{align-items:center;text-align:center}
+      .package-tag{align-self:center}
+      .package-icon{margin:0 auto 10px}
+      .package-action{justify-content:center;gap:6px}
+      .notice{text-align:center;margin-inline:auto}
+      .package-modal{text-align:center;margin:auto}
+      .modal-detail{text-align:left}
+      .bottom .foot{text-align:center;align-items:center}
+    }
+    @media(max-width:420px){
+      .wrap{width:calc(100% - 28px)}
+      .hero{padding-top:48px}
+      .visual{min-height:250px}
+      .catalog-section{padding:44px 0}
+      .catalog-toolbar{padding:12px}
+      .searchbox{height:50px;padding-inline:12px}
+      .searchbox input{font-size:.92rem;text-align:center}
+      .suggestions{gap:7px}
+      .suggestion{font-size:.76rem;padding:8px 10px}
+      .package-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+      .package-card{min-height:174px;padding:12px 8px}
+      .package-card strong{font-size:.92rem}
+      .package-sub{font-size:.7rem}
+      .package-action{font-size:.7rem}
+      .notice{padding:14px;font-size:.8rem}
+    }
+    @media(max-width:340px){
+      .package-grid{grid-template-columns:1fr}
+      .package-card{min-height:160px}
+    }
 \n  </style>
 </head>
 <body>
@@ -245,7 +293,7 @@
     }
     function openPackage(card){
       const amount=Number(card.dataset.amount);interest[amount]=(interest[amount]||0)+1;
-      document.getElementById('modal-orb').textContent=numberFormat(amount);
+      document.getElementById('modal-orb').setAttribute('aria-label',numberFormat(amount)+' robux');
       document.getElementById('modal-title').textContent=numberFormat(amount)+' robux';
       document.getElementById('modal-amount').textContent=numberFormat(amount)+' robux';
       document.getElementById('modal-description').textContent='ficha demostrativa del paquete de '+numberFormat(amount)+' robux. aquí se mostrarían sus características y condiciones cuando exista una oferta autorizada.';
