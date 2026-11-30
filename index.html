@@ -1324,7 +1324,7 @@
     const catalogViewport=document.getElementById('catalog-pages-viewport');
     const catalogTrack=document.getElementById('catalog-pages-track');
     const robloxPanel=document.getElementById('roblox');
-    const categoryWrap=document.querySelector('#catalogo > .wrap:has(.filter-row)');
+    const categoryWrap=document.querySelector('.filter-row').parentElement;
     const categoryFilters=categoryWrap.querySelector('.filter-row');
     const categoryGrid=categoryWrap.querySelector('.category-grid');
     const firstCatalogPage=document.createElement('section');
