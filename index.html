@@ -631,6 +631,38 @@
       .favorite-action{margin-top:12px;padding:10px 12px}
       .modal-footnote{margin-top:12px;padding:9px;font-size:.72rem;line-height:1.35}
     }
+
+    /* botón de cierre: centrado óptico y área táctil consistente */
+    .package-modal .modal-close{
+      position:absolute;top:14px;right:14px;z-index:2;
+      display:grid;place-items:center;
+      width:40px;height:40px;min-width:40px;min-height:40px;
+      margin:0;padding:0;box-sizing:border-box;
+      border:1px solid #9a4964;border-radius:50%;
+      background:linear-gradient(145deg,#3a1727,#210d17);
+      color:#fff;line-height:0;font-size:0;
+      box-shadow:0 4px 14px #0005,inset 0 1px #ffffff12;
+      cursor:pointer;appearance:none;-webkit-appearance:none;
+      transition:background .18s ease,border-color .18s ease,box-shadow .18s ease,transform .18s ease;
+    }
+    .package-modal .modal-close svg{
+      display:block;width:17px;height:17px;overflow:visible;
+      fill:none;stroke:currentColor;stroke-width:2;
+      stroke-linecap:round;stroke-linejoin:round;
+    }
+    .package-modal .modal-close:hover{
+      background:linear-gradient(145deg,#6a203d,#3b1426);
+      border-color:#ff91aa;box-shadow:0 0 0 3px #ff91aa20,0 6px 16px #0006;
+      transform:rotate(90deg);
+    }
+    .package-modal .modal-close:active{transform:scale(.94)}
+    .package-modal .modal-close:focus-visible{
+      outline:3px solid #ff91aa;outline-offset:3px;
+    }
+    @media(max-width:600px){
+      .package-modal .modal-close{top:10px;right:10px;width:36px;height:36px;min-width:36px;min-height:36px}
+      .package-modal .modal-close svg{width:15px;height:15px}
+    }
 </style>
 </head>
 <body>
@@ -791,7 +823,7 @@
     </section>
     <div class="modal-backdrop" id="package-modal" hidden>
       <section class="package-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
-        <button class="modal-close" id="modal-close" type="button" aria-label="Cerrar">×</button>
+        <button class="modal-close" id="modal-close" type="button" aria-label="Cerrar"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
         <span class="modal-kicker">Ficha del paquete · demostración</span>
         <div class="modal-orb" id="modal-orb" aria-hidden="true"><img loading="lazy" decoding="async" src="assets/images/robuxlogo1.png" alt=""></div>
         <h2 id="modal-title">Paquete de referencia</h2>
