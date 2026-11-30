@@ -1709,9 +1709,6 @@
       quineFields.hidden=!quine;cardFields.hidden=quine;
       quineButton.setAttribute('aria-pressed',String(quine));
       cardButton.setAttribute('aria-pressed',String(!quine));
-      document.getElementById('quine-number').required=quine;
-      document.getElementById('quine-name').required=quine;
-      document.getElementById('quine-document').required=false;
       document.getElementById('checkout-submit').hidden=quine;
       checkoutResult.hidden=true;
     }
