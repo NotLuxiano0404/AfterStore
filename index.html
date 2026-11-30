@@ -465,26 +465,7 @@
       position:relative;
       isolation:isolate;
       overflow:hidden;
-      background:#17090f;
-    }
-    #fc-points-category::before{
-      content:"";
-      position:absolute;
-      z-index:0;
-      inset:0;
-      pointer-events:none;
-      background:
-        linear-gradient(90deg,#17090f 0%,#17090f 28%,rgba(23,9,15,.82) 52%,rgba(23,9,15,.48) 100%),
-        url("assets/images/fcbanner.jpeg") right center / cover no-repeat;
-      opacity:.9;
-    }
-    #fc-points-category>*{position:relative;z-index:1}
-    @media(max-width:600px){
-      #fc-points-category::before{
-        background:
-          linear-gradient(90deg,#17090f 0%,#17090f 28%,rgba(23,9,15,.82) 52%,rgba(23,9,15,.48) 100%),
-          url("assets/images/fcbanner.jpeg") right center / cover no-repeat;
-      }
+      background:linear-gradient(90deg,#17090f 0%,#17090f 28%,rgba(12,4,8,.82) 52%,rgba(12,4,8,.48) 100%),url("assets/images/fcbanner.jpeg") center / cover no-repeat;
     }
     #vbucks-category,#minecoins-category,#genesis-category,#fc-points-category{
       position:relative;
