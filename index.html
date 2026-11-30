@@ -1411,31 +1411,28 @@
     const detailsGrid=detailsPanel.querySelector('.details-grid');
     const updatesPanel=document.getElementById('novedades');
     const faqPanel=document.getElementById('preguntas-frecuentes');
-    const catalogViewport=document.getElementById('catalog-pages-viewport');
     const catalogHeading=catalog.querySelector('.catalog-shared-heading');
-    const categorySearchWrap=catalog.querySelector('.category-search-wrap');
-    const catalogPageControls=catalog.querySelector('.catalog-page-controls');
 
     function closeMenu(){
       links.classList.remove('open');
       menu.setAttribute('aria-expanded','false');
     }
-    function showIntro(){
+    function showIntro(updateHistory=true){
       intro.hidden=false;
       catalog.hidden=true;
       catalog.classList.remove('info-mode');
-      history.pushState(null,'','#inicio');
+      if(updateHistory)history.pushState(null,'','#inicio');
       closeMenu();
       window.scrollTo({top:0,behavior:'smooth'});
     }
-    function showCatalog(){
+    function showCatalog(updateHistory=true){
       intro.hidden=true;
       catalog.hidden=false;
       catalog.classList.remove('info-mode');
       detailsPanel.hidden=true;
       officialPanel.hidden=true;
       requestAnimationFrame(equalizeCatalogPages);
-      history.pushState(null,'','#catalogo');
+      if(updateHistory)history.pushState(null,'','#catalogo');
       closeMenu();
       catalog.scrollIntoView({behavior:'smooth',block:'start'});
     }
@@ -1463,13 +1460,13 @@
       });
     }
     function navigate(route,updateHistory=true){
-      if(route==='inicio'){showIntro();return;}
-      if(route==='catalogo'){showCatalog();return;}
+      if(route==='inicio'){showIntro(updateHistory);return;}
+      if(route==='catalogo'){showCatalog(updateHistory);return;}
       if(['detalles','novedades','preguntas-frecuentes','info-oficial'].includes(route)){
         showInfoPage(route,updateHistory);
         return;
       }
-      showIntro();
+      showIntro(updateHistory);
     }
     links.querySelectorAll('a[href^="#"]').forEach(link=>{
       link.addEventListener('click',event=>{
