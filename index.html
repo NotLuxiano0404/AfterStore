@@ -1245,7 +1245,8 @@
           <span id="cart-summary">0 artículos</span>
           <button class="cart-clear" id="cart-clear" type="button">Vaciar carrito</button>
         </div>
-        <p class="cart-note">Carrito de demostración. Los paquetes no están disponibles para su compra desde esta página.</p>
+        <button class="checkout-submit cart-next" id="cart-next" type="button" disabled>Siguiente</button>
+        <p class="cart-note">Carrito de demostración. El pago es completamente ficticio; no introduzcas datos financieros reales.</p>
       </section>
     </div>
   </main>
@@ -1498,12 +1499,14 @@
     const cartItemsNode=document.getElementById('cart-items');
     const cartCountNode=document.getElementById('cart-count');
     const cartSummaryNode=document.getElementById('cart-summary');
+    const cartNext=document.getElementById('cart-next');
     const cart=[];
     const cartNumberFormat=n=>Number(n).toLocaleString('es-CO');
     function renderCart(){
       const total=cart.reduce((sum,item)=>sum+item.quantity,0);
       cartCountNode.textContent=String(total);
       cartSummaryNode.textContent=total+' '+(total===1?'artículo':'artículos');
+      cartNext.disabled=total===0;
       cartItemsNode.replaceChildren();
       if(!cart.length){
         const emptyMessage=document.createElement('p');
@@ -1588,6 +1591,7 @@
 
     const checkoutBackdrop=document.getElementById('checkout-backdrop');
     const checkoutNext=document.getElementById('checkout-next');
+    let checkoutReturnToCart=false;
     const checkoutClose=document.getElementById('checkout-close');
     const checkoutBack=document.getElementById('checkout-back');
     const checkoutForm=document.getElementById('checkout-form');
@@ -1612,20 +1616,39 @@
       document.getElementById('network-siva').setAttribute('aria-pressed',String(network==='siva'));
       document.getElementById('network-cardmaster').setAttribute('aria-pressed',String(network==='cardmaster'));
     }
-    checkoutNext.addEventListener('click',()=>{
-      if(!activePackage)return;
-      document.getElementById('checkout-package').textContent=numberFormat(activePackage)+' Robux · paquete ficticio';
+    function openCheckout(fromCart=false){
+      if(fromCart){
+        if(!cart.length)return;
+        const total=cart.reduce((sum,item)=>sum+item.quantity,0);
+        const summary=cart.map(item=>numberFormat(item.amount)+' Robux × '+item.quantity).join(' · ');
+        document.getElementById('checkout-package').textContent=summary+' · '+total+' artículos · pedido ficticio';
+        closeCart();
+        checkoutReturnToCart=true;
+        document.getElementById('checkout-back').textContent='Volver al carrito';
+      }else{
+        if(!activePackage)return;
+        document.getElementById('checkout-package').textContent=numberFormat(activePackage)+' Robux · paquete ficticio';
+        checkoutReturnToCart=false;
+        document.getElementById('checkout-back').textContent='Volver al paquete';
+      }
       checkoutForm.reset();setPaymentMethod('quine');setCardNetwork('siva');
       checkoutResult.hidden=true;checkoutResult.textContent='';
       modal.hidden=true;checkoutBackdrop.hidden=false;
       document.body.style.overflow='hidden';checkoutClose.focus();
-    });
+    }
+    checkoutNext.addEventListener('click',()=>openCheckout(false));
+    cartNext.addEventListener('click',()=>openCheckout(true));
     quineButton.addEventListener('click',()=>setPaymentMethod('quine'));
     cardButton.addEventListener('click',()=>setPaymentMethod('card'));
     document.getElementById('network-siva').addEventListener('click',()=>setCardNetwork('siva'));
     document.getElementById('network-cardmaster').addEventListener('click',()=>setCardNetwork('cardmaster'));
     function closeCheckout(returnToPackage=false){
       checkoutBackdrop.hidden=true;
+      if(returnToPackage&&checkoutReturnToCart){
+        checkoutReturnToCart=false;
+        openCart();
+        return;
+      }
       document.body.style.overflow=returnToPackage?'hidden':'';
       if(returnToPackage){modal.hidden=false;closeModal.focus();}
       else hideModal();
@@ -1656,6 +1679,11 @@
     function finishDemoFlow(){
       window.clearTimeout(demoTimer);
       demoFlow.hidden=true;
+      if(checkoutReturnToCart){
+        cart.length=0;
+        renderCart();
+        checkoutReturnToCart=false;
+      }
       document.body.style.overflow='';
       hideModal();
     }
