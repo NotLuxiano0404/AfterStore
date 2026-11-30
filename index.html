@@ -809,11 +809,46 @@
       *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
     }
 
+  
+    /* pantalla de carga renovada */
+    .app-loader{
+      overflow:hidden;isolation:isolate;
+      background:
+        radial-gradient(ellipse at 50% 42%,#58162f66 0%,transparent 37%),
+        radial-gradient(ellipse at 50% 110%,#30101f 0%,transparent 48%),
+        #0b080c;
+    }
+    .app-loader:before,.app-loader:after{
+      content:"";position:absolute;z-index:-1;pointer-events:none;border-radius:50%;
+      width:min(78vw,620px);aspect-ratio:1;border:1px solid #ff789814;
+      box-shadow:0 0 90px #d3264f0b,inset 0 0 90px #d3264f08;
+    }
+    .app-loader:after{width:min(58vw,440px);border-color:#ff78980d}
+    .loader-content{gap:0;letter-spacing:normal;animation:loader-enter .65s cubic-bezier(.2,.8,.2,1) both}
+    .loader-emblem{position:relative;width:180px;height:150px;display:grid;place-items:center;margin-bottom:18px}
+    .loader-emblem img{position:relative;z-index:2;width:138px;height:112px;object-fit:contain;filter:drop-shadow(0 12px 28px #ed285755);animation:loader-float 2.2s ease-in-out infinite}
+    .loader-ring{position:absolute;border:1px solid #ff73932b;border-radius:50%;transform:rotate(-22deg)}
+    .loader-ring-one{width:158px;height:72px;animation:loader-orbit 4s linear infinite}
+    .loader-ring-two{width:132px;height:58px;transform:rotate(38deg);border-color:#ffb0c21c;animation:loader-orbit-reverse 5s linear infinite}
+    .loader-wordmark{font-size:1.45rem;font-weight:950;letter-spacing:.25em;color:#fff7fa;text-indent:.25em}
+    .loader-wordmark span{color:#ff6488}
+    .loader-caption{margin-top:9px;color:#bda7b1;font-size:.78rem;font-weight:500;letter-spacing:.12em;text-transform:uppercase}
+    .loader-progress{display:block;position:relative;width:156px;height:3px;margin-top:26px;overflow:hidden;border-radius:99px;background:#ffffff16}
+    .loader-progress i{position:absolute;inset:0 auto 0 -42%;width:42%;border-radius:inherit;background:linear-gradient(90deg,#b91f4b,#ff8da8);box-shadow:0 0 14px #f0446d99;animation:loader-progress 1.25s ease-in-out infinite}
+    .loader-version{position:absolute;bottom:max(26px,env(safe-area-inset-bottom));left:0;right:0;text-align:center;color:#765c68;font-size:.6rem;font-weight:700;letter-spacing:.24em}
+    @keyframes loader-enter{from{opacity:0;transform:translateY(12px) scale(.98)}to{opacity:1;transform:none}}
+    @keyframes loader-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+    @keyframes loader-orbit{to{transform:rotate(338deg)}}
+    @keyframes loader-orbit-reverse{to{transform:rotate(-322deg)}}
+    @keyframes loader-progress{0%{transform:translateX(0)}100%{transform:translateX(340%)}}
+    @media(max-width:600px){.loader-emblem{width:154px;height:132px}.loader-emblem img{width:120px;height:98px}.loader-ring-one{width:138px;height:64px}.loader-ring-two{width:116px;height:52px}.loader-wordmark{font-size:1.28rem}}
+    @media(prefers-reduced-motion:reduce){.loader-content,.loader-emblem img,.loader-ring,.loader-progress i{animation:none!important}.loader-progress i{left:0;width:100%;opacity:.65}}
+
   </style>
 </head>
 <body>
   <a class="skip-link" href="#main-content">saltar al contenido</a>
-    <div class="app-loader" id="app-loader" aria-label="Cargando Afterstore"><div class="loader-content"><img src="assets/images/afterstorelogo1.png" alt=""><span>AFTERSTORE</span><span class="loader-line" aria-hidden="true"></span></div></div>
+    <div class="app-loader" id="app-loader" role="status" aria-label="Cargando Afterstore"><div class="loader-content"><div class="loader-emblem"><span class="loader-ring loader-ring-one"></span><span class="loader-ring loader-ring-two"></span><img src="assets/images/afterstorelogo1.png" alt=""></div><span class="loader-wordmark">AFTER<span>STORE</span></span><span class="loader-caption">preparando tu espacio</span><span class="loader-progress" aria-hidden="true"><i></i></span></div><span class="loader-version">TU ESPACIO DIGITAL</span></div>
   <header class="topbar">
     <nav class="nav wrap" aria-label="Navegación principal">
       <a class="brand" href="#inicio" aria-label="Afterstore, inicio">
