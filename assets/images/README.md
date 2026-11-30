@@ -10,6 +10,15 @@ esta carpeta contiene las imágenes utilizadas por la interfaz del sitio.
 | `robloxlogo1.png` | logotipo de roblox utilizado en la categoría y en la sección de artículos. |
 | `robuxlogo1.png` | icono gráfico de las tarjetas y fichas demostrativas de cantidades de robux. |
 | `robloxbackground1.jpeg` | imagen de fondo utilizada en la tarjeta de la categoría roblox. |
+| `fortnitelogo.png` | logotipo de Fortnite utilizado en la tarjeta de V-Bucks y en su página de categoría. |
+| `fortnitebanner.jpeg` | imagen de fondo de la tarjeta de V-Bucks. |
+| `minecraftlogo.png` | logotipo de Minecraft utilizado en la tarjeta de Minecoins y en su página de categoría. |
+| `minecraftbanner.jpeg` | imagen de fondo de la tarjeta de Minecoins. |
+| `genshinlogo.png` | logotipo de Genshin Impact utilizado en la tarjeta de Genesis Crystals y en su página de categoría. |
+| `genshinlogo.jpg` | variante adicional del logotipo de Genshin Impact, conservada como recurso alternativo. |
+| `genshinbanner.jpeg` | imagen de fondo de la tarjeta de Genesis Crystals. |
+| `images (3).png` | logotipo asignado a la categoría FC Points (EA Sports FC). |
+
 | ` afterstorebackground1.jpeg` | fondo fotográfico de la portada y del catálogo. el nombre del archivo contiene un espacio inicial; las rutas css lo representan como `%20afterstorebackground1.jpeg`. |
 
 ## cómo utilizar las imágenes
