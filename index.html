@@ -107,6 +107,7 @@
     .package-icon{display:grid;place-items:center;width:43px;height:43px;margin:0 0 12px;color:#ff6689}
     .package-icon img{display:block;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 4px 8px #d3264f35)}
     .package-card strong{font-size:1.08rem;line-height:1.25}.package-price{display:block;color:#fff;font-size:1rem;font-weight:850;margin-top:5px}
+    .package-orbes{display:block;margin-top:5px;color:#ff9bb2;font-size:.88rem;font-weight:900;letter-spacing:.015em}.package-orbes small{color:#c9aeb6;font-size:.68rem;font-weight:700;letter-spacing:.04em}
     .package-sub{font-size:.76rem}
     .package-action{width:100%;display:flex;justify-content:space-between;align-items:center;margin-top:13px;padding-top:11px;border-top:1px solid #ffffff12;color:#ff91aa;font-size:.76rem}
     .empty-state{margin-top:0;border-radius:14px}
@@ -1063,6 +1064,7 @@
       <div class="details-inner"><span class="kicker">Información de Afterstore</span><h2 id="details-title">Detalles.</h2><div class="details-grid">
             <article class="details-card"><h3>Sobre Afterstore</h3><p>Afterstore es un espacio digital en construcción, pensado para presentar categorías, referencias y novedades de forma clara y sencilla.</p></article>
             <article class="details-card"><h3>Catálogo demostrativo</h3><p>Las cantidades que aparecen en las tarjetas son referencias visuales. No representan inventario, disponibilidad ni una oferta de compra.</p></article>
+            <article class="details-card"><h3>¿Qué son los ORBES?</h3><p>Los ORBES son una unidad completamente ficticia que Afterstore utiliza para mostrar valores ilustrativos en los paquetes del catálogo. No se pueden conseguir, recargar, gastar ni canjear; no tienen valor monetario y no representan un medio de pago. Su única función es servir como referencia visual. No se vende ni se entrega ningún producto.</p></article>
             <article class="details-card"><h3>Compras y pagos</h3><p>Esta página no vende productos, no procesa pagos ni solicita datos personales. Las opciones de compra deben consultarse directamente en los canales oficiales autorizados de cada plataforma.</p></article>
             <article class="details-card"><h3>Novedades</h3><p>Afterstore continúa en desarrollo. Nuevas categorías y mejoras de presentación podrán incorporarse más adelante.</p></article>
             <article class="details-card"><h3>Preguntas frecuentes</h3><p>Consulta la sección de ayuda para resolver dudas sobre el catálogo, las novedades y el funcionamiento de Afterstore.</p></article>
@@ -1151,7 +1153,7 @@
         <h2 id="modal-title">Paquete de referencia</h2>
         <p id="modal-description">Esta ficha muestra cómo se vería la información de un paquete.</p>
         <div class="modal-detail"><span>Cantidad de referencia</span><strong id="modal-amount">500 Robux</strong></div>
-         <div class="modal-detail"><span>Precio</span><strong class="demo-status">Productos ficticios sin precio</strong></div>
+         <div class="modal-detail"><span>Valor ilustrativo</span><strong class="demo-status" id="modal-orbes">3.000 ORBES</strong></div>
         <div class="modal-detail"><span>Estado</span><strong class="demo-status">Solo demostración</strong></div>
         <button class="add-to-cart" id="add-to-cart" type="button">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2l2.1 10.1a2 2 0 0 0 2 1.6h8.8a2 2 0 0 0 1.9-1.4L22 8H6"/><path d="M9 19.5a1 1 0 1 0 0 .01M18 19.5a1 1 0 1 0 0 .01"/></svg>
@@ -1255,7 +1257,7 @@
           <button class="cart-clear" id="cart-clear" type="button">Vaciar carrito</button>
         </div>
         <button class="checkout-submit cart-next" id="cart-next" type="button" disabled>Siguiente</button>
-        <p class="cart-note">Carrito de demostración. El pago es completamente ficticio; no introduzcas datos financieros reales.</p>
+        <p class="cart-note">Carrito de demostración. Los ORBES son valores ilustrativos: no se pueden conseguir ni gastar y no son un medio de pago. No se vende ni se entrega ningún producto.</p>
       </section>
     </div>
   </main>
@@ -1496,6 +1498,17 @@
     });
     const search=document.getElementById('package-search');
     const cards=[...document.querySelectorAll('.package-card')];
+    const orbePrices={"50":3000,"100":5000,"150":7000,"200":9000,"300":12000,"400":16000,"500":19000,"600":22000,"800":28000,"1000":35000,"1200":43000,"1500":52000,"1700":59000,"2000":68000,"2500":88000,"2800":99000,"3000":105000,"3500":123000,"4000":141000,"4500":160000,"5000":176000,"7500":265000};
+    const formatOrbes=amount=>Number(amount).toLocaleString('es-CO')+' ORBES';
+    cards.forEach(card=>{
+      const amount=Number(card.dataset.amount);
+      const price=document.createElement('span');
+      price.className='package-orbes';
+      price.textContent=formatOrbes(orbePrices[amount]);
+      price.setAttribute('aria-label','Valor ilustrativo: '+formatOrbes(orbePrices[amount]));
+      const subtitle=card.querySelector('.package-sub');
+      card.insertBefore(price,subtitle);
+    });
     const grid=document.getElementById('package-grid');
     const count=document.getElementById('result-count');
     const empty=document.getElementById('empty-state');
@@ -1519,7 +1532,8 @@
     function renderCart(){
       const total=cart.reduce((sum,item)=>sum+item.quantity,0);
       cartCountNode.textContent=String(total);
-      cartSummaryNode.textContent=total+' '+(total===1?'artículo':'artículos');
+      const totalOrbes=cart.reduce((sum,item)=>sum+orbePrices[item.amount]*item.quantity,0);
+      cartSummaryNode.textContent=total+' '+(total===1?'artículo':'artículos')+' · '+formatOrbes(totalOrbes);
       cartNext.disabled=total===0;
       cartClear.disabled=total===0;
       cartItemsNode.replaceChildren();
@@ -1538,11 +1552,11 @@
         const title=document.createElement('strong');
         title.textContent=cartNumberFormat(item.amount)+' Robux';
         const description=document.createElement('span');
-        description.textContent='Paquete de demostración';
+        description.textContent=formatOrbes(orbePrices[item.amount])+' por paquete · valor ilustrativo';
         info.append(title,description);
         const quantity=document.createElement('span');
         quantity.className='cart-item-quantity';
-        quantity.textContent='Cantidad: '+item.quantity;
+        quantity.textContent='Cantidad: '+item.quantity+' · '+formatOrbes(orbePrices[item.amount]*item.quantity);
         row.append(info,quantity);
         cartItemsNode.append(row);
       });
@@ -1594,6 +1608,7 @@
       document.getElementById('modal-orb').setAttribute('aria-label',numberFormat(amount)+' Robux');
       document.getElementById('modal-title').textContent=numberFormat(amount)+' Robux';
       document.getElementById('modal-amount').textContent=numberFormat(amount)+' Robux';
+      document.getElementById('modal-orbes').textContent=formatOrbes(orbePrices[amount]);
       document.getElementById('modal-description').textContent='Ficha demostrativa del paquete de '+numberFormat(amount)+' Robux. Aquí se mostrarían sus características y condiciones cuando exista una oferta autorizada.';
       modal.hidden=false;document.body.style.overflow='hidden';closeModal.focus();updateSuggestions();
     }
@@ -1663,13 +1678,14 @@
         if(!cart.length)return;
         const total=cart.reduce((sum,item)=>sum+item.quantity,0);
         const summary=cart.map(item=>numberFormat(item.amount)+' Robux × '+item.quantity).join(' · ');
-        document.getElementById('checkout-package').textContent=summary+' · '+total+' artículos · pedido ficticio';
+        const totalOrbes=cart.reduce((sum,item)=>sum+orbePrices[item.amount]*item.quantity,0);
+        document.getElementById('checkout-package').textContent=summary+' · '+total+' artículos · '+formatOrbes(totalOrbes)+' · valor ilustrativo; los ORBES no se gastan.';
         closeCart();
         checkoutReturnToCart=true;
         document.getElementById('checkout-back').textContent='Volver al carrito';
       }else{
         if(!activePackage)return;
-        document.getElementById('checkout-package').textContent=numberFormat(activePackage)+' Robux · paquete ficticio';
+        document.getElementById('checkout-package').textContent=numberFormat(activePackage)+' Robux · '+formatOrbes(orbePrices[activePackage])+' · valor ilustrativo; los ORBES no se gastan.';
         checkoutReturnToCart=false;
         document.getElementById('checkout-back').textContent='Volver al paquete';
       }
