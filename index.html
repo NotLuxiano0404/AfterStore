@@ -66,6 +66,12 @@
     .modal-backdrop[hidden]{display:none}.package-modal{position:relative;width:min(100%,440px);padding:34px 28px 27px;border:1px solid #a53a5c;border-radius:27px;background:radial-gradient(circle at 50% 0%,#52142c,#1b0b12 58%);box-shadow:0 25px 90px #000b;text-align:center;animation:modal-in .2s ease-out}
     @keyframes modal-in{from{opacity:0;transform:translateY(12px) scale(.98)}to{opacity:1;transform:none}}
     .modal-close{position:absolute;top:13px;right:15px;width:36px;height:36px;border:1px solid #71324b;border-radius:50%;background:#2b101c;color:white;font-size:1.5rem;cursor:pointer}
+    .favorite-star{position:absolute;top:57px;right:15px;display:grid;place-items:center;width:36px;height:36px;padding:7px;border:1px solid #71324b;border-radius:50%;background:#2b101c;color:#ff91aa;cursor:pointer;transition:background .18s,border-color .18s,color .18s,transform .18s}
+    .favorite-star svg{width:20px;height:20px;fill:transparent;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+    .favorite-star[aria-pressed="true"]{background:#8e1535;border-color:#ff7898;color:#ffd2dc}
+    .favorite-star[aria-pressed="true"] svg{fill:currentColor}
+    .favorite-star:hover{border-color:#ff7898;transform:scale(1.06)}
+    .favorite-star:focus-visible{outline:2px solid #ff91aa;outline-offset:3px}
     .modal-kicker{color:#ff91aa;font-size:.72rem;font-weight:850;letter-spacing:.13em;text-transform:uppercase}
     .modal-orb{display:grid;place-items:center;width:106px;height:106px;margin:20px auto 13px;border-radius:50%;background:radial-gradient(circle at 32% 25%,#ff91aa,#c51f49 65%,#650d2a);box-shadow:0 12px 35px #d3264f55;font-size:1.35rem;font-weight:900}
     .package-modal h2{font-size:1.8rem;margin:0 0 8px}.package-modal p{color:#c9aeb6;margin:0 auto 20px;max-width:330px}
@@ -1044,7 +1050,7 @@
         <div class="modal-detail"><span>Cantidad de referencia</span><strong id="modal-amount">500 Robux</strong></div>
          <div class="modal-detail"><span>Precio</span><strong class="demo-status">Productos ficticios sin precio</strong></div>
         <div class="modal-detail"><span>Estado</span><strong class="demo-status">Solo demostración</strong></div>
-        <button class="favorite-action" id="favorite-toggle" type="button" aria-pressed="false">☆ Guardar en favoritos</button>
+        <button class="favorite-star" id="favorite-toggle" type="button" aria-label="Añadir a favoritos" aria-pressed="false" title="Añadir a favoritos"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m12 2.8 2.85 5.78 6.38.93-4.62 4.5 1.09 6.35L12 17.36l-5.7 3 1.09-6.35-4.62-4.5 6.38-.93L12 2.8Z"/></svg></button>
         <button class="add-to-cart" id="add-to-cart" type="button">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2l2.1 10.1a2 2 0 0 0 2 1.6h8.8a2 2 0 0 0 1.9-1.4L22 8H6"/><path d="M9 19.5a1 1 0 1 0 0 .01M18 19.5a1 1 0 1 0 0 .01"/></svg>
           añadir al carrito
@@ -1127,7 +1133,7 @@
     const favoriteToggle=document.getElementById('favorite-toggle');
     const renderSaved=(list,items,emptyText)=>{list.replaceChildren();if(!items.length){const li=document.createElement('li');li.textContent=emptyText;list.append(li);return;}items.forEach(item=>{const li=document.createElement('li');const label=document.createElement('span');label.textContent=item+' Robux';const open=document.createElement('button');open.type='button';open.textContent='Ver';open.addEventListener('click',()=>{const card=cards.find(c=>Number(c.dataset.amount)===Number(item));if(card){if(robloxPanel.hidden){robloxPanel.hidden=false;categoryLink.setAttribute('aria-expanded','true');}openPackage(card);}});li.append(label,open);list.append(li);});};
     const renderSavedLists=()=>{renderSaved(favoriteList,favorites,'Aún no guardas elementos.');renderSaved(recentList,recentlyViewed,'Los elementos que abras aparecerán aquí.');};
-    const syncFavoriteButton=()=>{if(!activePackage)return;const saved=favorites.includes(activePackage);favoriteToggle.setAttribute('aria-pressed',String(saved));favoriteToggle.textContent=saved?'★ Quitar de favoritos':'☆ Guardar en favoritos';};
+    const syncFavoriteButton=()=>{if(!activePackage)return;const saved=favorites.includes(activePackage);favoriteToggle.setAttribute('aria-pressed',String(saved));favoriteToggle.setAttribute('aria-label',saved?'Quitar de favoritos':'Añadir a favoritos');favoriteToggle.title=saved?'Quitar de favoritos':'Añadir a favoritos';};
     favoriteToggle.addEventListener('click',()=>{if(!activePackage)return;favorites=favorites.includes(activePackage)?favorites.filter(n=>n!==activePackage):[activePackage,...favorites].slice(0,30);safeWrite('afterstore-favorites',favorites);renderSavedLists();syncFavoriteButton();});
     document.getElementById('clear-recent').addEventListener('click',()=>{recentlyViewed=[];safeWrite('afterstore-recent',recentlyViewed);renderSavedLists();});
     renderSavedLists();
