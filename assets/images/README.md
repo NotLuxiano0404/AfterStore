@@ -1,30 +1,35 @@
-# Recursos gráficos de Afterstore
+# recursos gráficos de afterstore
 
-Esta carpeta contiene las imágenes utilizadas por la interfaz del sitio.
+esta carpeta contiene las imágenes utilizadas por la interfaz del sitio.
 
-## Archivos actuales
+## archivos actuales
 
-| Archivo | Uso |
+| archivo | uso |
 | --- | --- |
-| `afterstorelogo1.png` | Logotipo de Afterstore. Se utiliza en la identidad visual de la página, el encabezado y el pie de página. |
-| `robuxlogo1.png` | Icono gráfico utilizado en las tarjetas y fichas demostrativas de la categoría Roblox. |
+| `afterstorelogo1.png` | logotipo de afterstore; aparece en la identidad visual, la cabecera, la portada, la pantalla de carga y el pie de página. |
+| `robloxlogo1.png` | logotipo de roblox utilizado en la categoría y en la sección de artículos. |
+| `robuxlogo1.png` | icono gráfico de las tarjetas y fichas demostrativas de cantidades de robux. |
+| `robloxbackground1.jpeg` | imagen de fondo utilizada en la tarjeta de la categoría roblox. |
+| ` afterstorebackground1.jpeg` | fondo fotográfico de la portada y del catálogo. el nombre del archivo contiene un espacio inicial; las rutas css lo representan como `%20afterstorebackground1.jpeg`. |
 
-## Cómo utilizar las imágenes
+## cómo utilizar las imágenes
 
-Desde el archivo `index.html`, referencia los recursos con rutas relativas a la raíz del repositorio:
+desde `index.html`, utiliza rutas relativas a la raíz del repositorio. por ejemplo:
 
 ```html
 <img src="assets/images/afterstorelogo1.png" alt="Logo de Afterstore">
+<img src="assets/images/robloxlogo1.png" alt="Roblox">
 <img src="assets/images/robuxlogo1.png" alt="">
 ```
 
-Añade un texto alternativo descriptivo cuando la imagen aporte información. Para imágenes puramente decorativas, utiliza `alt=""`.
+añade texto alternativo descriptivo cuando la imagen aporte información. para imágenes decorativas, utiliza `alt=""`.
 
-## Recomendaciones
+## recomendaciones
 
-- Conserva los nombres de archivo en minúsculas y sin espacios.
-- Optimiza el peso de las imágenes para favorecer la carga en móviles.
-- Utiliza PNG, WebP o JPG según las necesidades de transparencia y calidad.
-- Mantén aquí los recursos gráficos del sitio y actualiza este documento cuando agregues, elimines o cambies imágenes.
+- conserva los nombres existentes para no romper las rutas utilizadas por el sitio.
+- si renombras el archivo de fondo que comienza con un espacio, actualiza también todas sus referencias en `index.html`.
+- optimiza el peso de las imágenes para favorecer la carga en móviles.
+- utiliza png, webp o jpg según las necesidades de transparencia y calidad.
+- actualiza este documento cuando agregues, elimines o reemplaces recursos.
 
-Los archivos de esta carpeta son recursos visuales; la estructura y el comportamiento de la página se mantienen en `index.html`.
+los archivos de esta carpeta son recursos visuales. la estructura y el comportamiento de la página se mantienen principalmente en `index.html`.
