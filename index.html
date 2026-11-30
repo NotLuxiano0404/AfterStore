@@ -586,17 +586,17 @@
     @media(prefers-reduced-motion:reduce){body{animation:none!important}}
 
     /* v6.8: catálogo dividido en páginas deslizables */
-    .catalog-pages-viewport{width:100%;height:var(--catalog-pages-height,auto);min-height:0;overflow:hidden;position:relative;outline:none;touch-action:pan-y}
+    .catalog-pages-viewport{width:100%;height:auto;min-height:0;overflow:hidden;position:relative;outline:none;touch-action:pan-y}
     .catalog-pages-viewport:focus-visible{outline:2px solid #ff91aa;outline-offset:5px;border-radius:16px}
-    .catalog-pages-track{display:flex;align-items:stretch;width:100%;height:100%;min-height:0;transform:translate3d(0,0,0);transition:transform .48s cubic-bezier(.22,.75,.22,1);will-change:transform}
-    .catalog-page{height:var(--catalog-pages-height,auto);min-height:0;box-sizing:border-box;overflow-x:clip;overflow-y:visible;overscroll-behavior-y:auto;touch-action:pan-y;scrollbar-width:thin}
+    .catalog-pages-track{display:flex;align-items:flex-start;width:100%;height:auto;min-height:0;transform:translate3d(0,0,0);transition:transform .48s cubic-bezier(.22,.75,.22,1);will-change:transform}
+    .catalog-page{height:auto;min-height:0;box-sizing:border-box;overflow-x:clip;overflow-y:visible;overscroll-behavior-y:auto;touch-action:pan-y;scrollbar-width:thin}
     #roblox{width:min(var(--max),calc(100% - 48px));margin:26px auto 0;scroll-margin-top:100px}
     @media(max-width:600px){#roblox{width:calc(100% - 24px);margin-top:20px}}
     .catalog-page{flex:0 0 100%;width:100%;min-width:100%;box-sizing:border-box;padding:0 0 12px;min-height:0;animation:catalog-page-enter .38s ease both}
     .catalog-page>.wrap{width:min(var(--max),calc(100% - 48px));margin-inline:auto}
     .catalog-page .feature-strip{margin-top:18px;margin-bottom:28px}
     .catalog-page .updates-section,.catalog-page .faq-section,.catalog-page .suggestions-section{margin-top:18px;margin-bottom:18px}
-    .catalog-page-controls{position:sticky;top:84px;z-index:9;display:flex;align-items:center;justify-content:center;gap:14px;width:max-content;max-width:calc(100% - 24px);min-height:54px;padding:6px 12px;margin:0 auto;background:rgba(16,7,10,.94);border:1px solid #512033;border-radius:14px;box-shadow:0 8px 24px #0005;backdrop-filter:blur(12px)}
+    .catalog-page-controls{position:static;z-index:1;display:flex;align-items:center;justify-content:center;gap:14px;width:max-content;max-width:calc(100% - 24px);min-height:54px;padding:6px 12px;margin:14px auto 0;background:rgba(16,7,10,.94);border:1px solid #512033;border-radius:14px;box-shadow:0 8px 24px #0005}
     .catalog-page-arrow{width:42px;height:42px;display:grid;place-items:center;border:1px solid #633047;border-radius:50%;background:#21101a;color:#fff;font-size:1.2rem;cursor:pointer;transition:background .2s,border-color .2s,transform .2s}
     .catalog-page-arrow:hover:not(:disabled){background:#5a1832;border-color:#ff91aa;transform:scale(1.06)}
     .catalog-page-arrow:disabled{opacity:.3;cursor:not-allowed}
@@ -608,7 +608,7 @@
     @keyframes catalog-page-enter{from{opacity:.72}to{opacity:1}}
     @media(max-width:600px){
       .catalog-page>.wrap{width:calc(100% - 24px)}
-      .catalog-page-controls{top:74px;gap:10px;padding:6px 10px;min-height:50px}
+      .catalog-page-controls{gap:10px;padding:6px 10px;min-height:50px;margin-top:12px}
       .catalog-page-arrow{width:38px;height:38px}
       .catalog-page-dots{width:108px;min-width:108px;flex-basis:108px}
     }
@@ -845,6 +845,7 @@
       document.querySelectorAll('[data-category-filter]').forEach(b=>b.setAttribute('aria-pressed',String(b===button)));
       categoryTiles.forEach(tile=>{tile.hidden=filter!=='all'&&tile.dataset.categoryType!==filter;});
       categoryEmpty.hidden=categoryTiles.some(tile=>!tile.hidden);
+      scheduleCatalogMeasure();
     }));
 
     // envío de sugerencias mediante EmailJS
@@ -889,24 +890,16 @@
     const catalogTrack=document.getElementById('catalog-pages-track');
     const catalogPages=[...catalogTrack.querySelectorAll('.catalog-page')];
     function equalizeCatalogPages(){
-      // todas las páginas comparten la altura de la más alta, pero el scroll queda en el documento.
-      catalogViewport.style.height='auto';
-      catalogViewport.style.removeProperty('--catalog-pages-height');
-      catalogTrack.style.height='auto';
+      // El carrusel toma la altura natural de la página activa; las demás no la fuerzan.
       catalogPages.forEach(page=>{
         page.style.height='auto';
         page.style.overflowY='visible';
         page.style.overflowX='clip';
       });
-      const height=Math.max(240,...catalogPages.map(page=>Math.ceil(Math.max(page.scrollHeight,page.getBoundingClientRect().height))));
-      catalogViewport.style.setProperty('--catalog-pages-height',height+'px');
+      const activePage=catalogPages[activeCatalogPage]||catalogPages[0];
+      const height=Math.max(240,Math.ceil(activePage?.scrollHeight||0));
       catalogViewport.style.height=height+'px';
       catalogTrack.style.height=height+'px';
-      catalogPages.forEach(page=>{
-        page.style.height=height+'px';
-        page.style.overflowY='visible';
-        page.style.overflowX='clip';
-      });
     }
     let catalogMeasureFrame=0;
     function scheduleCatalogMeasure(){
@@ -944,6 +937,7 @@
       catalogNext.disabled=activeCatalogPage===catalogPages.length-1;
       catalogPageStatus.textContent=(activeCatalogPage+1)+' de '+catalogPages.length;
       catalogPages.forEach((page,i)=>{page.setAttribute('aria-hidden',String(i!==activeCatalogPage));page.inert=i!==activeCatalogPage;});
+      scheduleCatalogMeasure();
     }
     catalogPrev.addEventListener('click',()=>goToCatalogPage(activeCatalogPage-1));
     catalogNext.addEventListener('click',()=>goToCatalogPage(activeCatalogPage+1));
