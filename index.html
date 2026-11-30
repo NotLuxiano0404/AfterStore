@@ -187,14 +187,10 @@
       .package-card{min-height:160px}
     }
 \n
-    #catalogo.info-mode .catalog-pages-viewport,
-    #catalogo.info-mode .catalog-page-controls,
-    #catalogo.info-mode .catalog-shared-heading,
-    #catalogo.info-mode .category-search-wrap{display:none!important}
-    #catalogo.info-mode .details-panel,
-    #catalogo.info-mode .official-panel{width:min(100% - 32px,1000px);margin:30px auto 70px}
-    #catalogo.info-mode .details-panel[hidden],
-    #catalogo.info-mode .official-panel[hidden]{display:none!important}
+    .standalone-page{width:min(calc(100% - 32px),1100px);min-height:55vh;margin:32px auto 80px;position:relative}
+    .standalone-page .page-back{position:relative;top:auto;left:auto;margin:0 0 24px}
+    .standalone-page .details-inner{width:100%;max-width:100%}
+    .standalone-page[hidden]{display:none!important}
     /* ajuste final: evitar desbordes y ordenar la portada en móvil */
     html,body{width:100%;max-width:100%;overflow-x:clip}
     *,*::before,*::after{min-width:0}
@@ -1053,19 +1049,23 @@
           <button class="package-card" data-amount="7500" type="button"><span class="package-tag">Máximo</span><span class="package-icon" aria-hidden="true"><img loading="lazy" decoding="async" src="assets/images/robuxlogo1.png" alt=""></span><strong>7.500 Robux</strong><span class="package-sub">Paquete de referencia</span><span class="package-action">Ver detalles <b>↗</b></span></button>
         </div>
         <div class="empty-state" id="empty-state" hidden>No encontramos paquetes con esa búsqueda. Prueba con otra cantidad.</div>
-      <section class="details-panel" id="detalles" hidden aria-labelledby="details-title">
-        <div class="details-inner">
-          <span class="kicker">Información de Afterstore</span>
-          <h2 id="details-title">Detalles.</h2>
-          <div class="details-grid">
+      
+      
+    </section>
+    <section class="standalone-page details-panel" id="detalles" hidden aria-labelledby="details-title">
+      <button class="catalog-back page-back" type="button" data-page-back>← Volver</button>
+      <div class="details-inner"><span class="kicker">Información de Afterstore</span><h2 id="details-title">Detalles.</h2><div class="details-grid">
             <article class="details-card"><h3>Sobre Afterstore</h3><p>Afterstore es un espacio digital en construcción, pensado para presentar categorías, referencias y novedades de forma clara y sencilla.</p></article>
             <article class="details-card"><h3>Catálogo demostrativo</h3><p>Las cantidades que aparecen en las tarjetas son referencias visuales. No representan inventario, disponibilidad ni una oferta de compra.</p></article>
             <article class="details-card"><h3>Compras y pagos</h3><p>Esta página no vende productos, no procesa pagos ni solicita datos personales. Las opciones de compra deben consultarse directamente en los canales oficiales autorizados de cada plataforma.</p></article>
             <article class="details-card"><h3>Novedades</h3><p>Afterstore continúa en desarrollo. Nuevas categorías y mejoras de presentación podrán incorporarse más adelante.</p></article>
             <article class="details-card"><h3>Preguntas frecuentes</h3><p>Consulta la sección de ayuda para resolver dudas sobre el catálogo, las novedades y el funcionamiento de Afterstore.</p></article>
             <article class="details-card"><h3>Privacidad</h3><p>El historial de elementos vistos se conserva localmente en este dispositivo. Las sugerencias no se envían automáticamente.</p></article>
-          </div>
-          <section class="updates-section" id="novedades"><span class="kicker">Lo último · versión actual</span><h2>Novedades de Afterstore</h2>
+          </div></div>
+    </section>
+    <section class="standalone-page details-panel" id="novedades" hidden aria-labelledby="updates-title">
+      <button class="catalog-back page-back" type="button" data-page-back>← Volver</button>
+      <div class="details-inner"><section class="updates-section" id="novedades"><span class="kicker">Lo último · versión actual</span><h2 id="updates-title">Novedades de Afterstore</h2>
           <article class="update-item"><strong>AfterStore v11.9 <span class="current-version">· versión actual</span></strong></article>
            <article class="update-item"><strong>AfterStore v9.0</strong></article>
            <article class="update-item"><strong>AfterStore v7.5</strong><p>Se reconstruyó el fondo animado como una aurora de alto contraste con manchas de luz y cintas de color en movimiento; se corrigió la capa de fondo para que el efecto permanezca visible detrás del contenido.</p></article>
@@ -1078,16 +1078,18 @@
           <article class="update-item"><strong>AfterStore v6.4–v6.6</strong><p>Centro de información oficial por categoría e integración del formulario de sugerencias mediante EmailJS.</p></article>
           <article class="update-item"><strong>Registro de versiones · v6.3</strong><p>Se completó el historial del proyecto, desde v1.0 hasta v6.3, en el archivo VERSIONS.</p></article>
           <article class="update-item"><strong>Funciones y navegación · v6.1–v6.2</strong><p>Se añadieron favoritos, vistos recientemente, novedades, pantalla de carga, preguntas frecuentes, sugerencias, filtros de categorías y mejoras de navegación.</p></article>
-        </section>
-          <section class="faq-section" id="preguntas-frecuentes"><span class="kicker">Ayuda</span><h2>Preguntas frecuentes</h2>
+        </section></div>
+    </section>
+    <section class="standalone-page details-panel" id="preguntas-frecuentes" hidden aria-labelledby="faq-title">
+      <button class="catalog-back page-back" type="button" data-page-back>← Volver</button>
+      <div class="details-inner"><section class="faq-section" id="preguntas-frecuentes"><span class="kicker">Ayuda</span><h2 id="faq-title">Preguntas frecuentes</h2>
           <details class="faq-item"><summary>¿Afterstore procesa compras o pagos?</summary><p>No. El sitio es demostrativo y no procesa pagos ni solicita datos personales.</p></details>
           <details class="faq-item"><summary>¿Afterstore guarda mi actividad?</summary><p>El historial de elementos vistos se conserva únicamente en este dispositivo y puedes limpiarlo desde tu espacio del catálogo.</p></details>
           <details class="faq-item"><summary>¿Cómo se actualiza el catálogo?</summary><p>Las novedades aparecen cuando se publica una nueva versión del sitio.</p></details>
           <details class="faq-item"><summary>¿Dónde puedo consultar opciones autorizadas?</summary><p>Consulta directamente los canales oficiales de cada plataforma.</p></details>
-        </section>
-        </div>
-      </section>
-      <section class="details-panel official-panel" id="info-oficial" hidden aria-labelledby="official-title">
+        </section></div>
+    </section>
+    <section class="standalone-page details-panel official-panel" id="info-oficial" hidden aria-labelledby="official-title">
         <div class="details-inner">
           <span class="kicker">Fuentes verificadas</span>
           <h2 id="official-title">Centro de información oficial.</h2>
@@ -1098,7 +1100,7 @@
           <div class="official-links" id="official-links"></div>
         </div>
       </section>
-    </section>
+
     <div class="modal-backdrop" id="package-modal" hidden>
       <section class="package-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
         <button class="modal-close" id="modal-close" type="button" aria-label="Cerrar"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
@@ -1406,87 +1408,28 @@
 
     const intro=document.getElementById('inicio');
     const catalog=document.getElementById('catalogo');
-    const detailsPanel=document.getElementById('detalles');
-    const officialPanel=document.getElementById('info-oficial');
-    const detailsGrid=detailsPanel.querySelector('.details-grid');
-    const updatesPanel=document.getElementById('novedades');
-    const faqPanel=document.getElementById('preguntas-frecuentes');
-    const catalogHeading=catalog.querySelector('.catalog-shared-heading');
-
-    function closeMenu(){
-      links.classList.remove('open');
-      menu.setAttribute('aria-expanded','false');
-    }
-    function showIntro(updateHistory=true){
-      intro.hidden=false;
-      catalog.hidden=true;
-      catalog.classList.remove('info-mode');
-      if(updateHistory)history.pushState(null,'','#inicio');
+    const pageRoutes=['detalles','novedades','preguntas-frecuentes','info-oficial'];
+    const standalonePages=Object.fromEntries(pageRoutes.map(route=>[route,document.getElementById(route)]));
+    function closeMenu(){links.classList.remove('open');menu.setAttribute('aria-expanded','false');}
+    function showRoute(route,writeHistory=true){
+      if(!['inicio','catalogo',...pageRoutes].includes(route))route='inicio';
+      intro.hidden=route!=='inicio';
+      catalog.hidden=route!=='catalogo';
+      Object.entries(standalonePages).forEach(([key,page])=>{page.hidden=key!==route;});
+      if(route==='catalogo')requestAnimationFrame(equalizeCatalogPages);
+      if(writeHistory)history.pushState({page:route},'', '#'+route);
       closeMenu();
-      window.scrollTo({top:0,behavior:'smooth'});
+      window.scrollTo({top:0,behavior:'auto'});
     }
-    function showCatalog(updateHistory=true){
-      intro.hidden=true;
-      catalog.hidden=false;
-      catalog.classList.remove('info-mode');
-      detailsPanel.hidden=true;
-      officialPanel.hidden=true;
-      requestAnimationFrame(equalizeCatalogPages);
-      if(updateHistory)history.pushState(null,'','#catalogo');
-      closeMenu();
-      catalog.scrollIntoView({behavior:'smooth',block:'start'});
-    }
-    function showInfoPage(route,updateHistory=true){
-      intro.hidden=true;
-      catalog.hidden=false;
-      catalog.classList.add('info-mode');
-      detailsPanel.hidden=true;
-      officialPanel.hidden=true;
-      if(route==='info-oficial'){
-        officialPanel.hidden=false;
-      }else{
-        detailsPanel.hidden=false;
-        detailsGrid.hidden=route!=='detalles';
-        updatesPanel.hidden=route!=='novedades';
-        faqPanel.hidden=route!=='preguntas-frecuentes';
-      }
-      document.getElementById('roblox').hidden=true;
-      document.getElementById('roblox-category').setAttribute('aria-expanded','false');
-      if(updateHistory)history.pushState(null,'','#'+route);
-      closeMenu();
-      requestAnimationFrame(()=>{
-        const target=route==='info-oficial'?officialPanel:detailsPanel;
-        target.scrollIntoView({behavior:'smooth',block:'start'});
-      });
-    }
-    function navigate(route,updateHistory=true){
-      if(route==='inicio'){showIntro(updateHistory);return;}
-      if(route==='catalogo'){showCatalog(updateHistory);return;}
-      if(['detalles','novedades','preguntas-frecuentes','info-oficial'].includes(route)){
-        showInfoPage(route,updateHistory);
-        return;
-      }
-      showIntro(updateHistory);
-    }
-    links.querySelectorAll('a[href^="#"]').forEach(link=>{
-      link.addEventListener('click',event=>{
-        event.preventDefault();
-        navigate(link.getAttribute('href').slice(1));
-      });
-    });
-    document.querySelector('.brand').addEventListener('click',event=>{
-      event.preventDefault();
-      navigate('inicio');
-    });
-    document.getElementById('open-catalog').addEventListener('click',event=>{
-      event.preventDefault();
-      navigate('catalogo');
-    });
-    document.getElementById('catalog-back').addEventListener('click',()=>navigate('inicio'));
-    document.getElementById('official-back')?.addEventListener('click',()=>navigate('catalogo'));
-    window.addEventListener('popstate',()=>navigate(location.hash.slice(1)||'inicio',false));
-    window.addEventListener('hashchange',()=>navigate(location.hash.slice(1)||'inicio',false));
-    if(location.hash)navigate(location.hash.slice(1),false);
+    links.querySelectorAll('a[href^="#"]').forEach(link=>link.addEventListener('click',event=>{
+      event.preventDefault();showRoute(link.getAttribute('href').slice(1));
+    }));
+    document.querySelector('.brand').addEventListener('click',event=>{event.preventDefault();showRoute('inicio');});
+    document.getElementById('open-catalog').addEventListener('click',event=>{event.preventDefault();showRoute('catalogo');});
+    document.getElementById('catalog-back').addEventListener('click',()=>showRoute('inicio'));
+    document.querySelectorAll('[data-page-back]').forEach(button=>button.addEventListener('click',()=>showRoute('inicio')));
+    window.addEventListener('popstate',()=>showRoute(location.hash.slice(1)||'inicio',false));
+    showRoute(location.hash.slice(1)||'inicio',false);
     const categorySearch=document.getElementById('category-search');
     const categoryTiles=[...document.querySelectorAll('.category-grid > *')];
     const categoryEmpty=document.getElementById('category-empty');
