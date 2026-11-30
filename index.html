@@ -1850,15 +1850,15 @@
     const demoCardExpiry=document.getElementById('demo-card-expiry');
     const demoCardCvv=document.getElementById('demo-card-cvv');
     demoCardNumber.addEventListener('input',()=>{
-      const digits=demoCardNumber.value.replace(/\\D/g,'').slice(0,16);
-      demoCardNumber.value=digits.replace(/(\\d{4})(?=\\d)/g,'$1 ');
+      const digits=demoCardNumber.value.replace(/\D/g,'').slice(0,16);
+      demoCardNumber.value=digits.replace(/(\d{4})(?=\d)/g,'$1 ');
     });
     demoCardExpiry.addEventListener('input',()=>{
-      const digits=demoCardExpiry.value.replace(/\\D/g,'').slice(0,4);
+      const digits=demoCardExpiry.value.replace(/\D/g,'').slice(0,4);
       demoCardExpiry.value=digits.length>2?digits.slice(0,2)+'/'+digits.slice(2):digits;
     });
     demoCardCvv.addEventListener('input',()=>{
-      demoCardCvv.value=demoCardCvv.value.replace(/\\D/g,'').slice(0,3);
+      demoCardCvv.value=demoCardCvv.value.replace(/\D/g,'').slice(0,3);
     });
     function passesLuhn(value){
       let sum=0;
@@ -1969,7 +1969,7 @@
         const fakeNumber=demoCardNumber.value.replace(/\\s/g,'');
         const fakeExpiry=demoCardExpiry.value.trim();
         const fakeCvv=demoCardCvv.value.trim();
-        const nameIsClearlyFake=/^[\\p{L}]+(?:[ '-][\\p{L}]+)+\\s+DE PRUEBA$/iu.test(fakeName);
+        const nameIsClearlyFake=/^[\p{L}]+(?:[ '-][\p{L}]+)+\s+DE PRUEBA$/iu.test(fakeName);
         const month=Number(fakeExpiry.slice(0,2));
         if(!nameIsClearlyFake){
           checkoutResult.hidden=false;
@@ -1977,7 +1977,7 @@
           demoCardName.focus();
           return;
         }
-        if(!/^\\d{16}$/.test(fakeNumber)||passesLuhn(fakeNumber)){
+        if(!/^\d{16}$/.test(fakeNumber)||passesLuhn(fakeNumber)){
           checkoutResult.hidden=false;
           checkoutResult.textContent='Escribe 16 dígitos de prueba que no formen un número de tarjeta válido. No introduzcas datos reales.';
           demoCardNumber.focus();
