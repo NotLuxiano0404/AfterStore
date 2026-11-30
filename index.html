@@ -1424,7 +1424,7 @@
     window.addEventListener('popstate',()=>showRoute(location.hash.slice(1)||'inicio',false));
     showRoute(location.hash.slice(1)||'inicio',false);
     const categorySearch=document.getElementById('category-search');
-    const categoryTiles=[...document.querySelectorAll('.category-grid > *')];
+    const categoryTiles=[...document.querySelectorAll('.category-grid > .category-tile')];
     const categoryEmpty=document.getElementById('category-empty');
 
     // fuentes oficiales organizadas por categoría; añade aquí cada nuevo juego o plataforma.
