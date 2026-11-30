@@ -642,18 +642,42 @@
       <button class="catalog-back" id="catalog-back" type="button" aria-label="Volver a la introducción"><span aria-hidden="true">←</span> Volver</button>
       <div class="catalog-brand"><img src="assets/images/afterstorelogo1.png" alt=""><span class="hero-brand">AFTERSTORE</span></div>
       <div class="category-search-wrap"><label class="category-search" for="category-search"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8" stroke="currentColor" stroke-width="1.8"/><path d="m16 16 4.5 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><input id="category-search" type="search" placeholder="Buscar categorías..." autocomplete="off"></label><p id="category-empty" hidden>No se encontraron categorías.</p></div>
+      <div class="wrap catalog-shared-heading"><div class="section-head"><span class="kicker">Catálogo y más</span><h2>Explora el <span class="catalog-gradient">catálogo y mucho más.</span></h2><p>Descubre plataformas, juegos, nuevas categorías y próximas novedades: aquí encontrarás mucho más que el catálogo.</p></div></div>
       <div class="catalog-pages-viewport" id="catalog-pages-viewport" tabindex="0" aria-label="Páginas del catálogo. Usa las flechas izquierda y derecha para cambiar de página.">
         <div class="catalog-pages-track" id="catalog-pages-track">
           <section class="catalog-page" aria-label="Página 1: catálogo">
       <div class="wrap">
-        <div class="section-head"><span class="kicker">Catálogo</span><h2>Explora el <span class="catalog-gradient">catálogo.</span></h2><p>Descubre nuestras categorías y consulta las opciones disponibles.</p></div>
+        
         <div class="filter-row" aria-label="Filtrar categorías">
           <button class="filter-chip" type="button" data-category-filter="all" aria-pressed="true">Todas</button>
           <button class="filter-chip" type="button" data-category-filter="platform" aria-pressed="false">Plataformas</button>
           <button class="filter-chip" type="button" data-category-filter="coming" aria-pressed="false">Próximamente</button>
         </div>
         <div class="category-grid"><button class="category-tile" data-category-type="platform" id="roblox-category" data-official-key="roblox" type="button" aria-controls="roblox" aria-expanded="false"><span class="category-badge">Popular</span><span class="category-label">Plataforma</span><img class="roblox-category-logo" src="assets/images/robloxlogo1.png" alt="Roblox"><span id="roblox-category-hint">Ver los 22 paquetes <b>↗</b></span></button><div class="category-tile category-soon" data-category-type="coming"><span class="category-badge">Próximamente</span><span class="category-label">En desarrollo</span><strong>Más categorías pronto</strong><span>Estamos preparando novedades.</span></div></div>
-        <div id="roblox" hidden>
+
+        </div>
+          </section>
+          <section class="catalog-page" aria-label="Página 2: tu espacio">
+        <div class="feature-strip" aria-label="Actividad personal">
+          <section class="feature-panel" id="favoritos"><h3>Mis favoritos</h3><ul class="feature-list" id="favorite-list"><li>Aún no guardas elementos.</li></ul></section>
+          <section class="feature-panel" id="vistos-recientemente"><h3>Vistos recientemente</h3><ul class="feature-list" id="recent-list"><li>Los elementos que abras aparecerán aquí.</li></ul></section>
+          <section class="feature-panel"><h3>Tu espacio</h3><p>Guarda referencias y vuelve rápidamente a lo que ya consultaste. Esta información se conserva solo en este dispositivo.</p><div class="feature-actions"><button class="feature-action" type="button" id="clear-recent">Limpiar vistos</button></div></section>
+        </div>
+          </section>
+          <section class="catalog-page" aria-label="Página 3: ayuda y sugerencias">
+        <section class="suggestions-section" id="sugerencias"><span class="kicker">Tu opinión</span><h2>Enviar una sugerencia</h2><p style="color:#c9aeb6;font-size:.88rem">Escribe una idea para mejorar Afterstore. Se enviará por correo para revisar tu sugerencia. No incluyas contraseñas, datos personales ni información privada.</p>
+          <form class="suggestion-form" id="suggestion-form"><textarea id="suggestion-text" name="suggestion" maxlength="500" placeholder="¿Qué te gustaría ver en Afterstore?" required></textarea><div class="feature-actions"><button class="feature-action" id="suggestion-submit" type="submit">Enviar sugerencia</button></div><div class="suggestion-status" id="suggestion-status" role="status" aria-live="polite"></div></form>
+        </section>
+          </section>
+        </div>
+      </div>
+      <div class="catalog-page-controls" aria-label="Controles de páginas">
+        <button type="button" class="catalog-page-arrow" id="catalog-page-prev" aria-label="Página anterior" disabled>←</button>
+        <div class="catalog-page-dots" id="catalog-page-dots" role="group" aria-label="Seleccionar página"></div>
+        <button type="button" class="catalog-page-arrow" id="catalog-page-next" aria-label="Página siguiente">→</button>
+        <span class="catalog-page-status" id="catalog-page-status" aria-live="polite">1 de 3</span>
+      </div>
+              <div id="roblox" hidden>
         <div class="section-head category-detail-head"><span class="kicker">Categoría</span><h2 class="roblox-detail-title"><img class="roblox-detail-logo" src="assets/images/robloxlogo1.png" alt="Roblox"></h2></div>
         <div class="catalog-toolbar">
           <label class="searchbox" for="package-search"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8" stroke="currentColor" stroke-width="1.8"/><path d="m16 16 4.5 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><input id="package-search" type="search" placeholder="Buscar por cantidad... Ej.: 500" autocomplete="off"><kbd>/</kbd></label>
@@ -685,28 +709,6 @@
           <button class="package-card" data-amount="7500" type="button"><span class="package-tag">Máximo</span><span class="package-icon" aria-hidden="true"><img src="assets/images/robuxlogo1.png" alt=""></span><strong>7.500 Robux</strong><span class="package-sub">Paquete de referencia</span><span class="package-action">Ver detalles <b>↗</b></span></button>
         </div>
         <div class="empty-state" id="empty-state" hidden>No encontramos paquetes con esa búsqueda. Prueba con otra cantidad.</div>
-        </div>
-          </section>
-          <section class="catalog-page" aria-label="Página 2: tu espacio">
-        <div class="feature-strip" aria-label="Actividad personal">
-          <section class="feature-panel" id="favoritos"><h3>Mis favoritos</h3><ul class="feature-list" id="favorite-list"><li>Aún no guardas elementos.</li></ul></section>
-          <section class="feature-panel" id="vistos-recientemente"><h3>Vistos recientemente</h3><ul class="feature-list" id="recent-list"><li>Los elementos que abras aparecerán aquí.</li></ul></section>
-          <section class="feature-panel"><h3>Tu espacio</h3><p>Guarda referencias y vuelve rápidamente a lo que ya consultaste. Esta información se conserva solo en este dispositivo.</p><div class="feature-actions"><button class="feature-action" type="button" id="clear-recent">Limpiar vistos</button></div></section>
-        </div>
-          </section>
-          <section class="catalog-page" aria-label="Página 3: ayuda y sugerencias">
-        <section class="suggestions-section" id="sugerencias"><span class="kicker">Tu opinión</span><h2>Enviar una sugerencia</h2><p style="color:#c9aeb6;font-size:.88rem">Escribe una idea para mejorar Afterstore. Se enviará por correo para revisar tu sugerencia. No incluyas contraseñas, datos personales ni información privada.</p>
-          <form class="suggestion-form" id="suggestion-form"><textarea id="suggestion-text" name="suggestion" maxlength="500" placeholder="¿Qué te gustaría ver en Afterstore?" required></textarea><div class="feature-actions"><button class="feature-action" id="suggestion-submit" type="submit">Enviar sugerencia</button></div><div class="suggestion-status" id="suggestion-status" role="status" aria-live="polite"></div></form>
-        </section>
-          </section>
-        </div>
-      </div>
-      <div class="catalog-page-controls" aria-label="Controles de páginas">
-        <button type="button" class="catalog-page-arrow" id="catalog-page-prev" aria-label="Página anterior" disabled>←</button>
-        <div class="catalog-page-dots" id="catalog-page-dots" role="group" aria-label="Seleccionar página"></div>
-        <button type="button" class="catalog-page-arrow" id="catalog-page-next" aria-label="Página siguiente">→</button>
-        <span class="catalog-page-status" id="catalog-page-status" aria-live="polite">1 de 3</span>
-      </div>
       <section class="details-panel" id="detalles" hidden aria-labelledby="details-title">
         <div class="details-inner">
           <span class="kicker">información de afterstore</span>
@@ -893,18 +895,21 @@
     const catalogTrack=document.getElementById('catalog-pages-track');
     const catalogPages=[...catalogTrack.querySelectorAll('.catalog-page')];
     function equalizeCatalogPages(){
-      // El carrusel toma la altura natural de la página activa; las demás no la fuerzan.
+      // La primera página define una altura fija para el carrusel y la posición de sus controles.
       catalogPages.forEach(page=>{
         page.style.height='auto';
         page.style.overflowY='visible';
         page.style.overflowX='clip';
       });
-      const activePage=catalogPages[activeCatalogPage]||catalogPages[0];
-      const height=Math.max(240,Math.ceil(activePage?.scrollHeight||0));
+      const basePage=catalogPages[0];
+      const height=Math.max(240,Math.ceil(basePage?.scrollHeight||0));
+      catalogPages.forEach(page=>{
+        page.style.height=height+'px';
+        page.style.overflowY='auto';
+        page.style.overflowX='clip';
+      });
       catalogViewport.style.height=height+'px';
       catalogTrack.style.height=height+'px';
-      // Desplaza el carrusel exactamente un ancho visible por página.
-      // Así el porcentaje no puede provocar un salto mayor que el viewport.
       catalogTrack.style.transform='translate3d(-'+(activeCatalogPage*catalogViewport.clientWidth)+'px,0,0)';
     }
     let catalogMeasureFrame=0;
