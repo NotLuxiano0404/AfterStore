@@ -140,3 +140,5 @@ v7.3 - primera incorporación de movimiento ambiental al fondo mediante degradad
 v7.4 - rediseño de la animación del fondo con capas de luz ambiental en movimiento continuo, compatible con la reducción de movimiento; desplazamiento automático hacia los artículos al abrir una categoría.
 
 v7.5 - reconstrucción del fondo animado como una aurora de alto contraste con manchas de luz y cintas de color en movimiento; corrección de las capas de apilamiento para mantener el efecto visible detrás del contenido.
+
+v7.6 - eliminación de la animación ambiental del fondo y restauración de un degradado estático; reducción de efectos de desenfoque, carga diferida de imágenes secundarias y optimización del carrusel para evitar mediciones de diseño innecesarias al cambiar de página.
