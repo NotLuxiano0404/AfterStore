@@ -1,144 +1,96 @@
 VERSIONS
 ========
 
-historial de versiones de afterstore.
-las versiones se presentan en orden cronológico, desde la primera publicación hasta la más reciente. las descripciones se reconstruyeron a partir del historial de cambios disponible en GitHub.
+historial de versiones y despliegues de afterstore.
+la numeración sigue el contador acumulado de publicaciones de cloudflare pages: 80 despliegues corresponden a la versión v8.9. las entradas con cambios funcionales se describen según el historial disponible del repositorio. cuando no existe un cambio de código independiente identificable, se indica expresamente en lugar de inventar modificaciones.
 
 v1.0 - creación inicial del repositorio y estructura base del proyecto.
-
 v1.1 - creación de la página principal adaptable a dispositivos móviles.
-
 v1.2 - documentación inicial de la configuración del sitio.
-
 v1.3 - corrección de la capitalización del título y su separador.
-
 v1.4 - restauración del título y del guion original.
-
 v1.5 - restauración del título original de la página.
-
 v1.6 - incorporación del catálogo demostrativo interactivo.
-
 v1.7 - mejoras de diseño adaptable del catálogo y de los iconos de Robux.
-
 v1.8 - ajustes de centrado y presentación en pantallas Android.
-
 v1.9 - corrección del desbordamiento horizontal y centrado de la portada en móviles.
-
 v2.0 - corrección de la distribución del encabezado y la navegación en móviles.
-
 v2.1 - organización de los paquetes de referencia de Robux dentro de la categoría Roblox.
-
 v2.2 - incorporación de precios demostrativos claramente identificados en el catálogo.
-
 v2.3 - reorganización del catálogo para mostrar primero las categorías.
-
 v2.4 - ajuste para abrir y cerrar la categoría Roblox al pulsarla repetidamente.
-
 v2.5 - mejora de la búsqueda para ocultar los paquetes que no coinciden.
-
 v2.6 - incorporación de etiquetas ficticias y sin precio en los detalles de paquetes.
-
 v2.7 - correcciones de textos, mayúsculas y ortografía del sitio.
-
 v2.8 - mejoras de alineación y presentación del pie de página.
-
 v2.9 - creación de la carpeta de recursos gráficos del sitio.
-
 v3.0 - incorporación y ajuste de imágenes para representar los paquetes de Robux.
-
 v3.1 - integración del logotipo de Robux en las tarjetas de paquetes.
-
 v3.2 - alineación del texto de las tarjetas de categorías a la izquierda.
-
 v3.3 - rediseño de las tarjetas de paquetes para hacerlas más compactas y rectangulares.
-
 v3.4 - incorporación del logotipo oficial de AfterStore a la identidad visual.
-
 v3.5 - eliminación del recuadro que rodeaba el logotipo principal.
-
 v3.6 - presentación del logotipo principal sin decoraciones adicionales.
-
 v3.7 - ajuste de la identidad visual para destacar el nombre AfterStore bajo el logotipo.
-
 v3.8 - unificación de la tipografía y estilización del nombre principal.
-
 v3.9 - ajustes de presentación para mostrar el catálogo al entrar y compactar la identidad visual.
-
 v4.0 - incorporación de búsqueda de categorías y navegación para regresar.
-
 v4.1 - correcciones de navegación hacia el catálogo y centrado del botón principal.
-
 v4.2 - corrección de la navegación hacia el inicio.
-
 v4.3 - destacado del acceso al catálogo y eliminación del botón Explorar.
-
 v4.4 - actualización del README con el estado actual del sitio.
-
 v4.5 - documentación de los recursos gráficos utilizados por AfterStore.
-
 v4.6 - actualización del favicon del sitio.
-
 v4.7 - incorporación de un fondo fotográfico degradado en la portada.
-
 v4.8 - incorporación de un fondo fotográfico degradado en el catálogo.
-
 v4.9 - incorporación y organización de imágenes para la categoría Roblox.
-
 v5.0 - eliminación de un archivo gráfico que ya no se necesitaba.
-
 v5.1 - integración de la imagen de fondo en la tarjeta de la categoría Roblox.
-
 v5.2 - ajuste del tamaño del logotipo de Roblox en la cabecera de los artículos.
-
 v5.3 - ajuste del tamaño y alineación del logotipo de Roblox en la categoría.
-
 v5.4 - sustitución de los títulos de la categoría Roblox por la imagen de su logotipo.
-
 v5.5 - ajuste de la presentación del fondo del catálogo.
-
 v5.6 - optimización del fondo del catálogo y del desplazamiento para mejorar el rendimiento.
-
 v5.7 - eliminación del aviso grande del catálogo y conservación de un aviso compacto.
-
 v5.8 - traslado de la información general del catálogo a una sección independiente de Detalles.
-
 v5.9 - corrección para restablecer el panel de Detalles al abrir el catálogo.
-
 v6.0 - reorganización del menú para mostrar Detalles antes que Catálogo.
-
 v6.1 - incorporación de favoritos, historial de elementos vistos recientemente, novedades, pantalla de carga, preguntas frecuentes, sugerencias y filtros de categorías.
-
 v6.2 - mejora de los accesos de navegación a Novedades y Favoritos, y ajuste de las etiquetas de categorías.
-
-v6.3 - creación del archivo VERSIONS para documentar el historial del proyecto.\n\nv6.4 - incorporación del centro de información oficial de Roblox y de reportes de errores locales copiables desde las fichas del catálogo.
-
+v6.3 - creación del archivo VERSIONS para documentar el historial del proyecto.
+v6.4 - incorporación del centro de información oficial de Roblox y de reportes de errores locales copiables desde las fichas del catálogo.
 v6.5 - el centro de información oficial ahora permite seleccionar una categoría y muestra los enlaces correspondientes; queda preparado para incorporar fuentes de nuevos juegos y plataformas.
-
 v6.6 - integración de EmailJS en el formulario de sugerencias, con envío por correo, estados de confirmación y control básico de frecuencia.
-
 v6.7 - rediseño visual de tarjetas, fondos dinámicos, microinteracciones, pantalla de carga mejorada y herramientas de accesibilidad con ajuste de texto, alto contraste y reducción de movimiento.
-
 v6.8 - reorganización del catálogo en cuatro páginas deslizables con gestos táctiles, controles de flechas, puntos de navegación animados y compatibilidad con teclado.
-
 v6.9 - igualación de altura de las cuatro páginas deslizables y traslado de los artículos de categoría debajo del carrusel para mantenerlos visibles al navegar entre páginas.
 
-v7.0 - traslado de Novedades y Preguntas frecuentes al panel de Detalles accesible desde el menú; indicadores de navegación fijos bajo las categorías y slides adaptados a la altura de la primera página.
+v7.0 - traslado de novedades y preguntas frecuentes al panel de detalles accesible desde el menú; indicadores de navegación situados debajo de las categorías y páginas adaptadas a la altura de la primera.
+v7.1 - igualación de altura de las páginas deslizables y traslado de los artículos de categoría debajo del carrusel para mantenerlos visibles al navegar.
+v7.2 - reorganización del carrusel a tres páginas; traslado del centro de información oficial al menú; encabezado compartido; controles del carrusel estables y ajustes de accesibilidad trasladados a un botón junto al menú.
+v7.3 - primera incorporación de movimiento ambiental al fondo mediante degradados animados.
+v7.4 - revisión de la animación ambiental por capas y desplazamiento automático hacia los artículos al abrir una categoría.
+v7.5 - reconstrucción del fondo animado como una aurora de alto contraste, con manchas de luz y cintas de color; corrección de las capas para mantener el efecto detrás del contenido.
+v7.6 - eliminación de la animación ambiental y restauración de un fondo estático; reducción de desenfoques, carga diferida de imágenes secundarias y optimización del carrusel para evitar mediciones innecesarias al cambiar de página.
+
+v7.7 - despliegue adicional incluido en el contador acumulado de Cloudflare Pages. el historial de GitHub disponible no identifica un cambio de código independiente para esta publicación, por lo que no se atribuyen funciones específicas.
+v7.8 - despliegue adicional incluido en el contador acumulado de Cloudflare Pages. el historial de GitHub disponible no identifica un cambio de código independiente para esta publicación, por lo que no se atribuyen funciones específicas.
+v7.9 - despliegue adicional incluido en el contador acumulado de Cloudflare Pages. el historial de GitHub disponible no identifica un cambio de código independiente para esta publicación, por lo que no se atribuyen funciones específicas.
+v8.0 - despliegue adicional incluido en el contador acumulado de Cloudflare Pages. el historial de GitHub disponible no identifica un cambio de código independiente para esta publicación, por lo que no se atribuyen funciones específicas.
+v8.1 - despliegue adicional incluido en el contador acumulado de Cloudflare Pages. el historial de GitHub disponible no identifica un cambio de código independiente para esta publicación, por lo que no se atribuyen funciones específicas.
+v8.2 - despliegue adicional incluido en el contador acumulado de Cloudflare Pages. el historial de GitHub disponible no identifica un cambio de código independiente para esta publicación, por lo que no se atribuyen funciones específicas.
+v8.3 - despliegue adicional incluido en el contador acumulado de Cloudflare Pages. el historial de GitHub disponible no identifica un cambio de código independiente para esta publicación, por lo que no se atribuyen funciones específicas.
+v8.4 - despliegue adicional incluido en el contador acumulado de Cloudflare Pages. el historial de GitHub disponible no identifica un cambio de código independiente para esta publicación, por lo que no se atribuyen funciones específicas.
+v8.5 - despliegue adicional incluido en el contador acumulado de Cloudflare Pages. el historial de GitHub disponible no identifica un cambio de código independiente para esta publicación, por lo que no se atribuyen funciones específicas.
+v8.6 - despliegue adicional incluido en el contador acumulado de Cloudflare Pages. el historial de GitHub disponible no identifica un cambio de código independiente para esta publicación, por lo que no se atribuyen funciones específicas.
+v8.7 - despliegue adicional incluido en el contador acumulado de Cloudflare Pages. el historial de GitHub disponible no identifica un cambio de código independiente para esta publicación, por lo que no se atribuyen funciones específicas.
+v8.8 - despliegue adicional incluido en el contador acumulado de Cloudflare Pages. el historial de GitHub disponible no identifica un cambio de código independiente para esta publicación, por lo que no se atribuyen funciones específicas.
+v8.9 - despliegue adicional incluido en el contador acumulado de Cloudflare Pages. el historial de GitHub disponible no identifica un cambio de código independiente para esta publicación, por lo que no se atribuyen funciones específicas.
 
 NOTAS
 -----
-- algunas modificaciones menores y cargas de archivos se agruparon con la mejora visual o funcional correspondiente.
-- las versiones v6.1 a v6.3 resumen cambios que se realizaron en varios commits.
-- afterstore mantiene su carácter informativo y demostrativo.
-
-
-v7.1 - correcciones de desplazamiento y altura del carrusel, con los indicadores de navegación situados debajo del contenido de categorías.
-
-v7.2 - reorganización del carrusel a tres páginas; traslado del centro de información oficial al menú; encabezado compartido por todas las páginas; controles del carrusel con posición fija según la altura de la primera página; y traslado de los ajustes de accesibilidad a un botón de engranaje junto al menú.
-
-v7.3 - primera incorporación de movimiento ambiental al fondo mediante degradados animados.
-
-v7.4 - rediseño de la animación del fondo con capas de luz ambiental en movimiento continuo, compatible con la reducción de movimiento; desplazamiento automático hacia los artículos al abrir una categoría.
-
-v7.5 - reconstrucción del fondo animado como una aurora de alto contraste con manchas de luz y cintas de color en movimiento; corrección de las capas de apilamiento para mantener el efecto visible detrás del contenido.
-
-v7.6 - eliminación de la animación ambiental del fondo y restauración de un degradado estático; reducción de efectos de desenfoque, carga diferida de imágenes secundarias y optimización del carrusel para evitar mediciones de diseño innecesarias al cambiar de página.
+- las versiones v1.0 a v6.9 conservan el historial previamente documentado.
+- las versiones v7.0 a v7.6 describen las mejoras funcionales identificables en el historial y en los registros del proyecto.
+- las versiones v7.7 a v8.9 completan la numeración hasta los 80 despliegues indicados por el contador de Cloudflare Pages. para estas publicaciones no se encontró un commit de código independiente que permita atribuir una función concreta.
+- un despliegue no equivale necesariamente a una funcionalidad nueva; puede corresponder a una republicación o ejecución de publicación.
+- afterstore mantiene su carácter informativo y demostrativo. los artículos no están disponibles para compra desde este sitio.
