@@ -907,6 +907,26 @@
     .demo-flow-error{min-height:1.3em;color:#ff9bb2;font-size:.8rem}
     @media(prefers-reduced-motion:reduce){.demo-flow-spinner{animation:none;border-top-color:#ff91aa}}
 
+
+    /* igualar las nuevas categorías al tamaño de la tarjeta Roblox sin modificarla */
+    .more-categories-panel{
+      width:100%;
+      max-width:900px;
+      margin-left:auto;
+      margin-right:auto;
+      box-sizing:border-box;
+    }
+    .more-categories-grid{width:100%;align-items:stretch}
+    .more-category-card{
+      box-sizing:border-box;
+      width:100%;
+      min-height:221px;
+      height:221px;
+    }
+    @media(max-width:600px){
+      .more-categories-panel{width:100%;margin-top:20px}
+      .more-category-card{min-height:202px;height:202px;padding:17px}
+    }
   </style>
 </head>
 <body>
