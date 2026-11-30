@@ -859,6 +859,8 @@
     .cart-footer{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:16px;border-top:1px solid #ffffff20}
     .cart-footer span{color:#f7dce4;font-size:.86rem;font-weight:750}
     .cart-orbes-total{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-top:13px;padding:15px 16px;border:1px solid #8d3454;border-radius:14px;background:linear-gradient(110deg,#321020,#21101a);box-shadow:inset 0 1px 0 #ffffff0b}
+    .vbucks-package-grid{margin-top:22px}
+    .vbucks-icon{border-radius:13px;background:linear-gradient(145deg,#ffdb65,#c47a20);color:#4b2608;font-size:1.55rem;font-weight:950;font-style:italic;box-shadow:0 5px 15px #d99a3c35}
     .cart-orbes-total span{color:#f0cbd6;font-size:.82rem;font-weight:850;letter-spacing:.08em}
     .cart-orbes-total strong{color:#ff91aa;font-size:1.08rem;font-weight:900;font-variant-numeric:tabular-nums;text-align:right}
     .cart-clear{padding:10px 13px;border:1px solid #71324b;border-radius:10px;background:#2a101c;color:#ffb1c2;font:inherit;font-size:.78rem;font-weight:850;text-transform:uppercase;cursor:pointer}
@@ -1113,7 +1115,15 @@
     </section>
     <section class="standalone-page details-panel category-standalone" id="categoria-vbucks" hidden aria-labelledby="categoria-vbucks-title">
       <button class="catalog-back page-back" type="button" data-page-back>← Volver al catálogo</button>
-      <div class="details-inner"><span class="kicker">Videojuego</span><h2 id="categoria-vbucks-title">V-Bucks</h2><p>Los V-Bucks son la moneda virtual de Fortnite para acceder a artículos y contenido dentro del juego.</p><div class="feature-strip"><article class="feature-panel"><h3>Acerca de V-Bucks</h3><p>Los V-Bucks son la moneda virtual de Fortnite para acceder a artículos y contenido dentro del juego.</p></article><article class="feature-panel"><h3>Disponibilidad</h3><p>Los paquetes y las opciones de canje se mostrarán aquí cuando estén disponibles en Afterstore.</p></article></div></div>
+      <div class="details-inner">
+        <div class="section-head category-detail-head"><span class="kicker">Categoría</span><h2 id="categoria-vbucks-title">V-Bucks</h2><p>Selecciona un paquete para consultar su precio ilustrativo en ORBES.</p></div>
+        <div class="package-grid vbucks-package-grid" id="vbucks-package-grid">
+          <button class="package-card" data-game="V-Bucks" data-amount="800" type="button"><span class="package-tag">Paquete</span><span class="package-icon vbucks-icon" aria-hidden="true">V</span><strong>800 V-Bucks</strong><span class="package-sub">Paquete de demostración</span><span class="package-action">Ver detalles <b>↗</b></span></button>
+          <button class="package-card" data-game="V-Bucks" data-amount="2400" type="button"><span class="package-tag">Paquete</span><span class="package-icon vbucks-icon" aria-hidden="true">V</span><strong>2.400 V-Bucks</strong><span class="package-sub">Paquete de demostración</span><span class="package-action">Ver detalles <b>↗</b></span></button>
+          <button class="package-card" data-game="V-Bucks" data-amount="4500" type="button"><span class="package-tag">Paquete</span><span class="package-icon vbucks-icon" aria-hidden="true">V</span><strong>4.500 V-Bucks</strong><span class="package-sub">Paquete de demostración</span><span class="package-action">Ver detalles <b>↗</b></span></button>
+          <button class="package-card" data-game="V-Bucks" data-amount="12500" type="button"><span class="package-tag">Paquete</span><span class="package-icon vbucks-icon" aria-hidden="true">V</span><strong>12.500 V-Bucks</strong><span class="package-sub">Paquete de demostración</span><span class="package-action">Ver detalles <b>↗</b></span></button>
+        </div>
+      </div>
     </section>
     <section class="standalone-page details-panel category-standalone" id="categoria-minecoins" hidden aria-labelledby="categoria-minecoins-title">
       <button class="catalog-back page-back" type="button" data-page-back>← Volver al catálogo</button>
@@ -1321,6 +1331,7 @@
     const safeWrite=(key,value)=>{try{localStorage.setItem(key,JSON.stringify(value));return true}catch{return false}};
     let recentlyViewed=safeRead('afterstore-recent',[]);
     let activePackage=null;
+    let activePackageGame='Robux';
     const recentList=document.getElementById('recent-list');
     const renderSaved=(list,items,emptyText)=>{list.replaceChildren();if(!items.length){const li=document.createElement('li');li.textContent=emptyText;list.append(li);return;}items.forEach(item=>{const li=document.createElement('li');const label=document.createElement('span');label.textContent=item+' Robux';const open=document.createElement('button');open.type='button';open.textContent='Ver';open.addEventListener('click',()=>{const card=cards.find(c=>Number(c.dataset.amount)===Number(item));if(card){if(robloxPanel.hidden){robloxPanel.hidden=false;categoryLink.setAttribute('aria-expanded','true');}openPackage(card);}});li.append(label,open);list.append(li);});};
     const renderSavedLists=()=>{renderSaved(recentList,recentlyViewed,'Los elementos que abras aparecerán aquí.');};
@@ -1503,8 +1514,12 @@
       tile.addEventListener('click',()=>loadCategory(tile.dataset.categoryRoute));
     });
     const search=document.getElementById('package-search');
-    const cards=[...document.querySelectorAll('.package-card')];
+    const cards=[...document.querySelectorAll('#package-grid .package-card')];
+    const vbucksCards=[...document.querySelectorAll('#vbucks-package-grid .package-card')];
+    const allPackageCards=[...cards,...vbucksCards];
     const orbePrices={"50":3000,"100":5000,"150":7000,"200":9000,"300":12000,"400":16000,"500":19000,"600":22000,"800":28000,"1000":35000,"1200":43000,"1500":52000,"1700":59000,"2000":68000,"2500":88000,"2800":99000,"3000":105000,"3500":123000,"4000":141000,"4500":160000,"5000":176000,"7500":265000};
+    const vbucksOrbePrices={"800":26500,"2400":74000,"4500":121000,"12500":309000};
+    const packagePrice=(game,amount)=>game==='V-Bucks'?vbucksOrbePrices[amount]:orbePrices[amount];
     const formatOrbes=amount=>Number(amount).toLocaleString('es-CO')+' ORBES';
     const grid=document.getElementById('package-grid');
     const count=document.getElementById('result-count');
@@ -1522,14 +1537,14 @@
     const cartNext=document.getElementById('cart-next');
     const cartClear=document.getElementById('cart-clear');
     const cartStorageKey='afterstore-cart';
-    const availableCartAmounts=new Set(cards.map(card=>Number(card.dataset.amount)));
+    const availableCartPackages=new Set(allPackageCards.map(card=>(card.dataset.game||'Robux')+':'+Number(card.dataset.amount)));
     const storedCart=safeRead(cartStorageKey,[]);
-    const cart=Array.isArray(storedCart)?storedCart.filter(item=>item&&availableCartAmounts.has(Number(item.amount))&&Number.isSafeInteger(item.quantity)&&item.quantity>0).map(item=>({amount:Number(item.amount),quantity:item.quantity})):[];
+    const cart=Array.isArray(storedCart)?storedCart.filter(item=>item&&availableCartPackages.has((item.game||'Robux')+':'+Number(item.amount))&&Number.isSafeInteger(item.quantity)&&item.quantity>0).map(item=>({game:item.game||'Robux',amount:Number(item.amount),quantity:item.quantity})):[];
     const saveCart=()=>safeWrite(cartStorageKey,cart);
     const cartNumberFormat=n=>Number(n).toLocaleString('es-CO');
     function renderCart(){
       const total=cart.reduce((sum,item)=>sum+item.quantity,0);
-      const totalOrbes=cart.reduce((sum,item)=>sum+(orbePrices[item.amount]||0)*item.quantity,0);
+      const totalOrbes=cart.reduce((sum,item)=>sum+(packagePrice(item.game,item.amount)||0)*item.quantity,0);
       cartCountNode.textContent=String(total);
       cartSummaryNode.textContent=total+' '+(total===1?'artículo':'artículos');
       cartOrbesTotalNode.textContent=formatOrbes(totalOrbes);
@@ -1549,7 +1564,7 @@
         const info=document.createElement('div');
         info.className='cart-item-info';
         const title=document.createElement('strong');
-        title.textContent=cartNumberFormat(item.amount)+' Robux';
+        title.textContent=cartNumberFormat(item.amount)+' '+item.game;
         const description=document.createElement('span');
         description.textContent='Paquete de demostración';
         info.append(title,description);
@@ -1603,13 +1618,33 @@
       count.textContent=visible+' de '+cards.length+' paquetes';empty.hidden=visible!==0;updateSuggestions();
     }
     function openPackage(card){
-      const amount=Number(card.dataset.amount);activePackage=amount;recentlyViewed=[amount,...recentlyViewed.filter(n=>Number(n)!==amount)].slice(0,6);safeWrite('afterstore-recent',recentlyViewed);renderSavedLists();interest[amount]=(interest[amount]||0)+1;
-      document.getElementById('modal-orb').setAttribute('aria-label',numberFormat(amount)+' Robux');
-      document.getElementById('modal-title').textContent=numberFormat(amount)+' Robux';
-      document.getElementById('modal-amount').textContent=numberFormat(amount)+' Robux';
-      document.getElementById('modal-orbes').textContent=formatOrbes(orbePrices[amount]);
-      document.getElementById('modal-description').textContent='Ficha demostrativa del paquete de '+numberFormat(amount)+' Robux. Aquí se mostrarían sus características y condiciones cuando exista una oferta autorizada.';
-      modal.hidden=false;document.body.style.overflow='hidden';closeModal.focus();updateSuggestions();
+      const amount=Number(card.dataset.amount);
+      const game=card.dataset.game||'Robux';
+      activePackage=amount;
+      activePackageGame=game;
+      if(game==='Robux'){
+        recentlyViewed=[amount,...recentlyViewed.filter(n=>Number(n)!==amount)].slice(0,6);
+        safeWrite('afterstore-recent',recentlyViewed);
+        renderSavedLists();
+      }
+      interest[game+':'+amount]=(interest[game+':'+amount]||0)+1;
+      const modalOrb=document.getElementById('modal-orb');
+      const modalOrbImage=modalOrb.querySelector('img');
+      modalOrb.setAttribute('aria-label',numberFormat(amount)+' '+game);
+      if(game==='V-Bucks'){
+        modalOrbImage.hidden=true;
+        modalOrb.textContent='V';
+        modalOrb.classList.add('vbucks-icon');
+      }else{
+        modalOrb.classList.remove('vbucks-icon');
+        modalOrb.innerHTML='<img loading="lazy" decoding="async" src="assets/images/robuxlogo1.png" alt="">';
+      }
+      document.getElementById('modal-title').textContent=numberFormat(amount)+' '+game;
+      document.getElementById('modal-amount').textContent=numberFormat(amount)+' '+game;
+      document.getElementById('modal-orbes').textContent=formatOrbes(packagePrice(game,amount));
+      document.getElementById('modal-description').textContent='Ficha demostrativa del paquete de '+numberFormat(amount)+' '+game+'. Los ORBES son valores ilustrativos y no representan dinero ni permiten realizar compras reales.';
+      modal.hidden=false;document.body.style.overflow='hidden';closeModal.focus();
+      if(game==='Robux')updateSuggestions();
     }
     const addButton=document.getElementById('add-to-cart');
     const addButtonLabel=document.getElementById('add-to-cart-label');
@@ -1617,9 +1652,9 @@
     let cartToastTimer=null;
     addButton.addEventListener('click',()=>{
       if(!activePackage||addButton.disabled)return;
-      const existing=cart.find(item=>item.amount===activePackage);
+      const existing=cart.find(item=>item.game===activePackageGame&&item.amount===activePackage);
       if(existing)existing.quantity++;
-      else cart.push({amount:activePackage,quantity:1});
+      else cart.push({game:activePackageGame,amount:activePackage,quantity:1});
       saveCart();
       renderCart();
       addButton.disabled=true;
@@ -1676,14 +1711,14 @@
       if(fromCart){
         if(!cart.length)return;
         const total=cart.reduce((sum,item)=>sum+item.quantity,0);
-        const summary=cart.map(item=>numberFormat(item.amount)+' Robux × '+item.quantity).join(' · ');
+        const summary=cart.map(item=>numberFormat(item.amount)+' '+item.game+' × '+item.quantity).join(' · ');
         document.getElementById('checkout-package').textContent=summary+' · '+total+' artículos · pedido ficticio';
         closeCart();
         checkoutReturnToCart=true;
         document.getElementById('checkout-back').textContent='Volver al carrito';
       }else{
         if(!activePackage)return;
-        document.getElementById('checkout-package').textContent=numberFormat(activePackage)+' Robux · paquete ficticio';
+        document.getElementById('checkout-package').textContent=numberFormat(activePackage)+' '+activePackageGame+' · paquete ficticio';
         checkoutReturnToCart=false;
         document.getElementById('checkout-back').textContent='Volver al paquete';
       }
@@ -1778,7 +1813,7 @@
     });
     document.getElementById('demo-flow-done').addEventListener('click',finishDemoFlow);
 
-        cards.forEach(card=>card.addEventListener('click',()=>openPackage(card)));
+    allPackageCards.forEach(card=>card.addEventListener('click',()=>openPackage(card)));
     search.addEventListener('input',filterPackages);
     function hideModal(){modal.hidden=true;document.body.style.overflow='';}
     closeModal.addEventListener('click',hideModal);
