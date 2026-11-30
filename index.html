@@ -612,7 +612,7 @@
     .catalog-page-arrow{width:42px;height:42px;display:grid;place-items:center;border:1px solid #633047;border-radius:50%;background:#21101a;color:#fff;font-size:1.2rem;cursor:pointer;transition:background .2s,border-color .2s,transform .2s}
     .catalog-page-arrow:hover:not(:disabled){background:#5a1832;border-color:#ff91aa;transform:scale(1.06)}
     .catalog-page-arrow:disabled{opacity:.3;cursor:not-allowed}
-    .catalog-page-dots{display:grid;grid-template-columns:repeat(2,27px);align-items:center;justify-items:center;justify-content:center;gap:0;width:72px;min-width:72px;height:30px;flex:0 0 72px}
+    .catalog-page-dots{display:grid;grid-template-columns:repeat(3,27px);align-items:center;justify-items:center;justify-content:center;gap:0;width:108px;min-width:108px;height:30px;flex:0 0 108px}
     .catalog-page-dot{width:9px;height:9px;padding:0;border:0;border-radius:99px;background:#754054;cursor:pointer;transition:width .32s ease,background .32s ease,transform .32s ease}
     .catalog-page-dot[aria-current="page"]{width:27px;background:#ff7898;box-shadow:0 0 14px #ff789866}
     .catalog-page-dot:active{transform:scale(.88)}
@@ -622,7 +622,7 @@
       .catalog-page>.wrap{width:calc(100% - 24px)}
       .catalog-page-controls{gap:10px;padding:6px 10px;min-height:50px;margin:2px auto 12px}
       .catalog-page-arrow{width:38px;height:38px}
-      .catalog-page-dots{width:72px;min-width:72px;flex-basis:72px}
+      .catalog-page-dots{width:108px;min-width:108px;flex-basis:108px}
     }
     @media(prefers-reduced-motion:reduce){.catalog-pages-track{transition:none!important}.catalog-page{animation:none!important}.catalog-page-dot,.catalog-page-arrow{transition:none!important}}
   
@@ -991,23 +991,23 @@
           <button class="filter-chip" type="button" data-category-filter="platform" aria-pressed="false">Plataformas</button>
           <button class="filter-chip" type="button" data-category-filter="coming" aria-pressed="false">Próximamente</button>
         </div>
-        <div class="category-grid"><button class="category-tile" data-category-type="platform" id="roblox-category" data-official-key="roblox" type="button" aria-controls="roblox" aria-expanded="false"><span class="category-badge">Popular</span><span class="category-label">Plataforma</span><img loading="lazy" decoding="async" class="roblox-category-logo" src="assets/images/robloxlogo1.png" alt="Roblox"><span id="roblox-category-hint">Ver los 22 paquetes <b>↗</b></span></button><button class="category-tile category-more-trigger" id="more-categories-trigger" type="button" aria-controls="more-categories-panel" aria-expanded="false"><span class="category-badge">Explora más</span><span class="category-label">Nuevas categorías</span><span class="more-categories-symbol" aria-hidden="true">✦</span><strong>TOCA PARA VER MÁS CATEGORÍAS</strong><span>Descubre más monedas y universos de videojuegos.</span></button><div id="more-categories-panel" class="more-categories-panel" hidden aria-label="Más categorías"><div class="more-categories-grid"><article class="more-category-card category-tile"><span class="category-badge">Moneda virtual</span><span class="category-label">Fortnite</span><strong>V-Bucks</strong><span>Moneda del juego</span></article><article class="more-category-card category-tile"><span class="category-badge">Moneda virtual</span><span class="category-label">Minecraft</span><strong>Minecoins</strong><span>Moneda del juego</span></article><article class="more-category-card category-tile"><span class="category-badge">Moneda virtual</span><span class="category-label">Genshin Impact</span><strong>Genesis Crystals</strong><span>Moneda del juego</span></article><article class="more-category-card category-tile"><span class="category-badge">Moneda virtual</span><span class="category-label">EA Sports FC</span><strong>FC Points</strong><span>Moneda del juego</span></article></div></div></div>
+        <div class="category-grid"><button class="category-tile" data-category-type="platform" id="roblox-category" data-official-key="roblox" type="button" aria-controls="roblox" aria-expanded="false" aria-pressed="false"><span class="category-badge">Popular</span><span class="category-label">Plataforma</span><img loading="lazy" decoding="async" class="roblox-category-logo" src="assets/images/robloxlogo1.png" alt="Roblox"><span id="roblox-category-hint">Ver los 22 paquetes <b>↗</b></span></button><button class="category-tile category-more-trigger" id="more-categories-trigger" type="button" aria-controls="more-categories-panel" aria-expanded="false" aria-pressed="false"><span class="category-badge">Explora más</span><span class="category-label">Nuevas categorías</span><span class="more-categories-symbol" aria-hidden="true">✦</span><strong>TOCA PARA VER MÁS CATEGORÍAS</strong><span>Descubre más monedas y universos de videojuegos.</span></button><div id="more-categories-panel" class="more-categories-panel" hidden aria-label="Más categorías"><div class="more-categories-grid"><article class="more-category-card category-tile"><span class="category-badge">Moneda virtual</span><span class="category-label">Fortnite</span><strong>V-Bucks</strong><span>Moneda del juego</span></article><article class="more-category-card category-tile"><span class="category-badge">Moneda virtual</span><span class="category-label">Minecraft</span><strong>Minecoins</strong><span>Moneda del juego</span></article><article class="more-category-card category-tile"><span class="category-badge">Moneda virtual</span><span class="category-label">Genshin Impact</span><strong>Genesis Crystals</strong><span>Moneda del juego</span></article><article class="more-category-card category-tile"><span class="category-badge">Moneda virtual</span><span class="category-label">EA Sports FC</span><strong>FC Points</strong><span>Moneda del juego</span></article></div></div></div>
       </div>
       <div class="catalog-page-controls" aria-label="Controles de páginas">
         <button type="button" class="catalog-page-arrow" id="catalog-page-prev" aria-label="Página anterior" disabled>←</button>
         <div class="catalog-page-dots" id="catalog-page-dots" role="group" aria-label="Seleccionar página"></div>
         <button type="button" class="catalog-page-arrow" id="catalog-page-next" aria-label="Página siguiente">→</button>
-        <span class="catalog-page-status" id="catalog-page-status" aria-live="polite">1 de 2</span>
+        <span class="catalog-page-status" id="catalog-page-status" aria-live="polite">1 de 3</span>
       </div>
-            <div class="catalog-pages-viewport" id="catalog-pages-viewport" tabindex="0" aria-label="Páginas adicionales del catálogo. Usa las flechas izquierda y derecha para cambiar de página.">
+            <div class="catalog-pages-viewport" id="catalog-pages-viewport" tabindex="0" aria-label="Páginas 2 y 3 del catálogo. Usa las flechas izquierda y derecha para cambiar de página.">
         <div class="catalog-pages-track" id="catalog-pages-track">
-          <section class="catalog-page" aria-label="Página 1: tu espacio">
+          <section class="catalog-page" aria-label="Página 2: vistos recientemente y tu espacio">
         <div class="feature-strip" aria-label="Actividad personal">
           <section class="feature-panel" id="vistos-recientemente"><h3>Vistos recientemente</h3><ul class="feature-list" id="recent-list"><li>Los elementos que abras aparecerán aquí.</li></ul></section>
           <section class="feature-panel"><h3>Tu espacio</h3><p>Guarda referencias y vuelve rápidamente a lo que ya consultaste. Esta información se conserva solo en este dispositivo.</p><div class="feature-actions"><button class="feature-action" type="button" id="clear-recent">Limpiar vistos</button></div></section>
         </div>
           </section>
-          <section class="catalog-page" aria-label="Página 2: ayuda y sugerencias">
+          <section class="catalog-page" aria-label="Página 3: ayuda y sugerencias">
         <section class="suggestions-section" id="sugerencias"><span class="kicker">Tu opinión</span><h2>Enviar una sugerencia</h2><p style="color:#c9aeb6;font-size:.88rem">Escribe una idea para mejorar Afterstore. Se enviará por correo para revisar tu sugerencia. No incluyas contraseñas, datos personales ni información privada.</p>
           <form class="suggestion-form" id="suggestion-form"><textarea id="suggestion-text" name="suggestion" maxlength="500" placeholder="¿Qué te gustaría ver en Afterstore?" required></textarea><div class="feature-actions"><button class="feature-action" id="suggestion-submit" type="submit">Enviar sugerencia</button></div><div class="suggestion-status" id="suggestion-status" role="status" aria-live="polite"></div></form>
         </section>
@@ -1325,7 +1325,8 @@
     const catalogTrack=document.getElementById('catalog-pages-track');
     const catalogPages=[...catalogTrack.querySelectorAll('.catalog-page')];
     function equalizeCatalogPages(){
-      // Todas las páginas comparten la altura de la más alta, sin crear desplazamiento interno.
+      if(activeCatalogPage===0){catalogViewport.hidden=true;return;}
+      catalogViewport.hidden=false;
       catalogPages.forEach(page=>{
         page.style.height='auto';
         page.style.overflow='visible';
@@ -1334,7 +1335,7 @@
       catalogPages.forEach(page=>{page.style.height=height+'px';});
       catalogViewport.style.height=height+'px';
       catalogTrack.style.height=height+'px';
-      catalogTrack.style.transform='translate3d(-'+(activeCatalogPage*catalogViewport.clientWidth)+'px,0,0)';
+      catalogTrack.style.transform='translate3d(-'+((activeCatalogPage-1)*catalogViewport.clientWidth)+'px,0,0)';
     }
     let catalogMeasureFrame=0;
     function scheduleCatalogMeasure(){
@@ -1353,25 +1354,29 @@
     let activeCatalogPage=0;
     let swipeStart=null;
     let suppressSwipeClick=false;
-    catalogPages.forEach((page,index)=>{
+    for(let index=0;index<3;index++){
       const dot=document.createElement('button');
       dot.type='button';dot.className='catalog-page-dot';
       dot.setAttribute('aria-label','Ir a la página '+(index+1));
       dot.addEventListener('click',()=>goToCatalogPage(index));
       catalogDots.append(dot);
-    });
+    }
     const catalogDotButtons=[...catalogDots.querySelectorAll('button')];
     function goToCatalogPage(index){
-      activeCatalogPage=Math.max(0,Math.min(catalogPages.length-1,index));
-      catalogTrack.style.transform='translate3d(-'+(activeCatalogPage*catalogViewport.clientWidth)+'px,0,0)';
+      activeCatalogPage=Math.max(0,Math.min(2,index));
+      catalogViewport.hidden=activeCatalogPage===0;
+      if(activeCatalogPage>0){
+        catalogTrack.style.transform='translate3d(-'+((activeCatalogPage-1)*catalogViewport.clientWidth)+'px,0,0)';
+        requestAnimationFrame(equalizeCatalogPages);
+      }
       catalogDotButtons.forEach((dot,i)=>{
         if(i===activeCatalogPage)dot.setAttribute('aria-current','page');
         else dot.removeAttribute('aria-current');
       });
       catalogPrev.disabled=activeCatalogPage===0;
-      catalogNext.disabled=activeCatalogPage===catalogPages.length-1;
-      catalogPageStatus.textContent=(activeCatalogPage+1)+' de '+catalogPages.length;
-      catalogPages.forEach((page,i)=>{page.setAttribute('aria-hidden',String(i!==activeCatalogPage));page.inert=i!==activeCatalogPage;});
+      catalogNext.disabled=activeCatalogPage===2;
+      catalogPageStatus.textContent=(activeCatalogPage+1)+' de 3';
+      catalogPages.forEach((page,i)=>{const visible=activeCatalogPage===i+1;page.setAttribute('aria-hidden',String(!visible));page.inert=!visible;});
     }
     catalogPrev.addEventListener('click',()=>goToCatalogPage(activeCatalogPage-1));
     catalogNext.addEventListener('click',()=>goToCatalogPage(activeCatalogPage+1));
@@ -1379,7 +1384,7 @@
       if(event.key==='ArrowRight'){event.preventDefault();goToCatalogPage(activeCatalogPage+1);}
       if(event.key==='ArrowLeft'){event.preventDefault();goToCatalogPage(activeCatalogPage-1);}
       if(event.key==='Home'){event.preventDefault();goToCatalogPage(0);}
-      if(event.key==='End'){event.preventDefault();goToCatalogPage(catalogPages.length-1);}
+      if(event.key==='End'){event.preventDefault();goToCatalogPage(2);}
     });
     catalogViewport.addEventListener('pointerdown',event=>{
       if(event.pointerType==='mouse'&&event.button!==0)return;
@@ -1507,10 +1512,17 @@
     const robloxPanel=document.getElementById('roblox');
     const moreCategoriesTrigger=document.getElementById('more-categories-trigger');
     const moreCategoriesPanel=document.getElementById('more-categories-panel');
-    // los paneles se muestran debajo del indicador; los controles del carrusel conservan su posición original.
+    const categoryHint=document.getElementById('roblox-category-hint');
+    // los paneles quedan fuera del carrusel; cada tarjeta controla únicamente su propio panel.
     document.querySelector('.catalog-page-controls').after(robloxPanel,moreCategoriesPanel);
     moreCategoriesTrigger.addEventListener('click',()=>{
       const opening=moreCategoriesPanel.hidden;
+      if(opening){
+        robloxPanel.hidden=true;
+        categoryLink.setAttribute('aria-expanded','false');
+        categoryLink.setAttribute('aria-pressed','false');
+        categoryHint.innerHTML='Ver los 22 paquetes <b>↗</b>';
+      }
       moreCategoriesPanel.hidden=!opening;
       moreCategoriesTrigger.setAttribute('aria-expanded',String(opening));
       moreCategoriesTrigger.setAttribute('aria-pressed',String(opening));
@@ -1518,11 +1530,16 @@
     });
     equalizeCatalogPages();
     document.querySelectorAll('.faq-item').forEach(item=>item.addEventListener('toggle',equalizeCatalogPages));
-    const categoryHint=document.getElementById('roblox-category-hint');
     categoryLink.addEventListener('click',()=>{
       const opening=robloxPanel.hidden;
+      if(opening){
+        moreCategoriesPanel.hidden=true;
+        moreCategoriesTrigger.setAttribute('aria-expanded','false');
+        moreCategoriesTrigger.setAttribute('aria-pressed','false');
+      }
       robloxPanel.hidden=!opening;
       categoryLink.setAttribute('aria-expanded',String(opening));
+      categoryLink.setAttribute('aria-pressed',String(opening));
       categoryHint.innerHTML=opening?'Ocultar paquetes <b>−</b>':'Ver los 22 paquetes <b>↗</b>';
       history.replaceState(null,'',opening?'#roblox':'#catalogo');
       if(opening)robloxPanel.scrollIntoView({behavior:'smooth',block:'start'});
