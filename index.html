@@ -890,6 +890,10 @@
     .payment-choices,.network-choices{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:17px 0}
     .payment-choice,.network-choice{padding:12px 10px;border:1px solid #633047;border-radius:11px;background:#21101a;color:#f8e5eb;font:inherit;font-weight:800;cursor:pointer}
     .payment-choice[aria-pressed="true"],.network-choice[aria-pressed="true"]{border-color:#ff7898;background:#50152d;box-shadow:0 0 0 2px #d3264f22}
+    .payment-logo-choice,.network-logo-choice{min-height:64px;display:flex;align-items:center;justify-content:center;padding:9px 12px;overflow:hidden}
+    .payment-logo-choice img,.network-logo-choice img{display:block;width:100%;height:38px;max-width:150px;object-fit:contain}
+    .payment-logo-choice img{max-width:170px}
+    @media(max-width:420px){.payment-logo-choice,.network-logo-choice{min-height:58px;padding:8px}.payment-logo-choice img,.network-logo-choice img{height:32px}}
     .checkout-fields{display:grid;gap:11px;margin:15px 0}
     .checkout-fields[hidden]{display:none!important}
     .checkout-field{display:grid;gap:5px;color:#f4dce3;font-size:.8rem;font-weight:750}
@@ -1110,7 +1114,7 @@
         <h2 id="checkout-title">Confirmación ficticia</h2>
         <p class="checkout-intro" id="checkout-package">paquete seleccionado</p>
         <div class="payment-choices" role="group" aria-label="método de pago">
-          <button class="payment-choice" id="pay-quine" type="button" aria-pressed="true">QUINE</button>
+          <button class="payment-choice payment-logo-choice" id="pay-quine" type="button" aria-label="QUINE" aria-pressed="true"><img src="assets/images/quinelogo1.jpg" alt="QUINE"></button>
           <button class="payment-choice" id="pay-card" type="button" aria-pressed="false">tarjeta de crédito o débito</button>
         </div>
         <form id="checkout-form" novalidate>
@@ -1129,8 +1133,8 @@
           </div>
           <div class="checkout-fields" id="card-fields" hidden>
             <div class="network-choices" role="group" aria-label="red de tarjeta ficticia">
-              <button class="network-choice" id="network-siva" type="button" aria-pressed="true">SIVA</button>
-              <button class="network-choice" id="network-cardmaster" type="button" aria-pressed="false">CARDMASTER</button>
+              <button class="network-choice network-logo-choice" id="network-siva" type="button" aria-label="SIVA" aria-pressed="true"><img src="assets/images/logosiva1.png" alt="SIVA"></button>
+              <button class="network-choice network-logo-choice" id="network-cardmaster" type="button" aria-label="CARDMASTER" aria-pressed="false"><img src="assets/images/logocardmaster1.png" alt="CARDMASTER"></button>
             </div>
             <label class="checkout-field">titular ficticio
               <input id="demo-card-name" type="text" value="TITULAR DE PRUEBA" autocomplete="off" required>
