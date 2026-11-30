@@ -999,7 +999,7 @@
         <button type="button" class="catalog-page-arrow" id="catalog-page-next" aria-label="Página siguiente">→</button>
         <span class="catalog-page-status" id="catalog-page-status" aria-live="polite">1 de 3</span>
       </div>
-            <div class="catalog-pages-viewport" id="catalog-pages-viewport" tabindex="0" aria-label="Páginas 2 y 3 del catálogo. Usa las flechas izquierda y derecha para cambiar de página.">
+            <div class="catalog-pages-viewport" id="catalog-pages-viewport" tabindex="0" aria-label="Páginas 1 a 3 del catálogo. Usa las flechas izquierda y derecha para cambiar de página.">
         <div class="catalog-pages-track" id="catalog-pages-track">
           <section class="catalog-page" aria-label="Página 2: vistos recientemente y tu espacio">
         <div class="feature-strip" aria-label="Actividad personal">
@@ -1323,9 +1323,21 @@
     // navegación por páginas del catálogo: gesto táctil, ratón, teclado y puntos
     const catalogViewport=document.getElementById('catalog-pages-viewport');
     const catalogTrack=document.getElementById('catalog-pages-track');
+    const robloxPanel=document.getElementById('roblox');
+    const categoryWrap=document.querySelector('#catalogo > .wrap:has(.filter-row)');
+    const categoryFilters=categoryWrap.querySelector('.filter-row');
+    const categoryGrid=categoryWrap.querySelector('.category-grid');
+    const firstCatalogPage=document.createElement('section');
+    firstCatalogPage.className='catalog-page';
+    firstCatalogPage.setAttribute('aria-label','Página 1: Roblox y más categorías');
+    const firstPageWrap=document.createElement('div');
+    firstPageWrap.className='wrap';
+    firstPageWrap.append(categoryFilters,categoryGrid);
+    firstCatalogPage.append(firstPageWrap,robloxPanel);
+    catalogTrack.prepend(firstCatalogPage);
+    categoryWrap.remove();
     const catalogPages=[...catalogTrack.querySelectorAll('.catalog-page')];
     function equalizeCatalogPages(){
-      if(activeCatalogPage===0){catalogViewport.hidden=true;return;}
       catalogViewport.hidden=false;
       catalogPages.forEach(page=>{
         page.style.height='auto';
@@ -1335,7 +1347,7 @@
       catalogPages.forEach(page=>{page.style.height=height+'px';});
       catalogViewport.style.height=height+'px';
       catalogTrack.style.height=height+'px';
-      catalogTrack.style.transform='translate3d(-'+((activeCatalogPage-1)*catalogViewport.clientWidth)+'px,0,0)';
+      catalogTrack.style.transform='translate3d(-'+(activeCatalogPage*catalogViewport.clientWidth)+'px,0,0)';
     }
     let catalogMeasureFrame=0;
     function scheduleCatalogMeasure(){
@@ -1364,11 +1376,9 @@
     const catalogDotButtons=[...catalogDots.querySelectorAll('button')];
     function goToCatalogPage(index){
       activeCatalogPage=Math.max(0,Math.min(2,index));
-      catalogViewport.hidden=activeCatalogPage===0;
-      if(activeCatalogPage>0){
-        catalogTrack.style.transform='translate3d(-'+((activeCatalogPage-1)*catalogViewport.clientWidth)+'px,0,0)';
-        requestAnimationFrame(equalizeCatalogPages);
-      }
+      catalogViewport.hidden=false;
+      catalogTrack.style.transform='translate3d(-'+(activeCatalogPage*catalogViewport.clientWidth)+'px,0,0)';
+      requestAnimationFrame(equalizeCatalogPages);
       catalogDotButtons.forEach((dot,i)=>{
         if(i===activeCatalogPage)dot.setAttribute('aria-current','page');
         else dot.removeAttribute('aria-current');
@@ -1376,7 +1386,7 @@
       catalogPrev.disabled=activeCatalogPage===0;
       catalogNext.disabled=activeCatalogPage===2;
       catalogPageStatus.textContent=(activeCatalogPage+1)+' de 3';
-      catalogPages.forEach((page,i)=>{const visible=activeCatalogPage===i+1;page.setAttribute('aria-hidden',String(!visible));page.inert=!visible;});
+      catalogPages.forEach((page,i)=>{const visible=activeCatalogPage===i;page.setAttribute('aria-hidden',String(!visible));page.inert=!visible;});
     }
     catalogPrev.addEventListener('click',()=>goToCatalogPage(activeCatalogPage-1));
     catalogNext.addEventListener('click',()=>goToCatalogPage(activeCatalogPage+1));
@@ -1509,12 +1519,10 @@
     });
 
     const categoryLink=document.getElementById('roblox-category');
-    const robloxPanel=document.getElementById('roblox');
     const moreCategoriesTrigger=document.getElementById('more-categories-trigger');
     const moreCategoriesPanel=document.getElementById('more-categories-panel');
     const categoryHint=document.getElementById('roblox-category-hint');
-    // los paneles quedan fuera del carrusel; cada tarjeta controla únicamente su propio panel.
-    document.querySelector('.catalog-page-controls').after(robloxPanel,moreCategoriesPanel);
+    // los paneles de categoría permanecen dentro de la primera página del carrusel.
     moreCategoriesTrigger.addEventListener('click',()=>{
       const opening=moreCategoriesPanel.hidden;
       if(opening){
@@ -1526,7 +1534,7 @@
       moreCategoriesPanel.hidden=!opening;
       moreCategoriesTrigger.setAttribute('aria-expanded',String(opening));
       moreCategoriesTrigger.setAttribute('aria-pressed',String(opening));
-      if(opening)moreCategoriesPanel.scrollIntoView({behavior:'smooth',block:'start'});
+      if(opening){requestAnimationFrame(equalizeCatalogPages);moreCategoriesPanel.scrollIntoView({behavior:'smooth',block:'start'});}
     });
     equalizeCatalogPages();
     document.querySelectorAll('.faq-item').forEach(item=>item.addEventListener('toggle',equalizeCatalogPages));
@@ -1542,7 +1550,7 @@
       categoryLink.setAttribute('aria-pressed',String(opening));
       categoryHint.innerHTML=opening?'Ocultar paquetes <b>−</b>':'Ver los 22 paquetes <b>↗</b>';
       history.replaceState(null,'',opening?'#roblox':'#catalogo');
-      if(opening)robloxPanel.scrollIntoView({behavior:'smooth',block:'start'});
+      if(opening){requestAnimationFrame(equalizeCatalogPages);robloxPanel.scrollIntoView({behavior:'smooth',block:'start'});}
     });
     const search=document.getElementById('package-search');
     const cards=[...document.querySelectorAll('.package-card')];
