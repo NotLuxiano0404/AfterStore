@@ -997,10 +997,15 @@
           <button class="filter-chip" type="button" data-category-filter="coming" aria-pressed="false">Próximamente</button>
         </div>
         <h2 class="section-title">Categorías principales</h2>
-        <div class="category-grid"><button class="category-tile" data-category-type="platform" id="roblox-category" data-official-key="roblox" type="button" aria-controls="roblox" aria-expanded="false" aria-pressed="false"><span class="category-badge">Popular</span><span class="category-label">Plataforma</span><img loading="lazy" decoding="async" class="roblox-category-logo" src="assets/images/robloxlogo1.png" alt="Roblox"><span id="roblox-category-hint">Ver los 22 paquetes <b>↗</b></span></button><section id="more-categories-panel" class="more-categories-panel" aria-label="Nuevas categorías"><h2 class="section-title">Nuevas categorías</h2><div class="more-categories-grid"><article class="more-category-card category-tile"><span class="category-badge">Moneda virtual</span><span class="category-label">Fortnite</span><strong>V-Bucks</strong><span>Moneda del juego</span></article><article class="more-category-card category-tile"><span class="category-badge">Moneda virtual</span><span class="category-label">Minecraft</span><strong>Minecoins</strong><span>Moneda del juego</span></article><article class="more-category-card category-tile"><span class="category-badge">Moneda virtual</span><span class="category-label">Genshin Impact</span><strong>Genesis Crystals</strong><span>Moneda del juego</span></article><article class="more-category-card category-tile"><span class="category-badge">Moneda virtual</span><span class="category-label">EA Sports FC</span><strong>FC Points</strong><span>Moneda del juego</span></article></div></section></div>
+        <div class="category-grid"><button class="category-tile" data-category-type="platform" id="roblox-category" data-official-key="roblox" type="button" aria-controls="categoria-roblox" aria-expanded="false" aria-pressed="false"><span class="category-badge">Popular</span><span class="category-label">Plataforma</span><img loading="lazy" decoding="async" class="roblox-category-logo" src="assets/images/robloxlogo1.png" alt="Roblox"><span id="roblox-category-hint">Ver los 22 paquetes <b>↗</b></span></button><section id="more-categories-panel" class="more-categories-panel" aria-label="Nuevas categorías"><h2 class="section-title">Nuevas categorías</h2><div class="more-categories-grid"><button type="button" class="more-category-card category-tile" data-category-route="categoria-vbucks"><span class="category-badge">Moneda virtual</span><span class="category-label">Fortnite</span><strong>V-Bucks</strong><span>Moneda del juego</span></button><button type="button" class="more-category-card category-tile" data-category-route="categoria-minecoins"><span class="category-badge">Moneda virtual</span><span class="category-label">Minecraft</span><strong>Minecoins</strong><span>Moneda del juego</span></button><button type="button" class="more-category-card category-tile" data-category-route="categoria-genesis-crystals"><span class="category-badge">Moneda virtual</span><span class="category-label">Genshin Impact</span><strong>Genesis Crystals</strong><span>Moneda del juego</span></button><button type="button" class="more-category-card category-tile" data-category-route="categoria-fc-points"><span class="category-badge">Moneda virtual</span><span class="category-label">EA Sports FC</span><strong>FC Points</strong><span>Moneda del juego</span></button></div></section></div>
       </div>
 
-              <div id="roblox" hidden>
+
+      </section>
+
+    <section class="standalone-page details-panel category-standalone" id="categoria-roblox" hidden aria-labelledby="categoria-roblox-title">
+      <button class="catalog-back page-back" type="button" data-page-back>← Volver al catálogo</button>
+      <div class="details-inner"><span class="kicker">Categoría principal</span><h2 id="categoria-roblox-title">Roblox</h2>              <div id="roblox">
         <div class="section-head category-detail-head"><span class="kicker">Categoría</span><h2 class="roblox-detail-title"><img loading="lazy" decoding="async" class="roblox-detail-logo" src="assets/images/robloxlogo1.png" alt="Roblox"></h2></div>
         <div class="catalog-toolbar">
           <label class="searchbox" for="package-search"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8" stroke="currentColor" stroke-width="1.8"/><path d="m16 16 4.5 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><input id="package-search" type="search" placeholder="Buscar por cantidad... Ej.: 500" autocomplete="off"><kbd>/</kbd></label>
@@ -1081,9 +1086,24 @@
           <select class="official-selector" id="official-category-select"><option value="">Selecciona una categoría</option></select>
           <p class="official-current" id="official-current" aria-live="polite">Elige una categoría para mostrar su información oficial.</p>
           <div class="official-links" id="official-links"></div>
-        </div>
-      </section>
-
+        </div></div>
+    </section>
+    <section class="standalone-page details-panel category-standalone" id="categoria-vbucks" hidden aria-labelledby="categoria-vbucks-title">
+      <button class="catalog-back page-back" type="button" data-page-back>← Volver al catálogo</button>
+      <div class="details-inner"><span class="kicker">Fortnite</span><h2 id="categoria-vbucks-title">V-Bucks</h2><p>Los V-Bucks son la moneda virtual de Fortnite para acceder a artículos y contenido dentro del juego.</p><div class="feature-strip"><article class="feature-panel"><h3>Acerca de V-Bucks</h3><p>Los V-Bucks son la moneda virtual de Fortnite para acceder a artículos y contenido dentro del juego.</p></article><article class="feature-panel"><h3>Disponibilidad</h3><p>Los paquetes y las opciones de canje se mostrarán aquí cuando estén disponibles en Afterstore.</p></article></div></div>
+    </section>
+    <section class="standalone-page details-panel category-standalone" id="categoria-minecoins" hidden aria-labelledby="categoria-minecoins-title">
+      <button class="catalog-back page-back" type="button" data-page-back>← Volver al catálogo</button>
+      <div class="details-inner"><span class="kicker">Minecraft</span><h2 id="categoria-minecoins-title">Minecoins</h2><p>Minecoins es la moneda del Marketplace de Minecraft Bedrock, utilizada para adquirir contenido creado por la comunidad.</p><div class="feature-strip"><article class="feature-panel"><h3>Acerca de Minecoins</h3><p>Minecoins es la moneda del Marketplace de Minecraft Bedrock, utilizada para adquirir contenido creado por la comunidad.</p></article><article class="feature-panel"><h3>Disponibilidad</h3><p>Los paquetes y las opciones de canje se mostrarán aquí cuando estén disponibles en Afterstore.</p></article></div></div>
+    </section>
+    <section class="standalone-page details-panel category-standalone" id="categoria-genesis-crystals" hidden aria-labelledby="categoria-genesis-crystals-title">
+      <button class="catalog-back page-back" type="button" data-page-back>← Volver al catálogo</button>
+      <div class="details-inner"><span class="kicker">Genshin Impact</span><h2 id="categoria-genesis-crystals-title">Genesis Crystals</h2><p>Los Genesis Crystals son una moneda prémium de Genshin Impact que puede intercambiarse por recursos y contenido dentro del juego.</p><div class="feature-strip"><article class="feature-panel"><h3>Acerca de Genesis Crystals</h3><p>Los Genesis Crystals son una moneda prémium de Genshin Impact que puede intercambiarse por recursos y contenido dentro del juego.</p></article><article class="feature-panel"><h3>Disponibilidad</h3><p>Los paquetes y las opciones de canje se mostrarán aquí cuando estén disponibles en Afterstore.</p></article></div></div>
+    </section>
+    <section class="standalone-page details-panel category-standalone" id="categoria-fc-points" hidden aria-labelledby="categoria-fc-points-title">
+      <button class="catalog-back page-back" type="button" data-page-back>← Volver al catálogo</button>
+      <div class="details-inner"><span class="kicker">EA Sports FC</span><h2 id="categoria-fc-points-title">FC Points</h2><p>FC Points es la moneda virtual de EA Sports FC utilizada en modos y contenidos compatibles del juego.</p><div class="feature-strip"><article class="feature-panel"><h3>Acerca de FC Points</h3><p>FC Points es la moneda virtual de EA Sports FC utilizada en modos y contenidos compatibles del juego.</p></article><article class="feature-panel"><h3>Disponibilidad</h3><p>Los paquetes y las opciones de canje se mostrarán aquí cuando estén disponibles en Afterstore.</p></article></div></div>
+    </section>
     <section class="standalone-page details-panel" id="vistos-y-espacio" hidden aria-labelledby="recent-space-title">
       <button class="catalog-back page-back" type="button" data-page-back>← Volver</button>
       <div class="details-inner">
@@ -1326,7 +1346,7 @@
 
     const intro=document.getElementById('inicio');
     const catalog=document.getElementById('catalogo');
-    const pageRoutes=['detalles','novedades','preguntas-frecuentes','info-oficial','vistos-y-espacio','enviar-sugerencia'];
+    const pageRoutes=['detalles','novedades','preguntas-frecuentes','info-oficial','vistos-y-espacio','enviar-sugerencia','categoria-roblox','categoria-vbucks','categoria-minecoins','categoria-genesis-crystals','categoria-fc-points'];
     const standalonePages=Object.fromEntries(pageRoutes.map(route=>[route,document.getElementById(route)]));
     function closeMenu(){links.classList.remove('open');menu.setAttribute('aria-expanded','false');}
     function showRoute(route,writeHistory=true){
@@ -1428,16 +1448,9 @@
     });
 
     const categoryLink=document.getElementById('roblox-category');
-    const categoryHint=document.getElementById('roblox-category-hint');
-    const robloxPanel=document.getElementById('roblox');
-    categoryLink.addEventListener('click',()=>{
-      const opening=robloxPanel.hidden;
-      robloxPanel.hidden=!opening;
-      categoryLink.setAttribute('aria-expanded',String(opening));
-      categoryLink.setAttribute('aria-pressed',String(opening));
-      categoryHint.innerHTML=opening?'Ocultar paquetes <b>−</b>':'Ver los 22 paquetes <b>↗</b>';
-      history.replaceState(null,'',opening?'#roblox':'#catalogo');
-      if(opening){robloxPanel.scrollIntoView({behavior:'smooth',block:'start'});}
+    categoryLink.addEventListener('click',()=>showRoute('categoria-roblox'));
+    document.querySelectorAll('[data-category-route]').forEach(tile=>{
+      tile.addEventListener('click',()=>showRoute(tile.dataset.categoryRoute));
     });
     const search=document.getElementById('package-search');
     const cards=[...document.querySelectorAll('.package-card')];
