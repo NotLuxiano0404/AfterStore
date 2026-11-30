@@ -1133,20 +1133,20 @@
               <button class="network-choice" id="network-cardmaster" type="button" aria-pressed="false">CARDMASTER</button>
             </div>
             <label class="checkout-field">titular ficticio
-              <input type="text" value="TITULAR DE PRUEBA" readonly>
+              <input id="demo-card-name" type="text" value="TITULAR DE PRUEBA" autocomplete="off" required>
             </label>
-            <label class="checkout-field">número de tarjeta ficticio
-              <input type="text" value="0000 0000 0000 0000" readonly>
+            <label class="checkout-field">número de tarjeta de prueba
+              <input id="demo-card-number" type="text" value="0000 0000 0000 0000" inputmode="numeric" maxlength="19" autocomplete="off" required>
             </label>
             <div class="payment-choices">
-              <label class="checkout-field">vencimiento ficticio
-                <input type="text" value="12/99" readonly>
+              <label class="checkout-field">vencimiento de prueba
+                <input id="demo-card-expiry" type="text" value="12/99" maxlength="5" autocomplete="off" required>
               </label>
-              <label class="checkout-field">cvv ficticio
-                <input type="text" value="000" readonly>
+              <label class="checkout-field">código de prueba
+                <input id="demo-card-cvv" type="text" value="000" inputmode="numeric" maxlength="3" autocomplete="off" required>
               </label>
             </div>
-            <p class="checkout-hint">Datos de muestra bloqueados; no corresponden a una tarjeta utilizable.</p>
+            <p class="checkout-hint">Puedes editar estos campos, pero solo se aceptan los valores ficticios de demostración. No introduzcas datos reales.</p>
           </div>
           <button class="checkout-submit" type="submit">Confirmar demostración</button>
           <button class="checkout-back" id="checkout-back" type="button">Volver al paquete</button>
@@ -1778,6 +1778,16 @@
         if(!/^Q-0{10}$/.test(number.value.trim())||!name.value.trim()||!/^DOC-0{6}$/.test(doc.value.trim())){
           checkoutResult.hidden=false;
           checkoutResult.textContent='Revisa los campos: utiliza Q-0000000000 y DOC-000000, además de un nombre inventado.';
+          return;
+        }
+      } else {
+        const cardName=document.getElementById('demo-card-name').value.trim();
+        const cardNumber=document.getElementById('demo-card-number').value.replace(/\s/g,'');
+        const expiry=document.getElementById('demo-card-expiry').value.trim();
+        const cvv=document.getElementById('demo-card-cvv').value.trim();
+        if(!/^TITULAR DE PRUEBA$/i.test(cardName)||cardNumber!=='0000000000000000'||expiry!=='12/99'||cvv!=='000'){
+          checkoutResult.hidden=false;
+          checkoutResult.textContent='Para esta demostración, utiliza únicamente los valores ficticios: TITULAR DE PRUEBA, 0000 0000 0000 0000, 12/99 y 000.';
           return;
         }
       }
