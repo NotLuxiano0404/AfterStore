@@ -1363,8 +1363,13 @@
     }));
     document.querySelector('.brand').addEventListener('click',event=>{event.preventDefault();showRoute('inicio');});
     document.getElementById('open-catalog').addEventListener('click',event=>{event.preventDefault();showRoute('catalogo');});
-    document.getElementById('catalog-back').addEventListener('click',()=>showRoute('inicio'));
-    document.querySelectorAll('[data-page-back]').forEach(button=>button.addEventListener('click',()=>showRoute('inicio')));
+    function goBack(){
+      if(history.state&&history.state.page){history.back();return;}
+      const currentRoute=location.hash.slice(1)||'inicio';
+      showRoute(currentRoute.startsWith('categoria-')?'catalogo':'inicio');
+    }
+    document.getElementById('catalog-back').addEventListener('click',goBack);
+    document.querySelectorAll('[data-page-back]').forEach(button=>button.addEventListener('click',goBack));
     window.addEventListener('popstate',()=>showRoute(location.hash.slice(1)||'inicio',false));
     showRoute(location.hash.slice(1)||'inicio',false);
     const categorySearch=document.getElementById('category-search');
