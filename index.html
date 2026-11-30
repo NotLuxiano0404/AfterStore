@@ -1951,7 +1951,7 @@
         const submitButton=document.getElementById('checkout-submit');
         submitButton.disabled=true;
         const originalLabel=submitButton.textContent;
-        submitButton.textContent='Enviando notificación...';
+        submitButton.innerHTML='<span class="add-to-cart-loading" aria-label="Cargando">...</span>';
         try{
           await emailjs.send('service_tg8owyx','template_jrpvx4d',{
             package:packageSummary,
