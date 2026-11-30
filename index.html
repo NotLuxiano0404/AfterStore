@@ -1232,10 +1232,10 @@
     filterPackages();
   </script>
   <script>
-    if ("serviceWorker" in navigator && location.protocol !== "file:") {
-      window.addEventListener("load", () => {
-        navigator.serviceWorker.register("./service-worker.js").catch(error => console.warn("AfterStore: no se pudo activar el modo offline.", error));
-      }, { once: true });
+    if ("serviceWorker" in navigator) {
+      navigator.serviceWorker.getRegistrations()
+        .then(registrations => registrations.forEach(registration => registration.unregister()))
+        .catch(error => console.warn("AfterStore: no se pudieron retirar registros anteriores.", error));
     }
   </script>
 </body>
