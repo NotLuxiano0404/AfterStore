@@ -552,15 +552,15 @@
       background:#fff;color:#180812;font-weight:800;transform:translateY(-160%);transition:transform .2s;
     }
     .skip-link:focus{transform:translateY(0)}
-    .accessibility-widget{position:fixed;right:18px;bottom:18px;z-index:80;display:grid;justify-items:end;gap:10px}
+    .nav-tools{position:relative;display:flex;align-items:center;gap:8px;flex:0 0 auto;z-index:65}
     .accessibility-trigger{
-      min-width:50px;min-height:50px;padding:10px 15px;border:1px solid #ff91aa;border-radius:999px;
-      background:linear-gradient(135deg,#d3264f,#74132f);color:#fff;font:inherit;font-weight:800;
-      box-shadow:0 8px 25px #0007;cursor:pointer
+      display:grid;place-items:center;width:42px;height:42px;padding:0;border:1px solid var(--line);border-radius:12px;
+      background:#21101a;color:#fff;cursor:pointer;transition:background .2s,border-color .2s,transform .2s
     }
+    .accessibility-trigger:hover,.accessibility-trigger[aria-expanded="true"]{background:#49172d;border-color:#ff91aa}
     .accessibility-panel{
-      width:min(310px,calc(100vw - 36px));padding:17px;border:1px solid #80405a;border-radius:17px;
-      background:#180a12f5;box-shadow:0 18px 50px #0009;backdrop-filter:blur(14px)
+      position:absolute;top:calc(100% + 10px);right:0;width:min(310px,calc(100vw - 30px));padding:17px;border:1px solid #80405a;border-radius:17px;
+      background:#180a12f5;box-shadow:0 18px 50px #0009;backdrop-filter:blur(14px);z-index:100
     }
     .accessibility-panel[hidden]{display:none}
     .accessibility-panel h2{font-size:1.05rem;margin:0 0 5px}
@@ -582,7 +582,6 @@
       scroll-behavior:auto!important;animation:none!important;transition:none!important
     }
     .reduce-motion .app-loader{opacity:0;visibility:hidden}
-    @media(max-width:600px){.accessibility-widget{right:12px;bottom:12px}.accessibility-trigger{min-width:46px;min-height:46px;padding:8px 12px}}
     @media(prefers-reduced-motion:reduce){body{animation:none!important}}
 
     /* v6.8: catálogo dividido en páginas deslizables */
@@ -624,7 +623,23 @@
         <span class="mark" aria-hidden="true"><img src="assets/images/afterstorelogo1.png" alt=""></span>
         AFTERSTORE
       </a>
-      <button class="menu" id="menu" aria-expanded="false" aria-controls="links" aria-label="Abrir menú">Menú</button>
+      <div class="nav-tools">
+        <button class="menu" id="menu" aria-expanded="false" aria-controls="links" aria-label="Abrir menú">Menú</button>
+        <button type="button" class="accessibility-trigger" id="accessibility-trigger" aria-expanded="false" aria-controls="accessibility-panel" aria-label="Abrir ajustes de accesibilidad" title="Ajustes de accesibilidad">
+          <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 8.2a3.8 3.8 0 1 0 0 7.6 3.8 3.8 0 0 0 0-7.6Z"/><path d="m19.4 13.5 1.1.8-1.1 1.9-1.3-.5a7.8 7.8 0 0 1-1.4.8l-.2 1.4h-2.2l-.4-1.3a7.8 7.8 0 0 1-1.7 0l-.8 1.1-1.9-1.1.5-1.3a7.8 7.8 0 0 1-.8-1.4l-1.4-.2v-2.2l1.3-.4a7.8 7.8 0 0 1 0-1.7l-1.1-.8 1.1-1.9 1.3.5a7.8 7.8 0 0 1 1.4-.8l.2-1.4h2.2l.4 1.3a7.8 7.8 0 0 1 1.7 0l.8-1.1 1.9 1.1-.5 1.3a7.8 7.8 0 0 1 .8 1.4l1.4.2v2.2l-1.3.4a7.8 7.8 0 0 1 0 1.7Z"/></svg>
+        </button>
+        <section class="accessibility-panel" id="accessibility-panel" aria-labelledby="accessibility-title" hidden>
+          <h2 id="accessibility-title">accesibilidad</h2>
+          <p>ajusta la lectura y el movimiento de la página.</p>
+          <div class="accessibility-controls">
+            <button type="button" id="font-decrease" aria-label="Reducir tamaño del texto">a− texto</button>
+            <button type="button" id="font-increase" aria-label="Aumentar tamaño del texto">a+ texto</button>
+            <button type="button" id="contrast-toggle" aria-pressed="false">alto contraste</button>
+            <button type="button" id="motion-toggle" aria-pressed="false">reducir movimiento</button>
+            <button type="button" class="accessibility-reset" id="accessibility-reset">restablecer ajustes</button>
+          </div>
+        </section>
+      </div>
       <div class="links" id="links"><a href="#inicio">Inicio</a><a href="#detalles">Detalles</a><a href="#novedades">Novedades</a><a href="#preguntas-frecuentes">Preguntas frecuentes</a><a href="#info-oficial">Información oficial</a><a href="#favoritos">Favoritos</a><a class="nav-cta" href="#catalogo">Catálogo</a></div>
     </nav>
   </header>
@@ -722,7 +737,8 @@
             <article class="details-card"><h3>privacidad</h3><p>los favoritos y el historial se guardan localmente en tu dispositivo. las sugerencias no se envían automáticamente.</p></article>
           </div>
           <section class="updates-section" id="novedades"><span class="kicker">Lo último · versión actual</span><h2>Novedades de Afterstore</h2>
-          <article class="update-item"><strong>AfterStore v7.1 <span class="current-version">· versión actual</span></strong><p>Se corrigió el desplazamiento vertical del catálogo, se igualó la altura de las cuatro páginas y se acercaron los indicadores al contenido para mantenerlos justo debajo del área de categorías.</p></article>
+          <article class="update-item"><strong>AfterStore v7.2 <span class="current-version">· versión actual</span></strong><p>Se reorganizó el carrusel a tres páginas, se trasladó Información oficial al menú, se unificó el encabezado para todas las páginas y se fijó la posición de los controles según la primera página. Los ajustes de accesibilidad ahora se abren desde un botón de engranaje junto al menú.</p></article>
+          <article class="update-item"><strong>AfterStore v7.1</strong><p>Correcciones de desplazamiento y altura del carrusel, con los indicadores de navegación situados debajo del contenido de categorías.</p></article>
           <article class="update-item"><strong>AfterStore v7.0</strong><p>Novedades y preguntas frecuentes ahora están disponibles desde el menú, dentro de Detalles. Los indicadores de página permanecen fijos debajo de las categorías y los demás slides se ajustan al alto de la primera página.</p></article>
           <article class="update-item"><strong>AfterStore v6.7</strong><p>Rediseño visual, fondos dinámicos, microinteracciones, pantalla de carga mejorada y herramientas de accesibilidad.</p></article>
           <article class="update-item"><strong>AfterStore v6.4–v6.6</strong><p>Centro de información oficial por categoría e integración del formulario de sugerencias mediante EmailJS.</p></article>
@@ -766,20 +782,6 @@
     </div>
   </main>
 
-  <aside class="accessibility-widget" aria-label="Opciones de accesibilidad">
-    <section class="accessibility-panel" id="accessibility-panel" aria-labelledby="accessibility-title" hidden>
-      <h2 id="accessibility-title">accesibilidad</h2>
-      <p>ajusta la lectura y el movimiento de la página.</p>
-      <div class="accessibility-controls">
-        <button type="button" id="font-decrease" aria-label="Reducir tamaño del texto">a− texto</button>
-        <button type="button" id="font-increase" aria-label="Aumentar tamaño del texto">a+ texto</button>
-        <button type="button" id="contrast-toggle" aria-pressed="false">alto contraste</button>
-        <button type="button" id="motion-toggle" aria-pressed="false">reducir movimiento</button>
-        <button type="button" class="accessibility-reset" id="accessibility-reset">restablecer ajustes</button>
-      </div>
-    </section>
-    <button type="button" class="accessibility-trigger" id="accessibility-trigger" aria-expanded="false" aria-controls="accessibility-panel" aria-label="Abrir opciones de accesibilidad">accesibilidad</button>
-  </aside>
   <footer class="bottom"><div class="wrap foot"><img class="footer-logo" src="assets/images/afterstorelogo1.png" alt="Logo de Afterstore"><span>Tu espacio digital · <span id="year"></span></span><span>Una tienda en construcción.</span></div></footer>
   <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@5/dist/email.min.js"></script>
   <script>
