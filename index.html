@@ -1969,11 +1969,11 @@
         const fakeNumber=demoCardNumber.value.replace(/\s/g,'');
         const fakeExpiry=demoCardExpiry.value.trim();
         const fakeCvv=demoCardCvv.value.trim();
-        const nameIsClearlyFake=/^[\p{L}]+(?:[ '-][\p{L}]+)+\s+DE PRUEBA$/iu.test(fakeName);
+        const nameIsClearlyFake=/^[\p{L}]+(?:[ '-][\p{L}]+)+$/u.test(fakeName);
         const month=Number(fakeExpiry.slice(0,2));
         if(!nameIsClearlyFake){
           checkoutResult.hidden=false;
-          checkoutResult.textContent='Escribe un nombre y al menos un apellido ficticios, terminando con «DE PRUEBA» (por ejemplo: Alex Pérez DE PRUEBA).';
+          checkoutResult.textContent='Escribe un nombre y al menos un apellido ficticios (por ejemplo: Alex Pérez).';
           demoCardName.focus();
           return;
         }
