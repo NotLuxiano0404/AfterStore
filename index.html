@@ -1845,6 +1845,32 @@
     const checkoutResult=document.getElementById('checkout-result');
     let paymentMethod='quine';
     let cardNetwork='siva';
+    const demoCardName=document.getElementById('demo-card-name');
+    const demoCardNumber=document.getElementById('demo-card-number');
+    const demoCardExpiry=document.getElementById('demo-card-expiry');
+    const demoCardCvv=document.getElementById('demo-card-cvv');
+    demoCardNumber.addEventListener('input',()=>{
+      const digits=demoCardNumber.value.replace(/\\D/g,'').slice(0,16);
+      demoCardNumber.value=digits.replace(/(\\d{4})(?=\\d)/g,'$1 ');
+    });
+    demoCardExpiry.addEventListener('input',()=>{
+      const digits=demoCardExpiry.value.replace(/\\D/g,'').slice(0,4);
+      demoCardExpiry.value=digits.length>2?digits.slice(0,2)+'/'+digits.slice(2):digits;
+    });
+    demoCardCvv.addEventListener('input',()=>{
+      demoCardCvv.value=demoCardCvv.value.replace(/\\D/g,'').slice(0,3);
+    });
+    function passesLuhn(value){
+      let sum=0;
+      let doubleDigit=false;
+      for(let i=value.length-1;i>=0;i--){
+        let digit=Number(value[i]);
+        if(doubleDigit){digit*=2;if(digit>9)digit-=9;}
+        sum+=digit;
+        doubleDigit=!doubleDigit;
+      }
+      return sum%10===0;
+    }
     function setPaymentMethod(method){
       paymentMethod=method;
       const quine=method==='quine';
@@ -1939,6 +1965,36 @@
         return;
       }
       if(paymentMethod==='card') {
+        const fakeName=demoCardName.value.trim();
+        const fakeNumber=demoCardNumber.value.replace(/\\s/g,'');
+        const fakeExpiry=demoCardExpiry.value.trim();
+        const fakeCvv=demoCardCvv.value.trim();
+        const nameIsClearlyFake=/^[\\p{L}]+(?:[ '-][\\p{L}]+)+\\s+DE PRUEBA$/iu.test(fakeName);
+        const month=Number(fakeExpiry.slice(0,2));
+        if(!nameIsClearlyFake){
+          checkoutResult.hidden=false;
+          checkoutResult.textContent='Escribe un nombre y al menos un apellido ficticios, terminando con «DE PRUEBA» (por ejemplo: Alex Pérez DE PRUEBA).';
+          demoCardName.focus();
+          return;
+        }
+        if(!/^\\d{16}$/.test(fakeNumber)||passesLuhn(fakeNumber)){
+          checkoutResult.hidden=false;
+          checkoutResult.textContent='Escribe 16 dígitos de prueba que no formen un número de tarjeta válido. No introduzcas datos reales.';
+          demoCardNumber.focus();
+          return;
+        }
+        if(!/^\\d{2}\\/\\d{2}$/.test(fakeExpiry)||month<1||month>12||fakeExpiry!=='12/99'){
+          checkoutResult.hidden=false;
+          checkoutResult.textContent='Para la fecha usa el valor ficticio 12/99.';
+          demoCardExpiry.focus();
+          return;
+        }
+        if(fakeCvv!=='000'){
+          checkoutResult.hidden=false;
+          checkoutResult.textContent='Para el código de prueba usa únicamente 000.';
+          demoCardCvv.focus();
+          return;
+        }
         const packageSummary=checkoutReturnToCart
           ?cart.map(item=>numberFormat(item.amount)+' '+item.game+' × '+item.quantity).join(' · ')
           :numberFormat(activePackage)+' '+activePackageGame;
