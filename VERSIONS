@@ -2,7 +2,7 @@ VERSIONS
 ========
 
 historial de versiones y despliegues de afterstore.
-la numeración sigue el contador acumulado de publicaciones de cloudflare pages: 80 despliegues corresponden a la versión v8.9. las entradas con cambios funcionales se describen según el historial disponible del repositorio. cuando no existe un cambio de código independiente identificable, se indica expresamente en lugar de inventar modificaciones.
+la versión actual de afterstore es v9.1. las entradas v9.0 y v9.1 quedan reservadas, sin descripción de cambios.
 
 v1.0 - creación inicial del repositorio y estructura base del proyecto.
 v1.1 - creación de la página principal adaptable a dispositivos móviles.
@@ -87,10 +87,11 @@ v8.7 - despliegue adicional incluido en el contador acumulado de Cloudflare Page
 v8.8 - despliegue adicional incluido en el contador acumulado de Cloudflare Pages. el historial de GitHub disponible no identifica un cambio de código independiente para esta publicación, por lo que no se atribuyen funciones específicas.
 v8.9 - despliegue adicional incluido en el contador acumulado de Cloudflare Pages. el historial de GitHub disponible no identifica un cambio de código independiente para esta publicación, por lo que no se atribuyen funciones específicas.
 
+v9.0 -
+v9.1 -
+
 NOTAS
 -----
-- las versiones v1.0 a v6.9 conservan el historial previamente documentado.
-- las versiones v7.0 a v7.6 describen las mejoras funcionales identificables en el historial y en los registros del proyecto.
-- las versiones v7.7 a v8.9 completan la numeración hasta los 80 despliegues indicados por el contador de Cloudflare Pages. para estas publicaciones no se encontró un commit de código independiente que permita atribuir una función concreta.
-- un despliegue no equivale necesariamente a una funcionalidad nueva; puede corresponder a una republicación o ejecución de publicación.
+- las versiones v1.0 a v8.9 conservan el historial previamente documentado.
+- v9.0 y v9.1 se registran sin descripción de cambios, según lo indicado para esta actualización.
 - afterstore mantiene su carácter informativo y demostrativo. los artículos no están disponibles para compra desde este sitio.
