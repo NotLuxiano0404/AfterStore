@@ -614,7 +614,24 @@
       .catalog-page-dots{width:108px;min-width:108px;flex-basis:108px}
     }
     @media(prefers-reduced-motion:reduce){.catalog-pages-track{transition:none!important}.catalog-page{animation:none!important}.catalog-page-dot,.catalog-page-arrow{transition:none!important}}
-  </style>
+  
+    /* ficha compacta: evita que el modal se salga de la pantalla */
+    .modal-backdrop{padding:12px;overflow-y:auto;align-items:center}
+    .package-modal{max-height:calc(100vh - 24px);max-height:calc(100dvh - 24px);overflow-y:auto;overscroll-behavior:contain}
+    @media(max-width:600px){
+      .modal-backdrop{padding:10px}
+      .package-modal{width:100%;max-width:440px;padding:25px 17px 17px;border-radius:20px}
+      .modal-close{top:9px;right:10px;width:32px;height:32px}
+      .modal-kicker{display:block;padding:0 25px;font-size:.62rem;letter-spacing:.08em}
+      .modal-orb{width:72px;height:72px;margin:12px auto 9px}
+      .modal-orb img{width:54px;height:54px;object-fit:contain}
+      .package-modal h2{font-size:1.5rem;margin-bottom:5px}
+      .package-modal p{font-size:.9rem;line-height:1.4;margin-bottom:12px}
+      .modal-detail{padding:9px 0;gap:10px;font-size:.82rem}
+      .favorite-action{margin-top:12px;padding:10px 12px}
+      .modal-footnote{margin-top:12px;padding:9px;font-size:.72rem;line-height:1.35}
+    }
+</style>
 </head>
 <body>
   <a class="skip-link" href="#main-content">saltar al contenido</a>
@@ -783,7 +800,6 @@
          <div class="modal-detail"><span>Precio</span><strong class="demo-status">Productos ficticios sin precio</strong></div>
         <div class="modal-detail"><span>Estado</span><strong class="demo-status">Solo demostración</strong></div>
         <button class="favorite-action" id="favorite-toggle" type="button" aria-pressed="false">☆ Guardar en favoritos</button>
-        <div class="report-box"><label for="report-issue">¿Qué problema encontraste?</label><select id="report-issue"><option value="Información incorrecta">Información incorrecta</option><option value="Cantidad o nombre incorrecto">Cantidad o nombre incorrecto</option><option value="Texto confuso o incompleto">Texto confuso o incompleto</option><option value="Otro problema">Otro problema</option></select><button class="feature-action" id="copy-report" type="button">Copiar reporte de error</button><p id="report-status" role="status" aria-live="polite">El reporte se prepara en tu dispositivo y no se envía automáticamente.</p><textarea id="report-output" readonly hidden aria-label="Reporte para copiar manualmente"></textarea></div>
         <div class="modal-footnote">No está disponible para su compra desde esta página. Consulta los canales oficiales de la plataforma para conocer las opciones autorizadas.</div>
       </section>
     </div>
@@ -1207,15 +1223,6 @@
       document.getElementById('modal-description').textContent='Ficha demostrativa del paquete de '+numberFormat(amount)+' Robux. Aquí se mostrarían sus características y condiciones cuando exista una oferta autorizada.';
       modal.hidden=false;document.body.style.overflow='hidden';closeModal.focus();updateSuggestions();
     }
-    document.getElementById('copy-report').addEventListener('click',async()=>{
-      const issue=document.getElementById('report-issue').value;
-      const report='Reporte de error de AfterStore\nFicha: '+(activePackage?numberFormat(activePackage)+' Robux':'Producto no identificado')+'\nProblema: '+issue+'\n\nEste reporte fue generado localmente y no se ha enviado.';
-      const output=document.getElementById('report-output');
-      const status=document.getElementById('report-status');
-      output.value=report;
-      try{await navigator.clipboard.writeText(report);output.hidden=true;status.textContent='Reporte copiado. Puedes pegarlo donde quieras compartirlo.';}
-      catch{output.hidden=false;output.focus();output.select();status.textContent='No se pudo copiar automáticamente. El reporte quedó aquí para que lo copies manualmente.';}
-    });
     cards.forEach(card=>card.addEventListener('click',()=>openPackage(card)));
     search.addEventListener('input',filterPackages);
     function hideModal(){modal.hidden=true;document.body.style.overflow='';}
