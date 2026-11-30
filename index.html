@@ -1116,7 +1116,7 @@
         <p class="checkout-intro" id="checkout-package">paquete seleccionado</p>
         <div class="payment-choices" role="group" aria-label="método de pago">
           <button class="payment-choice payment-logo-choice" id="pay-quine" type="button" aria-label="QUINE" aria-pressed="true"><img src="assets/images/quinelogo1.jpg" alt="QUINE"></button>
-          <button class="payment-choice" id="pay-card" type="button" aria-pressed="false">tarjeta de crédito o débito</button>
+          <button class="payment-choice" id="pay-card" type="button" aria-pressed="false">Tarjeta de crédito o débito</button>
         </div>
         <form id="checkout-form" novalidate>
           <div class="checkout-fields" id="quine-fields">
@@ -1125,26 +1125,25 @@
             </div>
           </div>
           <div class="checkout-fields" id="card-fields" hidden>
-            <div class="network-choices" role="group" aria-label="red de tarjeta ficticia">
+            <div class="network-choices" role="group" aria-label="Red de tarjeta ficticia">
               <button class="network-choice network-logo-choice" id="network-siva" type="button" aria-label="SIVA" aria-pressed="true"><img src="assets/images/logosiva1.png" alt="SIVA"></button>
               <button class="network-choice network-logo-choice" id="network-cardmaster" type="button" aria-label="CARDMASTER" aria-pressed="false"><img src="assets/images/logocardmaster1.png" alt="CARDMASTER"></button>
             </div>
-            <label class="checkout-field">titular ficticio
+            <label class="checkout-field">Titular de la tarjeta (ficticio)
               <input id="demo-card-name" type="text" placeholder="TITULAR DE PRUEBA" autocomplete="off" required>
             </label>
-            <label class="checkout-field">número de tarjeta de prueba
+            <label class="checkout-field">Número de tarjeta (de prueba)
               <input id="demo-card-number" type="text" placeholder="0000 0000 0000 0000" inputmode="numeric" maxlength="19" autocomplete="off" required>
             </label>
             <div class="payment-choices">
-              <label class="checkout-field">vencimiento de prueba
+              <label class="checkout-field">Fecha de vencimiento
                 <input id="demo-card-expiry" type="text" placeholder="12/99" maxlength="5" autocomplete="off" required>
               </label>
-              <label class="checkout-field">código de prueba
+              <label class="checkout-field">Código de seguridad (de prueba)
                 <input id="demo-card-cvv" type="text" placeholder="000" inputmode="numeric" maxlength="3" autocomplete="off" required>
               </label>
             </div>
-            <p class="checkout-hint">Puedes editar estos campos, pero solo se aceptan los valores ficticios de demostración. No introduzcas datos reales.</p>
-          </div>
+                      </div>
           <button class="checkout-submit" id="checkout-submit" type="submit" hidden>Confirmar demostración</button>
           <button class="checkout-back" id="checkout-back" type="button">Volver al paquete</button>
           <div class="checkout-result" id="checkout-result" role="status" hidden></div>
