@@ -858,6 +858,9 @@
     .cart-item-quantity{flex:none;padding:6px 9px;border-radius:99px;background:#d3264f24;color:#ff9bb2;font-size:.78rem;font-weight:850}
     .cart-footer{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:16px;border-top:1px solid #ffffff20}
     .cart-footer span{color:#f7dce4;font-size:.86rem;font-weight:750}
+    .cart-orbes-total{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-top:13px;padding:15px 16px;border:1px solid #8d3454;border-radius:14px;background:linear-gradient(110deg,#321020,#21101a);box-shadow:inset 0 1px 0 #ffffff0b}
+    .cart-orbes-total span{color:#f0cbd6;font-size:.82rem;font-weight:850;letter-spacing:.08em}
+    .cart-orbes-total strong{color:#ff91aa;font-size:1.08rem;font-weight:900;font-variant-numeric:tabular-nums;text-align:right}
     .cart-clear{padding:10px 13px;border:1px solid #71324b;border-radius:10px;background:#2a101c;color:#ffb1c2;font:inherit;font-size:.78rem;font-weight:850;text-transform:uppercase;cursor:pointer}
     .cart-clear:hover{border-color:#ff91aa;background:#3a1426}
     .cart-note{margin:14px 0 0;color:#b99aa5;font-size:.72rem;line-height:1.5}
@@ -1255,6 +1258,10 @@
           <span id="cart-summary">0 artículos</span>
           <button class="cart-clear" id="cart-clear" type="button">Vaciar carrito</button>
         </div>
+        <div class="cart-orbes-total" aria-live="polite">
+          <span>TOTAL:</span>
+          <strong id="cart-orbes-total">0 ORBES</strong>
+        </div>
         <button class="checkout-submit cart-next" id="cart-next" type="button" disabled>Siguiente</button>
         <p class="cart-note">Carrito de demostración. Los ORBES son valores ilustrativos: no se pueden conseguir ni gastar y no son un medio de pago. No se vende ni se entrega ningún producto.</p>
       </section>
@@ -1511,6 +1518,7 @@
     const cartItemsNode=document.getElementById('cart-items');
     const cartCountNode=document.getElementById('cart-count');
     const cartSummaryNode=document.getElementById('cart-summary');
+    const cartOrbesTotalNode=document.getElementById('cart-orbes-total');
     const cartNext=document.getElementById('cart-next');
     const cartClear=document.getElementById('cart-clear');
     const cartStorageKey='afterstore-cart';
@@ -1521,8 +1529,10 @@
     const cartNumberFormat=n=>Number(n).toLocaleString('es-CO');
     function renderCart(){
       const total=cart.reduce((sum,item)=>sum+item.quantity,0);
+      const totalOrbes=cart.reduce((sum,item)=>sum+(orbePrices[item.amount]||0)*item.quantity,0);
       cartCountNode.textContent=String(total);
       cartSummaryNode.textContent=total+' '+(total===1?'artículo':'artículos');
+      cartOrbesTotalNode.textContent=formatOrbes(totalOrbes);
       cartNext.disabled=total===0;
       cartClear.disabled=total===0;
       cartItemsNode.replaceChildren();
