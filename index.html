@@ -514,48 +514,59 @@
     .report-box p{margin:0;font-size:.76rem;color:#c9aeb6}
     @media(max-width:600px){.official-links{grid-template-columns:1fr}}
 
-    /* v7.4: fondo ambiental por capas, con movimiento real y continuo */
+    /* v7.5: aurora visible de alto contraste, en capas independientes */
     :root{--access-font-scale:1}
-    html{font-size:calc(16px * var(--access-font-scale))}
+    html{font-size:calc(16px * var(--access-font-scale));background:#10070a}
     body{
       position:relative;
       isolation:isolate;
-      background:#10070a!important;
+      background:transparent!important;
     }
     body::before,body::after{
       content:"";
       position:fixed;
-      inset:-32%;
-      z-index:-1;
       pointer-events:none;
-      will-change:transform,background-position;
+      z-index:-1;
+      inset:-38%;
+      transform-origin:center;
     }
     body::before{
-      opacity:.9;
+      opacity:.98;
       background:
-        radial-gradient(ellipse at 18% 28%,rgba(211,38,79,.48) 0,transparent 31%),
-        radial-gradient(ellipse at 78% 22%,rgba(115,35,130,.42) 0,transparent 29%),
-        radial-gradient(ellipse at 62% 78%,rgba(128,20,62,.42) 0,transparent 34%),
-        radial-gradient(ellipse at 20% 82%,rgba(75,32,105,.34) 0,transparent 28%);
-      filter:blur(34px);
-      animation:afterstore-aurora-drift 22s ease-in-out infinite alternate;
+        radial-gradient(ellipse at 16% 34%,rgba(255,35,104,.72) 0,rgba(211,38,79,.32) 19%,transparent 43%),
+        radial-gradient(ellipse at 79% 20%,rgba(173,52,220,.62) 0,rgba(115,35,160,.25) 22%,transparent 46%),
+        radial-gradient(ellipse at 68% 82%,rgba(255,75,130,.55) 0,rgba(128,20,82,.2) 24%,transparent 48%),
+        radial-gradient(ellipse at 22% 78%,rgba(77,89,220,.4) 0,transparent 37%),
+        linear-gradient(125deg,#10070a 12%,#210817 48%,#10070a 86%);
+      background-size:145% 145%,155% 155%,150% 150%,160% 160%,100% 100%;
+      background-position:0% 20%,100% 0%,85% 100%,0% 90%,center;
+      filter:blur(24px) saturate(1.35);
+      animation:afterstore-aurora-flow 16s cubic-bezier(.45,0,.55,1) infinite alternate;
+      will-change:background-position,transform;
     }
     body::after{
-      opacity:.55;
+      opacity:.72;
       background:
-        conic-gradient(from 35deg at 50% 50%,transparent 0 18%,rgba(255,92,139,.2) 28%,transparent 43%,rgba(128,63,164,.2) 58%,transparent 76%,rgba(211,38,79,.16) 90%,transparent);
-      filter:blur(65px);
-      animation:afterstore-aurora-turn 38s linear infinite;
+        repeating-linear-gradient(118deg,transparent 0 13%,rgba(255,92,151,.10) 14%,transparent 16% 29%),
+        conic-gradient(from 20deg at 50% 50%,transparent 0 12%,rgba(255,55,125,.28) 18%,transparent 31%,rgba(137,66,220,.25) 44%,transparent 59%,rgba(255,90,145,.2) 72%,transparent 88%);
+      background-size:100% 100%,125% 125%;
+      filter:blur(38px);
+      animation:afterstore-aurora-ribbons 25s linear infinite;
+      will-change:transform,background-position;
     }
-    @keyframes afterstore-aurora-drift{
-      0%{transform:translate3d(-4%, -2%, 0) scale(.96) rotate(-4deg)}
-      50%{transform:translate3d(3%, 3%, 0) scale(1.08) rotate(3deg)}
-      100%{transform:translate3d(-1%, 5%, 0) scale(1.02) rotate(-2deg)}
+    @keyframes afterstore-aurora-flow{
+      0%{background-position:0% 20%,100% 0%,85% 100%,0% 90%,center;transform:translate3d(-3%,1%,0) scale(.94) rotate(-5deg)}
+      50%{background-position:85% 75%,12% 45%,5% 15%,90% 10%,center;transform:translate3d(2%,-2%,0) scale(1.08) rotate(3deg)}
+      100%{background-position:35% 100%,65% 85%,100% 0%,18% 65%,center;transform:translate3d(-1%,3%,0) scale(1.02) rotate(-3deg)}
     }
-    @keyframes afterstore-aurora-turn{
-      0%{transform:rotate(0deg) scale(1)}
-      50%{transform:rotate(180deg) scale(1.12)}
-      100%{transform:rotate(360deg) scale(1)}
+    @keyframes afterstore-aurora-ribbons{
+      0%{transform:rotate(0deg) scale(1);background-position:0 0,0% 50%}
+      50%{transform:rotate(180deg) scale(1.12);background-position:0 0,100% 50%}
+      100%{transform:rotate(360deg) scale(1);background-position:0 0,0% 50%}
+    }
+    @media(max-width:760px){
+      body::before{inset:-24%;filter:blur(28px) saturate(1.25);animation-duration:21s}
+      body::after{inset:-18%;opacity:.48;filter:blur(34px);animation-duration:32s}
     }
     @media(prefers-reduced-motion:reduce){
       body::before,body::after{animation:none!important;transform:none!important}
@@ -774,7 +785,8 @@
             <article class="details-card"><h3>privacidad</h3><p>los favoritos y el historial se guardan localmente en tu dispositivo. las sugerencias no se envían automáticamente.</p></article>
           </div>
           <section class="updates-section" id="novedades"><span class="kicker">Lo último · versión actual</span><h2>Novedades de Afterstore</h2>
-          <article class="update-item"><strong>AfterStore v7.4 <span class="current-version">· versión actual</span></strong><p>Se rediseñó la animación del fondo con capas de luz ambiental en movimiento continuo y se añadió desplazamiento automático hacia los artículos al abrir una categoría.</p></article>
+          <article class="update-item"><strong>AfterStore v7.5 <span class="current-version">· versión actual</span></strong><p>Se reconstruyó el fondo animado como una aurora de alto contraste con manchas de luz y cintas de color en movimiento; se corrigió la capa de fondo para que el efecto permanezca visible detrás del contenido.</p></article>
+          <article class="update-item"><strong>AfterStore v7.4</strong><p>Se añadió el desplazamiento automático hacia los artículos al abrir una categoría y una primera animación ambiental por capas.</p></article>
           <article class="update-item"><strong>AfterStore v7.3</strong><p>Primera incorporación de movimiento ambiental al fondo mediante degradados animados.</p></article>
           <article class="update-item"><strong>AfterStore v7.2</strong><p>Se reorganizó el carrusel a tres páginas, se trasladó Información oficial al menú, se unificó el encabezado para todas las páginas y se fijó la posición de los controles según la primera página. Los ajustes de accesibilidad ahora se abren desde un botón de engranaje junto al menú.</p></article>
           <article class="update-item"><strong>AfterStore v7.1</strong><p>Correcciones de desplazamiento y altura del carrusel, con los indicadores de navegación situados debajo del contenido de categorías.</p></article>
