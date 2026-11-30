@@ -1,7 +1,7 @@
 {
   "name": "AfterStore",
   "short_name": "AfterStore",
-  "description": "Tu espacio digital: catálogo, novedades y atención.",
+  "description": "Tu espacio digitalw",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
@@ -10,7 +10,7 @@
   "theme_color": "#17070c",
   "icons": [
     {
-      "src": "./assets/afterstorelogo2.png",
+      "src": "./assets/afterstorelogo1.png",
       "sizes": "any",
       "type": "image/png",
       "purpose": "any"
