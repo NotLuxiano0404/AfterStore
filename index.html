@@ -608,7 +608,7 @@
     .catalog-page>.wrap{width:min(var(--max),calc(100% - 48px));margin-inline:auto}
     .catalog-page .feature-strip{margin-top:18px;margin-bottom:28px}
     .catalog-page .updates-section,.catalog-page .faq-section,.catalog-page .suggestions-section{margin-top:18px;margin-bottom:18px}
-    .catalog-page-controls{position:static;z-index:1;display:flex;align-items:center;justify-content:center;gap:14px;width:max-content;max-width:calc(100% - 24px);min-height:54px;padding:6px 12px;margin:2px auto 0;background:rgba(16,7,10,.94);border:1px solid #512033;border-radius:14px;box-shadow:0 8px 24px #0005}
+    .catalog-page-controls{position:static;z-index:1;display:flex;align-items:center;justify-content:center;gap:14px;width:max-content;max-width:calc(100% - 24px);min-height:54px;padding:6px 12px;margin:2px auto 14px;background:rgba(16,7,10,.94);border:1px solid #512033;border-radius:14px;box-shadow:0 8px 24px #0005}
     .catalog-page-arrow{width:42px;height:42px;display:grid;place-items:center;border:1px solid #633047;border-radius:50%;background:#21101a;color:#fff;font-size:1.2rem;cursor:pointer;transition:background .2s,border-color .2s,transform .2s}
     .catalog-page-arrow:hover:not(:disabled){background:#5a1832;border-color:#ff91aa;transform:scale(1.06)}
     .catalog-page-arrow:disabled{opacity:.3;cursor:not-allowed}
@@ -620,7 +620,7 @@
     @keyframes catalog-page-enter{from{opacity:.72}to{opacity:1}}
     @media(max-width:600px){
       .catalog-page>.wrap{width:calc(100% - 24px)}
-      .catalog-page-controls{gap:10px;padding:6px 10px;min-height:50px;margin-top:2px}
+      .catalog-page-controls{gap:10px;padding:6px 10px;min-height:50px;margin:2px auto 12px}
       .catalog-page-arrow{width:38px;height:38px}
       .catalog-page-dots{width:72px;min-width:72px;flex-basis:72px}
     }
@@ -993,7 +993,13 @@
         </div>
         <div class="category-grid"><button class="category-tile" data-category-type="platform" id="roblox-category" data-official-key="roblox" type="button" aria-controls="roblox" aria-expanded="false"><span class="category-badge">Popular</span><span class="category-label">Plataforma</span><img loading="lazy" decoding="async" class="roblox-category-logo" src="assets/images/robloxlogo1.png" alt="Roblox"><span id="roblox-category-hint">Ver los 22 paquetes <b>↗</b></span></button><button class="category-tile category-more-trigger" id="more-categories-trigger" type="button" aria-controls="more-categories-panel" aria-expanded="false"><span class="category-badge">Explora más</span><span class="category-label">Nuevas categorías</span><span class="more-categories-symbol" aria-hidden="true">✦</span><strong>TOCA PARA VER MÁS CATEGORÍAS</strong><span>Descubre más monedas y universos de videojuegos.</span></button><div id="more-categories-panel" class="more-categories-panel" hidden aria-label="Más categorías"><div class="more-categories-grid"><article class="more-category-card category-tile"><span class="category-badge">Moneda virtual</span><span class="category-label">Fortnite</span><strong>V-Bucks</strong><span>Moneda del juego</span></article><article class="more-category-card category-tile"><span class="category-badge">Moneda virtual</span><span class="category-label">Minecraft</span><strong>Minecoins</strong><span>Moneda del juego</span></article><article class="more-category-card category-tile"><span class="category-badge">Moneda virtual</span><span class="category-label">Genshin Impact</span><strong>Genesis Crystals</strong><span>Moneda del juego</span></article><article class="more-category-card category-tile"><span class="category-badge">Moneda virtual</span><span class="category-label">EA Sports FC</span><strong>FC Points</strong><span>Moneda del juego</span></article></div></div></div>
       </div>
-      <div class="catalog-pages-viewport" id="catalog-pages-viewport" tabindex="0" aria-label="Páginas adicionales del catálogo. Usa las flechas izquierda y derecha para cambiar de página.">
+      <div class="catalog-page-controls" aria-label="Controles de páginas">
+        <button type="button" class="catalog-page-arrow" id="catalog-page-prev" aria-label="Página anterior" disabled>←</button>
+        <div class="catalog-page-dots" id="catalog-page-dots" role="group" aria-label="Seleccionar página"></div>
+        <button type="button" class="catalog-page-arrow" id="catalog-page-next" aria-label="Página siguiente">→</button>
+        <span class="catalog-page-status" id="catalog-page-status" aria-live="polite">1 de 2</span>
+      </div>
+            <div class="catalog-pages-viewport" id="catalog-pages-viewport" tabindex="0" aria-label="Páginas adicionales del catálogo. Usa las flechas izquierda y derecha para cambiar de página.">
         <div class="catalog-pages-track" id="catalog-pages-track">
           <section class="catalog-page" aria-label="Página 1: tu espacio">
         <div class="feature-strip" aria-label="Actividad personal">
@@ -1009,12 +1015,7 @@
         </div>
       </div>
       
-      <div class="catalog-page-controls" aria-label="Controles de páginas">
-        <button type="button" class="catalog-page-arrow" id="catalog-page-prev" aria-label="Página anterior" disabled>←</button>
-        <div class="catalog-page-dots" id="catalog-page-dots" role="group" aria-label="Seleccionar página"></div>
-        <button type="button" class="catalog-page-arrow" id="catalog-page-next" aria-label="Página siguiente">→</button>
-        <span class="catalog-page-status" id="catalog-page-status" aria-live="polite">1 de 2</span>
-      </div>
+
               <div id="roblox" hidden>
         <div class="section-head category-detail-head"><span class="kicker">Categoría</span><h2 class="roblox-detail-title"><img loading="lazy" decoding="async" class="roblox-detail-logo" src="assets/images/robloxlogo1.png" alt="Roblox"></h2></div>
         <div class="catalog-toolbar">
