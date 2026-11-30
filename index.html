@@ -900,6 +900,9 @@
       const height=Math.max(240,Math.ceil(activePage?.scrollHeight||0));
       catalogViewport.style.height=height+'px';
       catalogTrack.style.height=height+'px';
+      // Desplaza el carrusel exactamente un ancho visible por página.
+      // Así el porcentaje no puede provocar un salto mayor que el viewport.
+      catalogTrack.style.transform='translate3d(-'+(activeCatalogPage*catalogViewport.clientWidth)+'px,0,0)';
     }
     let catalogMeasureFrame=0;
     function scheduleCatalogMeasure(){
@@ -928,7 +931,7 @@
     const catalogDotButtons=[...catalogDots.querySelectorAll('button')];
     function goToCatalogPage(index){
       activeCatalogPage=Math.max(0,Math.min(catalogPages.length-1,index));
-      catalogTrack.style.transform='translate3d(-'+(activeCatalogPage*100)+'%,0,0)';
+      catalogTrack.style.transform='translate3d(-'+(activeCatalogPage*catalogViewport.clientWidth)+'px,0,0)';
       catalogDotButtons.forEach((dot,i)=>{
         if(i===activeCatalogPage)dot.setAttribute('aria-current','page');
         else dot.removeAttribute('aria-current');
