@@ -10,10 +10,16 @@
   "theme_color": "#17070c",
   "icons": [
     {
-      "src": "./assets/icons/afterstore-app.svg",
+      "src": "./assets/images/afterstorelogo1.png",
       "sizes": "any",
-      "type": "image/svg+xml",
+      "type": "image/png",
       "purpose": "any"
+    },
+    {
+      "src": "./assets/images/afterstorelogo1.png",
+      "sizes": "any",
+      "type": "image/png",
+      "purpose": "maskable"
     }
   ]
 }
