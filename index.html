@@ -518,11 +518,21 @@
     :root{--access-font-scale:1}
     html{font-size:calc(16px * var(--access-font-scale))}
     body{
-      background-image:radial-gradient(ellipse at 12% 18%,#421027 0,transparent 34%),radial-gradient(ellipse at 88% 12%,#2c1027 0,transparent 32%),linear-gradient(135deg,#10070a,#180812 48%,#10070a);
-      background-size:160% 160%;
-      animation:afterstore-ambient 24s ease-in-out infinite alternate;
+      background-image:
+        radial-gradient(ellipse at 12% 18%,#59152f 0,transparent 36%),
+        radial-gradient(ellipse at 88% 12%,#38143a 0,transparent 34%),
+        radial-gradient(ellipse at 52% 92%,#351027 0,transparent 38%),
+        linear-gradient(135deg,#10070a,#180812 48%,#10070a);
+      background-size:190% 190%;
+      background-position:0% 0%;
+      animation:afterstore-ambient 32s ease-in-out infinite alternate;
     }
-    @keyframes afterstore-ambient{0%{background-position:0% 0%}100%{background-position:100% 100%}}
+    @keyframes afterstore-ambient{
+      0%{background-position:0% 0%}
+      35%{background-position:75% 18%}
+      68%{background-position:25% 82%}
+      100%{background-position:100% 100%}
+    }
     .card,.category-tile,.package-card,.feature-panel,.updates-section,.faq-section,.suggestions-section,.details-card{
       transition:transform .24s ease,border-color .24s ease,box-shadow .24s ease,background-color .24s ease;
     }
@@ -737,7 +747,8 @@
             <article class="details-card"><h3>privacidad</h3><p>los favoritos y el historial se guardan localmente en tu dispositivo. las sugerencias no se envían automáticamente.</p></article>
           </div>
           <section class="updates-section" id="novedades"><span class="kicker">Lo último · versión actual</span><h2>Novedades de Afterstore</h2>
-          <article class="update-item"><strong>AfterStore v7.2 <span class="current-version">· versión actual</span></strong><p>Se reorganizó el carrusel a tres páginas, se trasladó Información oficial al menú, se unificó el encabezado para todas las páginas y se fijó la posición de los controles según la primera página. Los ajustes de accesibilidad ahora se abren desde un botón de engranaje junto al menú.</p></article>
+          <article class="update-item"><strong>AfterStore v7.3 <span class="current-version">· versión actual</span></strong><p>Se añadió una animación ambiental lenta al fondo con degradados de color en movimiento, manteniendo una transición suave y respetando la opción de reducir movimiento.</p></article>
+          <article class="update-item"><strong>AfterStore v7.2</strong><p>Se reorganizó el carrusel a tres páginas, se trasladó Información oficial al menú, se unificó el encabezado para todas las páginas y se fijó la posición de los controles según la primera página. Los ajustes de accesibilidad ahora se abren desde un botón de engranaje junto al menú.</p></article>
           <article class="update-item"><strong>AfterStore v7.1</strong><p>Correcciones de desplazamiento y altura del carrusel, con los indicadores de navegación situados debajo del contenido de categorías.</p></article>
           <article class="update-item"><strong>AfterStore v7.0</strong><p>Novedades y preguntas frecuentes ahora están disponibles desde el menú, dentro de Detalles. Los indicadores de página permanecen fijos debajo de las categorías y los demás slides se ajustan al alto de la primera página.</p></article>
           <article class="update-item"><strong>AfterStore v6.7</strong><p>Rediseño visual, fondos dinámicos, microinteracciones, pantalla de carga mejorada y herramientas de accesibilidad.</p></article>
