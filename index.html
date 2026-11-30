@@ -596,7 +596,7 @@
     .catalog-page>.wrap{width:min(var(--max),calc(100% - 48px));margin-inline:auto}
     .catalog-page .feature-strip{margin-top:18px;margin-bottom:28px}
     .catalog-page .updates-section,.catalog-page .faq-section,.catalog-page .suggestions-section{margin-top:18px;margin-bottom:18px}
-    .catalog-page-controls{display:flex;align-items:center;justify-content:center;gap:14px;padding:6px 12px 0;margin:0}
+    .catalog-page-controls{position:sticky;top:84px;z-index:9;display:flex;align-items:center;justify-content:center;gap:14px;width:max-content;max-width:calc(100% - 24px);min-height:54px;padding:6px 12px;margin:0 auto;background:rgba(16,7,10,.94);border:1px solid #512033;border-radius:14px;box-shadow:0 8px 24px #0005;backdrop-filter:blur(12px)}
     .catalog-page-arrow{width:42px;height:42px;display:grid;place-items:center;border:1px solid #633047;border-radius:50%;background:#21101a;color:#fff;font-size:1.2rem;cursor:pointer;transition:background .2s,border-color .2s,transform .2s}
     .catalog-page-arrow:hover:not(:disabled){background:#5a1832;border-color:#ff91aa;transform:scale(1.06)}
     .catalog-page-arrow:disabled{opacity:.3;cursor:not-allowed}
@@ -608,7 +608,7 @@
     @keyframes catalog-page-enter{from{opacity:.72}to{opacity:1}}
     @media(max-width:600px){
       .catalog-page>.wrap{width:calc(100% - 24px)}
-      .catalog-page-controls{gap:10px;padding-top:4px}
+      .catalog-page-controls{top:74px;gap:10px;padding:6px 10px;min-height:50px}
       .catalog-page-arrow{width:38px;height:38px}
       .catalog-page-dots{width:108px;min-width:108px;flex-basis:108px}
     }
@@ -1133,8 +1133,7 @@
       categoryLink.setAttribute('aria-expanded',String(opening));
       categoryHint.innerHTML=opening?'Ocultar paquetes <b>−</b>':'Ver los 22 paquetes <b>↗</b>';
       history.replaceState(null,'',opening?'#roblox':'#catalogo');
-      if(opening){robloxPanel.scrollIntoView({behavior:'smooth',block:'start'});}
-      else{categoryLink.scrollIntoView({behavior:'smooth',block:'center'});}
+      // No desplazar la página al abrir/cerrar la categoría: los controles del carrusel conservan su anclaje.
     });
     const search=document.getElementById('package-search');
     const cards=[...document.querySelectorAll('.package-card')];
