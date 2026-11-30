@@ -134,3 +134,5 @@ NOTAS
 v7.1 - correcciones de desplazamiento y altura del carrusel, con los indicadores de navegación situados debajo del contenido de categorías.
 
 v7.2 - reorganización del carrusel a tres páginas; traslado del centro de información oficial al menú; encabezado compartido por todas las páginas; controles del carrusel con posición fija según la altura de la primera página; y traslado de los ajustes de accesibilidad a un botón de engranaje junto al menú.
+
+v7.3 - incorporación de una animación ambiental lenta al fondo mediante degradados de color en movimiento, respetando la preferencia de reducción de movimiento.
