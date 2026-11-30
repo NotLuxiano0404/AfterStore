@@ -187,6 +187,14 @@
       .package-card{min-height:160px}
     }
 \n
+    #catalogo.info-mode .catalog-pages-viewport,
+    #catalogo.info-mode .catalog-page-controls,
+    #catalogo.info-mode .catalog-shared-heading,
+    #catalogo.info-mode .category-search-wrap{display:none!important}
+    #catalogo.info-mode .details-panel,
+    #catalogo.info-mode .official-panel{width:min(100% - 32px,1000px);margin:30px auto 70px}
+    #catalogo.info-mode .details-panel[hidden],
+    #catalogo.info-mode .official-panel[hidden]{display:none!important}
     /* ajuste final: evitar desbordes y ordenar la portada en móvil */
     html,body{width:100%;max-width:100%;overflow-x:clip}
     *,*::before,*::after{min-width:0}
@@ -962,7 +970,7 @@
           </div>
         </section>
       </div>
-      <div class="links" id="links"><a href="#inicio">Inicio</a><a href="#detalles">Detalles</a><a href="#novedades">Novedades</a><a href="#preguntas-frecuentes">Preguntas frecuentes</a><a href="#info-oficial">Información oficial</a><a href="#favoritos">Favoritos</a><a class="nav-cta" href="#catalogo">Catálogo</a></div>
+      <div class="links" id="links"><a href="#inicio">Inicio</a><a href="#detalles">Detalles</a><a href="#novedades">Novedades</a><a href="#preguntas-frecuentes">Preguntas frecuentes</a><a href="#info-oficial">Información oficial</a><a class="nav-cta" href="#catalogo">Catálogo</a></div>
     </nav>
   </header>
   <main id="main-content" tabindex="-1">
@@ -996,7 +1004,6 @@
           </section>
           <section class="catalog-page" aria-label="Página 2: tu espacio">
         <div class="feature-strip" aria-label="Actividad personal">
-          <section class="feature-panel" id="favoritos"><h3>Mis favoritos</h3><ul class="feature-list" id="favorite-list"><li>Aún no guardas elementos.</li></ul></section>
           <section class="feature-panel" id="vistos-recientemente"><h3>Vistos recientemente</h3><ul class="feature-list" id="recent-list"><li>Los elementos que abras aparecerán aquí.</li></ul></section>
           <section class="feature-panel"><h3>Tu espacio</h3><p>Guarda referencias y vuelve rápidamente a lo que ya consultaste. Esta información se conserva solo en este dispositivo.</p><div class="feature-actions"><button class="feature-action" type="button" id="clear-recent">Limpiar vistos</button></div></section>
         </div>
@@ -1055,8 +1062,8 @@
             <article class="details-card"><h3>Catálogo demostrativo</h3><p>Las cantidades que aparecen en las tarjetas son referencias visuales. No representan inventario, disponibilidad ni una oferta de compra.</p></article>
             <article class="details-card"><h3>Compras y pagos</h3><p>Esta página no vende productos, no procesa pagos ni solicita datos personales. Las opciones de compra deben consultarse directamente en los canales oficiales autorizados de cada plataforma.</p></article>
             <article class="details-card"><h3>Novedades</h3><p>Afterstore continúa en desarrollo. Nuevas categorías y mejoras de presentación podrán incorporarse más adelante.</p></article>
-            <article class="details-card"><h3>Preguntas frecuentes</h3><p>Consulta la sección de ayuda del catálogo para conocer cómo funcionan los favoritos, las sugerencias y las actualizaciones.</p></article>
-            <article class="details-card"><h3>Privacidad</h3><p>Los favoritos y el historial se guardan localmente en tu dispositivo. Las sugerencias no se envían automáticamente.</p></article>
+            <article class="details-card"><h3>Preguntas frecuentes</h3><p>Consulta la sección de ayuda para resolver dudas sobre el catálogo, las novedades y el funcionamiento de Afterstore.</p></article>
+            <article class="details-card"><h3>Privacidad</h3><p>El historial de elementos vistos se conserva localmente en este dispositivo. Las sugerencias no se envían automáticamente.</p></article>
           </div>
           <section class="updates-section" id="novedades"><span class="kicker">Lo último · versión actual</span><h2>Novedades de Afterstore</h2>
           <article class="update-item"><strong>AfterStore v11.9 <span class="current-version">· versión actual</span></strong></article>
@@ -1074,7 +1081,7 @@
         </section>
           <section class="faq-section" id="preguntas-frecuentes"><span class="kicker">Ayuda</span><h2>Preguntas frecuentes</h2>
           <details class="faq-item"><summary>¿Afterstore procesa compras o pagos?</summary><p>No. El sitio es demostrativo y no procesa pagos ni solicita datos personales.</p></details>
-          <details class="faq-item"><summary>¿Qué significa guardar un favorito?</summary><p>Guarda una ficha en este dispositivo para que puedas encontrarla más fácilmente. No realiza ninguna compra.</p></details>
+          <details class="faq-item"><summary>¿Afterstore guarda mi actividad?</summary><p>El historial de elementos vistos se conserva únicamente en este dispositivo y puedes limpiarlo desde tu espacio del catálogo.</p></details>
           <details class="faq-item"><summary>¿Cómo se actualiza el catálogo?</summary><p>Las novedades aparecen cuando se publica una nueva versión del sitio.</p></details>
           <details class="faq-item"><summary>¿Dónde puedo consultar opciones autorizadas?</summary><p>Consulta directamente los canales oficiales de cada plataforma.</p></details>
         </section>
@@ -1102,7 +1109,6 @@
         <div class="modal-detail"><span>Cantidad de referencia</span><strong id="modal-amount">500 Robux</strong></div>
          <div class="modal-detail"><span>Precio</span><strong class="demo-status">Productos ficticios sin precio</strong></div>
         <div class="modal-detail"><span>Estado</span><strong class="demo-status">Solo demostración</strong></div>
-        <button class="favorite-star" id="favorite-toggle" type="button" aria-label="Añadir a favoritos" aria-pressed="false" title="Añadir a favoritos"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m12 2.8 2.85 5.78 6.38.93-4.62 4.5 1.09 6.35L12 17.36l-5.7 3 1.09-6.35-4.62-4.5 6.38-.93L12 2.8Z"/></svg></button>
         <button class="add-to-cart" id="add-to-cart" type="button">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2l2.1 10.1a2 2 0 0 0 2 1.6h8.8a2 2 0 0 0 1.9-1.4L22 8H6"/><path d="M9 19.5a1 1 0 1 0 0 .01M18 19.5a1 1 0 1 0 0 .01"/></svg>
           Añadir al carrito
@@ -1259,16 +1265,11 @@
     // datos locales: no se transmiten ni requieren cuenta
     const safeRead=(key,fallback)=>{try{return JSON.parse(localStorage.getItem(key))||fallback}catch{return fallback}};
     const safeWrite=(key,value)=>{try{localStorage.setItem(key,JSON.stringify(value));return true}catch{return false}};
-    let favorites=safeRead('afterstore-favorites',[]);
     let recentlyViewed=safeRead('afterstore-recent',[]);
     let activePackage=null;
-    const favoriteList=document.getElementById('favorite-list');
     const recentList=document.getElementById('recent-list');
-    const favoriteToggle=document.getElementById('favorite-toggle');
     const renderSaved=(list,items,emptyText)=>{list.replaceChildren();if(!items.length){const li=document.createElement('li');li.textContent=emptyText;list.append(li);return;}items.forEach(item=>{const li=document.createElement('li');const label=document.createElement('span');label.textContent=item+' Robux';const open=document.createElement('button');open.type='button';open.textContent='Ver';open.addEventListener('click',()=>{const card=cards.find(c=>Number(c.dataset.amount)===Number(item));if(card){if(robloxPanel.hidden){robloxPanel.hidden=false;categoryLink.setAttribute('aria-expanded','true');}openPackage(card);}});li.append(label,open);list.append(li);});};
-    const renderSavedLists=()=>{renderSaved(favoriteList,favorites,'Aún no guardas elementos.');renderSaved(recentList,recentlyViewed,'Los elementos que abras aparecerán aquí.');};
-    const syncFavoriteButton=()=>{if(!activePackage)return;const saved=favorites.includes(activePackage);favoriteToggle.setAttribute('aria-pressed',String(saved));favoriteToggle.setAttribute('aria-label',saved?'Quitar de favoritos':'Añadir a favoritos');favoriteToggle.title=saved?'Quitar de favoritos':'Añadir a favoritos';};
-    favoriteToggle.addEventListener('click',()=>{if(!activePackage)return;favorites=favorites.includes(activePackage)?favorites.filter(n=>n!==activePackage):[activePackage,...favorites].slice(0,30);safeWrite('afterstore-favorites',favorites);renderSavedLists();syncFavoriteButton();});
+    const renderSavedLists=()=>{renderSaved(recentList,recentlyViewed,'Los elementos que abras aparecerán aquí.');};
     document.getElementById('clear-recent').addEventListener('click',()=>{recentlyViewed=[];safeWrite('afterstore-recent',recentlyViewed);renderSavedLists();});
     renderSavedLists();
 
@@ -1405,92 +1406,90 @@
 
     const intro=document.getElementById('inicio');
     const catalog=document.getElementById('catalogo');
+    const detailsPanel=document.getElementById('detalles');
+    const officialPanel=document.getElementById('info-oficial');
+    const detailsGrid=detailsPanel.querySelector('.details-grid');
+    const updatesPanel=document.getElementById('novedades');
+    const faqPanel=document.getElementById('preguntas-frecuentes');
+    const catalogViewport=document.getElementById('catalog-pages-viewport');
+    const catalogHeading=catalog.querySelector('.catalog-shared-heading');
+    const categorySearchWrap=catalog.querySelector('.category-search-wrap');
+    const catalogPageControls=catalog.querySelector('.catalog-page-controls');
+
+    function closeMenu(){
+      links.classList.remove('open');
+      menu.setAttribute('aria-expanded','false');
+    }
+    function showIntro(){
+      intro.hidden=false;
+      catalog.hidden=true;
+      catalog.classList.remove('info-mode');
+      history.pushState(null,'','#inicio');
+      closeMenu();
+      window.scrollTo({top:0,behavior:'smooth'});
+    }
     function showCatalog(){
       intro.hidden=true;
       catalog.hidden=false;
+      catalog.classList.remove('info-mode');
       detailsPanel.hidden=true;
       officialPanel.hidden=true;
       requestAnimationFrame(equalizeCatalogPages);
-      history.replaceState(null,'','#catalogo');
+      history.pushState(null,'','#catalogo');
+      closeMenu();
       catalog.scrollIntoView({behavior:'smooth',block:'start'});
     }
-    function showIntro(){
-      catalog.hidden=true;
-      intro.hidden=false;
-      history.replaceState(null,'','#inicio');
-      intro.scrollIntoView({behavior:'smooth',block:'start'});
+    function showInfoPage(route,updateHistory=true){
+      intro.hidden=true;
+      catalog.hidden=false;
+      catalog.classList.add('info-mode');
+      detailsPanel.hidden=true;
+      officialPanel.hidden=true;
+      if(route==='info-oficial'){
+        officialPanel.hidden=false;
+      }else{
+        detailsPanel.hidden=false;
+        detailsGrid.hidden=route!=='detalles';
+        updatesPanel.hidden=route!=='novedades';
+        faqPanel.hidden=route!=='preguntas-frecuentes';
+      }
+      document.getElementById('roblox').hidden=true;
+      document.getElementById('roblox-category').setAttribute('aria-expanded','false');
+      if(updateHistory)history.pushState(null,'','#'+route);
+      closeMenu();
+      requestAnimationFrame(()=>{
+        const target=route==='info-oficial'?officialPanel:detailsPanel;
+        target.scrollIntoView({behavior:'smooth',block:'start'});
+      });
     }
-    links.querySelectorAll('a[href="#inicio"]').forEach(link=>{
+    function navigate(route,updateHistory=true){
+      if(route==='inicio'){showIntro();return;}
+      if(route==='catalogo'){showCatalog();return;}
+      if(['detalles','novedades','preguntas-frecuentes','info-oficial'].includes(route)){
+        showInfoPage(route,updateHistory);
+        return;
+      }
+      showIntro();
+    }
+    links.querySelectorAll('a[href^="#"]').forEach(link=>{
       link.addEventListener('click',event=>{
         event.preventDefault();
-        showIntro();
+        navigate(link.getAttribute('href').slice(1));
       });
+    });
+    document.querySelector('.brand').addEventListener('click',event=>{
+      event.preventDefault();
+      navigate('inicio');
     });
     document.getElementById('open-catalog').addEventListener('click',event=>{
       event.preventDefault();
-      showCatalog();
+      navigate('catalogo');
     });
-    links.querySelectorAll('a[href="#catalogo"]').forEach(link=>{
-      link.addEventListener('click',event=>{
-        event.preventDefault();
-        showCatalog();
-      });
-    });
-
-    const detailsPanel=document.getElementById('detalles');
-    const officialPanel=document.getElementById('info-oficial');
-    links.querySelectorAll('a[href="#detalles"],a[href="#novedades"],a[href="#preguntas-frecuentes"]').forEach(link=>{
-      link.addEventListener('click',event=>{
-        event.preventDefault();
-        showCatalog();
-        document.getElementById('roblox').hidden=true;
-        document.getElementById('roblox-category').setAttribute('aria-expanded','false');
-        officialPanel.hidden=true;
-        detailsPanel.hidden=false;
-        const targetId=link.getAttribute('href').slice(1);
-        history.replaceState(null,'','#'+targetId);
-        requestAnimationFrame(()=>{
-          const target=document.getElementById(targetId);
-          (target||detailsPanel).scrollIntoView({behavior:'smooth',block:'start'});
-        });
-      });
-    });
-    document.getElementById('catalog-back').addEventListener('click',()=>{
-      detailsPanel.hidden=true;
-    });
-    document.getElementById('official-back')?.addEventListener('click',()=>{
-      officialPanel.hidden=true;
-      history.replaceState(null,'','#catalogo');
-      catalog.scrollIntoView({behavior:'smooth',block:'start'});
-    });
-
-
-
-    links.querySelectorAll('a[href="#favoritos"]').forEach(link=>{
-      link.addEventListener('click',event=>{
-        event.preventDefault();
-        showCatalog();
-        detailsPanel.hidden=true;
-        officialPanel.hidden=true;
-        robloxPanel.hidden=true;
-        categoryLink.setAttribute('aria-expanded','false');
-        goToCatalogPage(1);
-        catalogViewport.scrollIntoView({behavior:'smooth',block:'start'});
-      });
-    });
-    links.querySelectorAll('a[href="#info-oficial"]').forEach(link=>{
-      link.addEventListener('click',event=>{
-        event.preventDefault();
-        showCatalog();
-        detailsPanel.hidden=true;
-        officialPanel.hidden=false;
-        robloxPanel.hidden=true;
-        categoryLink.setAttribute('aria-expanded','false');
-        history.replaceState(null,'','#info-oficial');
-        requestAnimationFrame(()=>officialPanel.scrollIntoView({behavior:'smooth',block:'start'}));
-      });
-    });
-
+    document.getElementById('catalog-back').addEventListener('click',()=>navigate('inicio'));
+    document.getElementById('official-back')?.addEventListener('click',()=>navigate('catalogo'));
+    window.addEventListener('popstate',()=>navigate(location.hash.slice(1)||'inicio',false));
+    window.addEventListener('hashchange',()=>navigate(location.hash.slice(1)||'inicio',false));
+    if(location.hash)navigate(location.hash.slice(1),false);
     const categorySearch=document.getElementById('category-search');
     const categoryTiles=[...document.querySelectorAll('.category-grid > *')];
     const categoryEmpty=document.getElementById('category-empty');
@@ -1674,7 +1673,7 @@
       count.textContent=visible+' de '+cards.length+' paquetes';empty.hidden=visible!==0;updateSuggestions();
     }
     function openPackage(card){
-      const amount=Number(card.dataset.amount);activePackage=amount;recentlyViewed=[amount,...recentlyViewed.filter(n=>Number(n)!==amount)].slice(0,6);safeWrite('afterstore-recent',recentlyViewed);renderSavedLists();syncFavoriteButton();interest[amount]=(interest[amount]||0)+1;
+      const amount=Number(card.dataset.amount);activePackage=amount;recentlyViewed=[amount,...recentlyViewed.filter(n=>Number(n)!==amount)].slice(0,6);safeWrite('afterstore-recent',recentlyViewed);renderSavedLists();interest[amount]=(interest[amount]||0)+1;
       document.getElementById('modal-orb').setAttribute('aria-label',numberFormat(amount)+' Robux');
       document.getElementById('modal-title').textContent=numberFormat(amount)+' Robux';
       document.getElementById('modal-amount').textContent=numberFormat(amount)+' Robux';
