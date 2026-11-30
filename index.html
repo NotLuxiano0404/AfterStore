@@ -12,7 +12,7 @@
     :root{color-scheme:dark;--bg:#10070a;--panel:#1b0b11;--panel2:#260d17;--red:#d3264f;--red2:#8e1535;--text:#fff7f8;--muted:#c9aeb6;--line:#512033;--max:1160px}
     *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 80% 0%,#451023 0,transparent 38%),var(--bg);color:var(--text);font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;line-height:1.55}
     a{color:inherit;text-decoration:none}button{font:inherit}.wrap{width:min(var(--max),calc(100% - 40px));margin-inline:auto}
-    .topbar{position:sticky;top:0;z-index:10;background:#10070ae8;backdrop-filter:blur(14px);border-bottom:1px solid #ffffff12}
+    .topbar{position:sticky;top:0;z-index:10;background:#10070ae8;backdrop-filter:none;border-bottom:1px solid #ffffff12}
     .nav{min-height:76px;display:flex;align-items:center;justify-content:space-between;gap:20px}.brand{display:flex;align-items:center;gap:12px;font-weight:850;letter-spacing:.12em}
     .mark{width:38px;height:38px;border-radius:13px;background:linear-gradient(145deg,#fa426b,#7e0c2b);display:grid;place-items:center;box-shadow:0 8px 30px #d3264f45}
     .mark svg{width:23px}.links{display:flex;align-items:center;gap:28px;color:var(--muted);font-size:.94rem}.links a:hover{color:white}
@@ -52,13 +52,13 @@
     .catalog-meta{display:flex;justify-content:space-between;gap:12px;color:#b99aa5;font-size:.82rem;margin:0 2px 14px}
     .package-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:15px}
     .package-card{position:relative;overflow:hidden;display:flex;flex-direction:column;align-items:center;min-height:225px;padding:18px 14px 16px;border:1px solid #5a263d;border-radius:20px;background:linear-gradient(155deg,#2b1020,#17090f 75%);color:#fff7f8;text-align:center;cursor:pointer;transition:transform .22s,border-color .22s,box-shadow .22s}
-    .package-card:before{content:"";position:absolute;width:150px;height:150px;border-radius:50%;background:#d3264f18;filter:blur(20px);top:-90px;right:-50px;transition:.25s}
+    .package-card:before{content:"";position:absolute;width:150px;height:150px;border-radius:50%;background:#d3264f18;filter:none;top:-90px;right:-50px;transition:.25s}
     .package-card:hover,.package-card:focus-visible{transform:translateY(-5px);border-color:#f15a7c;box-shadow:0 15px 35px #d3264f24;outline:none}
     .package-tag{align-self:flex-end;position:relative;padding:4px 8px;border-radius:99px;background:#d3264f22;color:#ff9bb2;font-size:.65rem;text-transform:uppercase;letter-spacing:.1em;font-weight:850}
     .package-orb{position:relative;display:grid;place-items:center;width:82px;height:82px;margin:8px 0 12px;border-radius:50%;background:radial-gradient(circle at 32% 25%,#ff91aa,#c51f49 65%,#650d2a);box-shadow:0 8px 24px #d3264f45,inset 0 1px 8px #ffffff55;font-size:1.15rem;font-weight:900;letter-spacing:-.04em}
     .package-card strong{font-size:1.03rem}.package-sub{color:#b99aa5;font-size:.75rem;margin-top:3px}.package-action{margin-top:auto;padding-top:13px;color:#ff91aa;font-size:.78rem;font-weight:800}.package-action b{padding-left:5px}
     .empty-state{padding:35px 15px;text-align:center;color:#d9bac5;border:1px dashed #71324b;border-radius:18px;margin-top:12px}
-    .modal-backdrop{position:fixed;inset:0;z-index:30;display:grid;place-items:center;padding:18px;background:#080307d9;backdrop-filter:blur(9px)}
+    .modal-backdrop{position:fixed;inset:0;z-index:30;display:grid;place-items:center;padding:18px;background:#080307d9;backdrop-filter:none}
     .modal-backdrop[hidden]{display:none}.package-modal{position:relative;width:min(100%,440px);padding:34px 28px 27px;border:1px solid #a53a5c;border-radius:27px;background:radial-gradient(circle at 50% 0%,#52142c,#1b0b12 58%);box-shadow:0 25px 90px #000b;text-align:center;animation:modal-in .2s ease-out}
     @keyframes modal-in{from{opacity:0;transform:translateY(12px) scale(.98)}to{opacity:1;transform:none}}
     .modal-close{position:absolute;top:13px;right:15px;width:36px;height:36px;border:1px solid #71324b;border-radius:50%;background:#2b101c;color:white;font-size:1.5rem;cursor:pointer}
@@ -91,7 +91,7 @@
     .catalog-meta span:first-child{color:#fff;font-weight:750}
     .package-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
     .package-card{min-width:0;min-height:190px;padding:16px 14px 14px;align-items:flex-start;text-align:left;border:1px solid #432033;border-radius:16px;background:#1b0c13;box-shadow:0 5px 16px #0002}
-    .package-card:before{width:100px;height:100px;top:-65px;right:-40px;filter:blur(25px)}
+    .package-card:before{width:100px;height:100px;top:-65px;right:-40px;filter:none}
     .package-card:hover,.package-card:focus-visible{transform:translateY(-3px);border-color:#a83a5a;box-shadow:0 10px 24px #0004}
     .package-tag{align-self:flex-start;order:0;margin-bottom:10px;padding:4px 8px;font-size:.62rem}
     .package-icon{display:grid;place-items:center;width:43px;height:43px;margin:0 0 12px;color:#ff6689}
@@ -514,62 +514,12 @@
     .report-box p{margin:0;font-size:.76rem;color:#c9aeb6}
     @media(max-width:600px){.official-links{grid-template-columns:1fr}}
 
-    /* v7.5: aurora visible de alto contraste, en capas independientes */
+    /* v7.6: fondo estático y capas ligeras para mejorar el rendimiento */
     :root{--access-font-scale:1}
     html{font-size:calc(16px * var(--access-font-scale));background:#10070a}
     body{
       position:relative;
-      isolation:isolate;
-      background:transparent!important;
-    }
-    body::before,body::after{
-      content:"";
-      position:fixed;
-      pointer-events:none;
-      z-index:-1;
-      inset:-38%;
-      transform-origin:center;
-    }
-    body::before{
-      opacity:.98;
-      background:
-        radial-gradient(ellipse at 16% 34%,rgba(255,35,104,.72) 0,rgba(211,38,79,.32) 19%,transparent 43%),
-        radial-gradient(ellipse at 79% 20%,rgba(173,52,220,.62) 0,rgba(115,35,160,.25) 22%,transparent 46%),
-        radial-gradient(ellipse at 68% 82%,rgba(255,75,130,.55) 0,rgba(128,20,82,.2) 24%,transparent 48%),
-        radial-gradient(ellipse at 22% 78%,rgba(77,89,220,.4) 0,transparent 37%),
-        linear-gradient(125deg,#10070a 12%,#210817 48%,#10070a 86%);
-      background-size:145% 145%,155% 155%,150% 150%,160% 160%,100% 100%;
-      background-position:0% 20%,100% 0%,85% 100%,0% 90%,center;
-      filter:blur(24px) saturate(1.35);
-      animation:afterstore-aurora-flow 16s cubic-bezier(.45,0,.55,1) infinite alternate;
-      will-change:background-position,transform;
-    }
-    body::after{
-      opacity:.72;
-      background:
-        repeating-linear-gradient(118deg,transparent 0 13%,rgba(255,92,151,.10) 14%,transparent 16% 29%),
-        conic-gradient(from 20deg at 50% 50%,transparent 0 12%,rgba(255,55,125,.28) 18%,transparent 31%,rgba(137,66,220,.25) 44%,transparent 59%,rgba(255,90,145,.2) 72%,transparent 88%);
-      background-size:100% 100%,125% 125%;
-      filter:blur(38px);
-      animation:afterstore-aurora-ribbons 25s linear infinite;
-      will-change:transform,background-position;
-    }
-    @keyframes afterstore-aurora-flow{
-      0%{background-position:0% 20%,100% 0%,85% 100%,0% 90%,center;transform:translate3d(-3%,1%,0) scale(.94) rotate(-5deg)}
-      50%{background-position:85% 75%,12% 45%,5% 15%,90% 10%,center;transform:translate3d(2%,-2%,0) scale(1.08) rotate(3deg)}
-      100%{background-position:35% 100%,65% 85%,100% 0%,18% 65%,center;transform:translate3d(-1%,3%,0) scale(1.02) rotate(-3deg)}
-    }
-    @keyframes afterstore-aurora-ribbons{
-      0%{transform:rotate(0deg) scale(1);background-position:0 0,0% 50%}
-      50%{transform:rotate(180deg) scale(1.12);background-position:0 0,100% 50%}
-      100%{transform:rotate(360deg) scale(1);background-position:0 0,0% 50%}
-    }
-    @media(max-width:760px){
-      body::before{inset:-24%;filter:blur(28px) saturate(1.25);animation-duration:21s}
-      body::after{inset:-18%;opacity:.48;filter:blur(34px);animation-duration:32s}
-    }
-    @media(prefers-reduced-motion:reduce){
-      body::before,body::after{animation:none!important;transform:none!important}
+      background:radial-gradient(ellipse at 80% 0%,#451023 0,transparent 38%),var(--bg);
     }
     .card,.category-tile,.package-card,.feature-panel,.updates-section,.faq-section,.suggestions-section,.details-card{
       transition:transform .24s ease,border-color .24s ease,box-shadow .24s ease,background-color .24s ease;
@@ -608,7 +558,7 @@
     .accessibility-trigger:hover,.accessibility-trigger[aria-expanded="true"]{background:#49172d;border-color:#ff91aa}
     .accessibility-panel{
       position:absolute;top:calc(100% + 10px);right:0;width:min(310px,calc(100vw - 30px));padding:17px;border:1px solid #80405a;border-radius:17px;
-      background:#180a12f5;box-shadow:0 18px 50px #0009;backdrop-filter:blur(14px);z-index:100
+      background:#180a12f5;box-shadow:0 18px 50px #0009;backdrop-filter:none;z-index:100
     }
     .accessibility-panel[hidden]{display:none}
     .accessibility-panel h2{font-size:1.05rem;margin:0 0 5px}
@@ -635,7 +585,7 @@
     /* v6.8: catálogo dividido en páginas deslizables */
     .catalog-pages-viewport{width:100%;height:auto;min-height:0;overflow:hidden;position:relative;outline:none;touch-action:pan-y}
     .catalog-pages-viewport:focus-visible{outline:2px solid #ff91aa;outline-offset:5px;border-radius:16px}
-    .catalog-pages-track{display:flex;align-items:flex-start;width:100%;height:auto;min-height:0;transform:translate3d(0,0,0);transition:transform .48s cubic-bezier(.22,.75,.22,1);will-change:transform}
+    .catalog-pages-track{display:flex;align-items:flex-start;width:100%;height:auto;min-height:0;transform:translate3d(0,0,0);transition:transform .48s cubic-bezier(.22,.75,.22,1)}
     .catalog-page{height:auto;min-height:0;box-sizing:border-box;overflow-x:clip;overflow-y:visible;overscroll-behavior-y:auto;touch-action:pan-y;scrollbar-width:thin}
     #roblox{width:min(var(--max),calc(100% - 48px));margin:26px auto 0;scroll-margin-top:100px}
     @media(max-width:600px){#roblox{width:calc(100% - 24px);margin-top:20px}}
@@ -716,7 +666,7 @@
           <button class="filter-chip" type="button" data-category-filter="platform" aria-pressed="false">Plataformas</button>
           <button class="filter-chip" type="button" data-category-filter="coming" aria-pressed="false">Próximamente</button>
         </div>
-        <div class="category-grid"><button class="category-tile" data-category-type="platform" id="roblox-category" data-official-key="roblox" type="button" aria-controls="roblox" aria-expanded="false"><span class="category-badge">Popular</span><span class="category-label">Plataforma</span><img class="roblox-category-logo" src="assets/images/robloxlogo1.png" alt="Roblox"><span id="roblox-category-hint">Ver los 22 paquetes <b>↗</b></span></button><div class="category-tile category-soon" data-category-type="coming"><span class="category-badge">Próximamente</span><span class="category-label">En desarrollo</span><strong>Más categorías pronto</strong><span>Estamos preparando novedades.</span></div></div>
+        <div class="category-grid"><button class="category-tile" data-category-type="platform" id="roblox-category" data-official-key="roblox" type="button" aria-controls="roblox" aria-expanded="false"><span class="category-badge">Popular</span><span class="category-label">Plataforma</span><img loading="lazy" decoding="async" class="roblox-category-logo" src="assets/images/robloxlogo1.png" alt="Roblox"><span id="roblox-category-hint">Ver los 22 paquetes <b>↗</b></span></button><div class="category-tile category-soon" data-category-type="coming"><span class="category-badge">Próximamente</span><span class="category-label">En desarrollo</span><strong>Más categorías pronto</strong><span>Estamos preparando novedades.</span></div></div>
 
         </div>
           </section>
@@ -741,35 +691,35 @@
         <span class="catalog-page-status" id="catalog-page-status" aria-live="polite">1 de 3</span>
       </div>
               <div id="roblox" hidden>
-        <div class="section-head category-detail-head"><span class="kicker">Categoría</span><h2 class="roblox-detail-title"><img class="roblox-detail-logo" src="assets/images/robloxlogo1.png" alt="Roblox"></h2></div>
+        <div class="section-head category-detail-head"><span class="kicker">Categoría</span><h2 class="roblox-detail-title"><img loading="lazy" decoding="async" class="roblox-detail-logo" src="assets/images/robloxlogo1.png" alt="Roblox"></h2></div>
         <div class="catalog-toolbar">
           <label class="searchbox" for="package-search"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8" stroke="currentColor" stroke-width="1.8"/><path d="m16 16 4.5 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><input id="package-search" type="search" placeholder="Buscar por cantidad... Ej.: 500" autocomplete="off"><kbd>/</kbd></label>
           <div class="suggest-area"><div class="suggest-label"><span>Tendencias para ti</span><span class="live-dot"></span></div><div class="suggestions" id="suggestions" aria-label="Sugerencias principales"></div></div>
         </div>
         <div class="catalog-meta"><span id="result-count">22 paquetes de referencia</span><span>Selecciona una tarjeta para ver más.</span></div>
         <div class="package-grid" id="package-grid">
-          <button class="package-card" data-amount="50" type="button"><span class="package-tag">Inicial</span><span class="package-icon" aria-hidden="true"><img src="assets/images/robuxlogo1.png" alt=""></span><strong>50 Robux</strong><span class="package-sub">Paquete de referencia</span><span class="package-action">Ver detalles <b>↗</b></span></button>
-          <button class="package-card" data-amount="100" type="button"><span class="package-tag">Popular</span><span class="package-icon" aria-hidden="true"><img src="assets/images/robuxlogo1.png" alt=""></span><strong>100 Robux</strong><span class="package-sub">Paquete de referencia</span><span class="package-action">Ver detalles <b>↗</b></span></button>
-          <button class="package-card" data-amount="150" type="button"><span class="package-tag">Inicial</span><span class="package-icon" aria-hidden="true"><img src="assets/images/robuxlogo1.png" alt=""></span><strong>150 Robux</strong><span class="package-sub">Paquete de referencia</span><span class="package-action">Ver detalles <b>↗</b></span></button>
-          <button class="package-card" data-amount="200" type="button"><span class="package-tag">Popular</span><span class="package-icon" aria-hidden="true"><img src="assets/images/robuxlogo1.png" alt=""></span><strong>200 Robux</strong><span class="package-sub">Paquete de referencia</span><span class="package-action">Ver detalles <b>↗</b></span></button>
-          <button class="package-card" data-amount="300" type="button"><span class="package-tag">Popular</span><span class="package-icon" aria-hidden="true"><img src="assets/images/robuxlogo1.png" alt=""></span><strong>300 Robux</strong><span class="package-sub">Paquete de referencia</span><span class="package-action">Ver detalles <b>↗</b></span></button>
-          <button class="package-card" data-amount="400" type="button"><span class="package-tag">Popular</span><span class="package-icon" aria-hidden="true"><img src="assets/images/robuxlogo1.png" alt=""></span><strong>400 Robux</strong><span class="package-sub">Paquete de referencia</span><span class="package-action">Ver detalles <b>↗</b></span></button>
-          <button class="package-card" data-amount="500" type="button"><span class="package-tag">Destacado</span><span class="package-icon" aria-hidden="true"><img src="assets/images/robuxlogo1.png" alt=""></span><strong>500 Robux</strong><span class="package-sub">Paquete de referencia</span><span class="package-action">Ver detalles <b>↗</b></span></button>
-          <button class="package-card" data-amount="600" type="button"><span class="package-tag">Popular</span><span class="package-icon" aria-hidden="true"><img src="assets/images/robuxlogo1.png" alt=""></span><strong>600 Robux</strong><span class="package-sub">Paquete de referencia</span><span class="package-action">Ver detalles <b>↗</b></span></button>
-          <button class="package-card" data-amount="800" type="button"><span class="package-tag">Destacado</span><span class="package-icon" aria-hidden="true"><img src="assets/images/robuxlogo1.png" alt=""></span><strong>800 Robux</strong><span class="package-sub">Paquete de referencia</span><span class="package-action">Ver detalles <b>↗</b></span></button>
-          <button class="package-card" data-amount="1000" type="button"><span class="package-tag">Destacado</span><span class="package-icon" aria-hidden="true"><img src="assets/images/robuxlogo1.png" alt=""></span><strong>1.000 Robux</strong><span class="package-sub">Paquete de referencia</span><span class="package-action">Ver detalles <b>↗</b></span></button>
-          <button class="package-card" data-amount="1200" type="button"><span class="package-tag">Plus</span><span class="package-icon" aria-hidden="true"><img src="assets/images/robuxlogo1.png" alt=""></span><strong>1.200 Robux</strong><span class="package-sub">Paquete de referencia</span><span class="package-action">Ver detalles <b>↗</b></span></button>
-          <button class="package-card" data-amount="1500" type="button"><span class="package-tag">Plus</span><span class="package-icon" aria-hidden="true"><img src="assets/images/robuxlogo1.png" alt=""></span><strong>1.500 Robux</strong><span class="package-sub">Paquete de referencia</span><span class="package-action">Ver detalles <b>↗</b></span></button>
-          <button class="package-card" data-amount="1700" type="button"><span class="package-tag">Plus</span><span class="package-icon" aria-hidden="true"><img src="assets/images/robuxlogo1.png" alt=""></span><strong>1.700 Robux</strong><span class="package-sub">Paquete de referencia</span><span class="package-action">Ver detalles <b>↗</b></span></button>
-          <button class="package-card" data-amount="2000" type="button"><span class="package-tag">Plus</span><span class="package-icon" aria-hidden="true"><img src="assets/images/robuxlogo1.png" alt=""></span><strong>2.000 Robux</strong><span class="package-sub">Paquete de referencia</span><span class="package-action">Ver detalles <b>↗</b></span></button>
-          <button class="package-card" data-amount="2500" type="button"><span class="package-tag">Plus</span><span class="package-icon" aria-hidden="true"><img src="assets/images/robuxlogo1.png" alt=""></span><strong>2.500 Robux</strong><span class="package-sub">Paquete de referencia</span><span class="package-action">Ver detalles <b>↗</b></span></button>
-          <button class="package-card" data-amount="2800" type="button"><span class="package-tag">Plus</span><span class="package-icon" aria-hidden="true"><img src="assets/images/robuxlogo1.png" alt=""></span><strong>2.800 Robux</strong><span class="package-sub">Paquete de referencia</span><span class="package-action">Ver detalles <b>↗</b></span></button>
-          <button class="package-card" data-amount="3000" type="button"><span class="package-tag">Plus</span><span class="package-icon" aria-hidden="true"><img src="assets/images/robuxlogo1.png" alt=""></span><strong>3.000 Robux</strong><span class="package-sub">Paquete de referencia</span><span class="package-action">Ver detalles <b>↗</b></span></button>
-          <button class="package-card" data-amount="3500" type="button"><span class="package-tag">Plus</span><span class="package-icon" aria-hidden="true"><img src="assets/images/robuxlogo1.png" alt=""></span><strong>3.500 Robux</strong><span class="package-sub">Paquete de referencia</span><span class="package-action">Ver detalles <b>↗</b></span></button>
-          <button class="package-card" data-amount="4000" type="button"><span class="package-tag">Plus</span><span class="package-icon" aria-hidden="true"><img src="assets/images/robuxlogo1.png" alt=""></span><strong>4.000 Robux</strong><span class="package-sub">Paquete de referencia</span><span class="package-action">Ver detalles <b>↗</b></span></button>
-          <button class="package-card" data-amount="4500" type="button"><span class="package-tag">Plus</span><span class="package-icon" aria-hidden="true"><img src="assets/images/robuxlogo1.png" alt=""></span><strong>4.500 Robux</strong><span class="package-sub">Paquete de referencia</span><span class="package-action">Ver detalles <b>↗</b></span></button>
-          <button class="package-card" data-amount="5000" type="button"><span class="package-tag">Plus</span><span class="package-icon" aria-hidden="true"><img src="assets/images/robuxlogo1.png" alt=""></span><strong>5.000 Robux</strong><span class="package-sub">Paquete de referencia</span><span class="package-action">Ver detalles <b>↗</b></span></button>
-          <button class="package-card" data-amount="7500" type="button"><span class="package-tag">Máximo</span><span class="package-icon" aria-hidden="true"><img src="assets/images/robuxlogo1.png" alt=""></span><strong>7.500 Robux</strong><span class="package-sub">Paquete de referencia</span><span class="package-action">Ver detalles <b>↗</b></span></button>
+          <button class="package-card" data-amount="50" type="button"><span class="package-tag">Inicial</span><span class="package-icon" aria-hidden="true"><img loading="lazy" decoding="async" src="assets/images/robuxlogo1.png" alt=""></span><strong>50 Robux</strong><span class="package-sub">Paquete de referencia</span><span class="package-action">Ver detalles <b>↗</b></span></button>
+          <button class="package-card" data-amount="100" type="button"><span class="package-tag">Popular</span><span class="package-icon" aria-hidden="true"><img loading="lazy" decoding="async" src="assets/images/robuxlogo1.png" alt=""></span><strong>100 Robux</strong><span class="package-sub">Paquete de referencia</span><span class="package-action">Ver detalles <b>↗</b></span></button>
+          <button class="package-card" data-amount="150" type="button"><span class="package-tag">Inicial</span><span class="package-icon" aria-hidden="true"><img loading="lazy" decoding="async" src="assets/images/robuxlogo1.png" alt=""></span><strong>150 Robux</strong><span class="package-sub">Paquete de referencia</span><span class="package-action">Ver detalles <b>↗</b></span></button>
+          <button class="package-card" data-amount="200" type="button"><span class="package-tag">Popular</span><span class="package-icon" aria-hidden="true"><img loading="lazy" decoding="async" src="assets/images/robuxlogo1.png" alt=""></span><strong>200 Robux</strong><span class="package-sub">Paquete de referencia</span><span class="package-action">Ver detalles <b>↗</b></span></button>
+          <button class="package-card" data-amount="300" type="button"><span class="package-tag">Popular</span><span class="package-icon" aria-hidden="true"><img loading="lazy" decoding="async" src="assets/images/robuxlogo1.png" alt=""></span><strong>300 Robux</strong><span class="package-sub">Paquete de referencia</span><span class="package-action">Ver detalles <b>↗</b></span></button>
+          <button class="package-card" data-amount="400" type="button"><span class="package-tag">Popular</span><span class="package-icon" aria-hidden="true"><img loading="lazy" decoding="async" src="assets/images/robuxlogo1.png" alt=""></span><strong>400 Robux</strong><span class="package-sub">Paquete de referencia</span><span class="package-action">Ver detalles <b>↗</b></span></button>
+          <button class="package-card" data-amount="500" type="button"><span class="package-tag">Destacado</span><span class="package-icon" aria-hidden="true"><img loading="lazy" decoding="async" src="assets/images/robuxlogo1.png" alt=""></span><strong>500 Robux</strong><span class="package-sub">Paquete de referencia</span><span class="package-action">Ver detalles <b>↗</b></span></button>
+          <button class="package-card" data-amount="600" type="button"><span class="package-tag">Popular</span><span class="package-icon" aria-hidden="true"><img loading="lazy" decoding="async" src="assets/images/robuxlogo1.png" alt=""></span><strong>600 Robux</strong><span class="package-sub">Paquete de referencia</span><span class="package-action">Ver detalles <b>↗</b></span></button>
+          <button class="package-card" data-amount="800" type="button"><span class="package-tag">Destacado</span><span class="package-icon" aria-hidden="true"><img loading="lazy" decoding="async" src="assets/images/robuxlogo1.png" alt=""></span><strong>800 Robux</strong><span class="package-sub">Paquete de referencia</span><span class="package-action">Ver detalles <b>↗</b></span></button>
+          <button class="package-card" data-amount="1000" type="button"><span class="package-tag">Destacado</span><span class="package-icon" aria-hidden="true"><img loading="lazy" decoding="async" src="assets/images/robuxlogo1.png" alt=""></span><strong>1.000 Robux</strong><span class="package-sub">Paquete de referencia</span><span class="package-action">Ver detalles <b>↗</b></span></button>
+          <button class="package-card" data-amount="1200" type="button"><span class="package-tag">Plus</span><span class="package-icon" aria-hidden="true"><img loading="lazy" decoding="async" src="assets/images/robuxlogo1.png" alt=""></span><strong>1.200 Robux</strong><span class="package-sub">Paquete de referencia</span><span class="package-action">Ver detalles <b>↗</b></span></button>
+          <button class="package-card" data-amount="1500" type="button"><span class="package-tag">Plus</span><span class="package-icon" aria-hidden="true"><img loading="lazy" decoding="async" src="assets/images/robuxlogo1.png" alt=""></span><strong>1.500 Robux</strong><span class="package-sub">Paquete de referencia</span><span class="package-action">Ver detalles <b>↗</b></span></button>
+          <button class="package-card" data-amount="1700" type="button"><span class="package-tag">Plus</span><span class="package-icon" aria-hidden="true"><img loading="lazy" decoding="async" src="assets/images/robuxlogo1.png" alt=""></span><strong>1.700 Robux</strong><span class="package-sub">Paquete de referencia</span><span class="package-action">Ver detalles <b>↗</b></span></button>
+          <button class="package-card" data-amount="2000" type="button"><span class="package-tag">Plus</span><span class="package-icon" aria-hidden="true"><img loading="lazy" decoding="async" src="assets/images/robuxlogo1.png" alt=""></span><strong>2.000 Robux</strong><span class="package-sub">Paquete de referencia</span><span class="package-action">Ver detalles <b>↗</b></span></button>
+          <button class="package-card" data-amount="2500" type="button"><span class="package-tag">Plus</span><span class="package-icon" aria-hidden="true"><img loading="lazy" decoding="async" src="assets/images/robuxlogo1.png" alt=""></span><strong>2.500 Robux</strong><span class="package-sub">Paquete de referencia</span><span class="package-action">Ver detalles <b>↗</b></span></button>
+          <button class="package-card" data-amount="2800" type="button"><span class="package-tag">Plus</span><span class="package-icon" aria-hidden="true"><img loading="lazy" decoding="async" src="assets/images/robuxlogo1.png" alt=""></span><strong>2.800 Robux</strong><span class="package-sub">Paquete de referencia</span><span class="package-action">Ver detalles <b>↗</b></span></button>
+          <button class="package-card" data-amount="3000" type="button"><span class="package-tag">Plus</span><span class="package-icon" aria-hidden="true"><img loading="lazy" decoding="async" src="assets/images/robuxlogo1.png" alt=""></span><strong>3.000 Robux</strong><span class="package-sub">Paquete de referencia</span><span class="package-action">Ver detalles <b>↗</b></span></button>
+          <button class="package-card" data-amount="3500" type="button"><span class="package-tag">Plus</span><span class="package-icon" aria-hidden="true"><img loading="lazy" decoding="async" src="assets/images/robuxlogo1.png" alt=""></span><strong>3.500 Robux</strong><span class="package-sub">Paquete de referencia</span><span class="package-action">Ver detalles <b>↗</b></span></button>
+          <button class="package-card" data-amount="4000" type="button"><span class="package-tag">Plus</span><span class="package-icon" aria-hidden="true"><img loading="lazy" decoding="async" src="assets/images/robuxlogo1.png" alt=""></span><strong>4.000 Robux</strong><span class="package-sub">Paquete de referencia</span><span class="package-action">Ver detalles <b>↗</b></span></button>
+          <button class="package-card" data-amount="4500" type="button"><span class="package-tag">Plus</span><span class="package-icon" aria-hidden="true"><img loading="lazy" decoding="async" src="assets/images/robuxlogo1.png" alt=""></span><strong>4.500 Robux</strong><span class="package-sub">Paquete de referencia</span><span class="package-action">Ver detalles <b>↗</b></span></button>
+          <button class="package-card" data-amount="5000" type="button"><span class="package-tag">Plus</span><span class="package-icon" aria-hidden="true"><img loading="lazy" decoding="async" src="assets/images/robuxlogo1.png" alt=""></span><strong>5.000 Robux</strong><span class="package-sub">Paquete de referencia</span><span class="package-action">Ver detalles <b>↗</b></span></button>
+          <button class="package-card" data-amount="7500" type="button"><span class="package-tag">Máximo</span><span class="package-icon" aria-hidden="true"><img loading="lazy" decoding="async" src="assets/images/robuxlogo1.png" alt=""></span><strong>7.500 Robux</strong><span class="package-sub">Paquete de referencia</span><span class="package-action">Ver detalles <b>↗</b></span></button>
         </div>
         <div class="empty-state" id="empty-state" hidden>No encontramos paquetes con esa búsqueda. Prueba con otra cantidad.</div>
       <section class="details-panel" id="detalles" hidden aria-labelledby="details-title">
@@ -820,7 +770,7 @@
       <section class="package-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
         <button class="modal-close" id="modal-close" type="button" aria-label="Cerrar">×</button>
         <span class="modal-kicker">Ficha del paquete · demostración</span>
-        <div class="modal-orb" id="modal-orb" aria-hidden="true"><img src="assets/images/robuxlogo1.png" alt=""></div>
+        <div class="modal-orb" id="modal-orb" aria-hidden="true"><img loading="lazy" decoding="async" src="assets/images/robuxlogo1.png" alt=""></div>
         <h2 id="modal-title">Paquete de referencia</h2>
         <p id="modal-description">Esta ficha muestra cómo se vería la información de un paquete.</p>
         <div class="modal-detail"><span>Cantidad de referencia</span><strong id="modal-amount">500 Robux</strong></div>
@@ -833,7 +783,7 @@
     </div>
   </main>
 
-  <footer class="bottom"><div class="wrap foot"><img class="footer-logo" src="assets/images/afterstorelogo1.png" alt="Logo de Afterstore"><span>Tu espacio digital · <span id="year"></span></span><span>Una tienda en construcción.</span></div></footer>
+  <footer class="bottom"><div class="wrap foot"><img class="footer-logo" src="assets/images/afterstorelogo1.png" alt="Logo de Afterstore" loading="lazy" decoding="async"><span>Tu espacio digital · <span id="year"></span></span><span>Una tienda en construcción.</span></div></footer>
   <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@5/dist/email.min.js"></script>
   <script>
 
@@ -1001,7 +951,6 @@
       catalogNext.disabled=activeCatalogPage===catalogPages.length-1;
       catalogPageStatus.textContent=(activeCatalogPage+1)+' de '+catalogPages.length;
       catalogPages.forEach((page,i)=>{page.setAttribute('aria-hidden',String(i!==activeCatalogPage));page.inert=i!==activeCatalogPage;});
-      scheduleCatalogMeasure();
     }
     catalogPrev.addEventListener('click',()=>goToCatalogPage(activeCatalogPage-1));
     catalogNext.addEventListener('click',()=>goToCatalogPage(activeCatalogPage+1));
@@ -1014,7 +963,7 @@
     catalogViewport.addEventListener('pointerdown',event=>{
       if(event.pointerType==='mouse'&&event.button!==0)return;
       swipeStart={x:event.clientX,y:event.clientY,id:event.pointerId};
-    });
+    },{passive:true});
     catalogViewport.addEventListener('pointerup',event=>{
       if(!swipeStart||swipeStart.id!==event.pointerId)return;
       const dx=event.clientX-swipeStart.x,dy=event.clientY-swipeStart.y;
@@ -1024,7 +973,7 @@
         setTimeout(()=>{suppressSwipeClick=false;},350);
         goToCatalogPage(activeCatalogPage+(dx<0?1:-1));
       }
-    });
+    },{passive:true});
     catalogViewport.addEventListener('pointercancel',()=>{swipeStart=null;});
     catalogViewport.addEventListener('click',event=>{if(suppressSwipeClick){event.preventDefault();event.stopPropagation();suppressSwipeClick=false;}},true);
     goToCatalogPage(0);
