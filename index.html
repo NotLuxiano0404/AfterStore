@@ -844,6 +844,34 @@
     @media(max-width:600px){.loader-emblem{width:154px;height:132px}.loader-emblem img{width:120px;height:98px}.loader-ring-one{width:138px;height:64px}.loader-ring-two{width:116px;height:52px}.loader-wordmark{font-size:1.28rem}}
     @media(prefers-reduced-motion:reduce){.loader-content,.loader-emblem img,.loader-ring,.loader-progress i{animation:none!important}.loader-progress i{left:0;width:100%;opacity:.65}}
 
+
+    /* carrito de compras */
+    .cart-trigger{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:42px;padding:0 12px;border:1px solid #71324b;border-radius:12px;background:linear-gradient(145deg,#321020,#1b0b12);color:#fff2f5;font:inherit;font-size:.78rem;font-weight:800;letter-spacing:.02em;cursor:pointer;white-space:nowrap;transition:background .2s,border-color .2s,transform .2s}
+    .cart-trigger:hover,.cart-trigger[aria-expanded="true"]{background:#49172d;border-color:#ff91aa;transform:translateY(-1px)}
+    .cart-trigger svg,.add-to-cart svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+    .cart-count{display:grid;place-items:center;min-width:19px;height:19px;padding:0 5px;border-radius:99px;background:#e63862;color:white;font-size:.68rem;line-height:1}
+    .add-to-cart{width:100%;display:flex;align-items:center;justify-content:center;gap:9px;margin-top:12px;padding:13px 16px;border:0;border-radius:12px;background:linear-gradient(110deg,#e63862,#9d173d);color:white;font:inherit;font-weight:850;cursor:pointer;box-shadow:0 8px 22px #d3264f30}
+    .add-to-cart:hover{filter:brightness(1.12)}
+    .cart-backdrop{position:fixed;inset:0;z-index:90;display:flex;justify-content:flex-end;background:#080307c9;backdrop-filter:blur(5px)}
+    .cart-backdrop[hidden]{display:none!important}
+    .cart-panel{width:min(100%,430px);height:100%;display:flex;flex-direction:column;padding:25px 22px 20px;border-left:1px solid #71324b;background:radial-gradient(circle at 80% 0%,#461329,#1a0a11 48%);box-shadow:-20px 0 70px #0008;overflow:hidden}
+    .cart-header{display:flex;align-items:center;justify-content:space-between;gap:15px;padding-bottom:18px;border-bottom:1px solid #ffffff18}
+    .cart-header h2{margin:5px 0 0;font-size:1.55rem}
+    .cart-close{width:38px;height:38px;border:1px solid #71324b;border-radius:50%;background:#2b101c;color:white;font-size:1.6rem;cursor:pointer}
+    .cart-items{flex:1;overflow:auto;padding:15px 2px}
+    .cart-empty{padding:35px 12px;text-align:center;color:#c9aeb6;border:1px dashed #71324b;border-radius:14px}
+    .cart-item{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 12px;margin-bottom:9px;border:1px solid #54243a;border-radius:13px;background:#260e1a}
+    .cart-item-info{display:flex;flex-direction:column;gap:3px}
+    .cart-item-info strong{color:#fff;font-size:.98rem}
+    .cart-item-info span{color:#c9aeb6;font-size:.76rem}
+    .cart-item-quantity{flex:none;padding:6px 9px;border-radius:99px;background:#d3264f24;color:#ff9bb2;font-size:.78rem;font-weight:850}
+    .cart-footer{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:16px;border-top:1px solid #ffffff20}
+    .cart-footer span{color:#f7dce4;font-size:.86rem;font-weight:750}
+    .cart-clear{padding:10px 13px;border:1px solid #71324b;border-radius:10px;background:#2a101c;color:#ffb1c2;font:inherit;font-size:.78rem;font-weight:850;text-transform:uppercase;cursor:pointer}
+    .cart-clear:hover{border-color:#ff91aa;background:#3a1426}
+    .cart-note{margin:14px 0 0;color:#b99aa5;font-size:.72rem;line-height:1.5}
+    @media(max-width:760px){.nav-tools{gap:7px}.cart-trigger{min-height:40px;padding:0 9px;font-size:.72rem}.cart-trigger svg{width:18px;height:18px}.cart-panel{width:100%;max-width:460px;padding:21px 17px 17px}}
+    @media(max-width:360px){.cart-trigger{gap:5px;padding:0 7px}.cart-trigger span{font-size:.66rem}.nav-tools{gap:5px}.menu{padding:8px 9px}}
   </style>
 </head>
 <body>
@@ -857,6 +885,10 @@
       </a>
       <div class="nav-tools">
         <button class="menu" id="menu" aria-expanded="false" aria-controls="links" aria-label="Abrir menú">Menú</button>
+        <button type="button" class="cart-trigger" id="cart-trigger" aria-label="Abrir carrito de compras" aria-controls="shopping-cart" aria-expanded="false" title="Carrito de compras">
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 4h2l2.1 10.1a2 2 0 0 0 2 1.6h8.8a2 2 0 0 0 1.9-1.4L22 8H6"/><path d="M9 19.5a1 1 0 1 0 0 .01M18 19.5a1 1 0 1 0 0 .01"/></svg>
+          <span>carrito</span><b class="cart-count" id="cart-count" aria-live="polite">0</b>
+        </button>
         <button type="button" class="accessibility-trigger" id="accessibility-trigger" aria-expanded="false" aria-controls="accessibility-panel" aria-label="Abrir ajustes de accesibilidad" title="Ajustes de accesibilidad">
           <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 8.2a3.8 3.8 0 1 0 0 7.6 3.8 3.8 0 0 0 0-7.6Z"/><path d="m19.4 13.5 1.1.8-1.1 1.9-1.3-.5a7.8 7.8 0 0 1-1.4.8l-.2 1.4h-2.2l-.4-1.3a7.8 7.8 0 0 1-1.7 0l-.8 1.1-1.9-1.1.5-1.3a7.8 7.8 0 0 1-.8-1.4l-1.4-.2v-2.2l1.3-.4a7.8 7.8 0 0 1 0-1.7l-1.1-.8 1.1-1.9 1.3.5a7.8 7.8 0 0 1 1.4-.8l.2-1.4h2.2l.4 1.3a7.8 7.8 0 0 1 1.7 0l.8-1.1 1.9 1.1-.5 1.3a7.8 7.8 0 0 1 .8 1.4l1.4.2v2.2l-1.3.4a7.8 7.8 0 0 1 0 1.7Z"/></svg>
         </button>
@@ -1013,7 +1045,25 @@
          <div class="modal-detail"><span>Precio</span><strong class="demo-status">Productos ficticios sin precio</strong></div>
         <div class="modal-detail"><span>Estado</span><strong class="demo-status">Solo demostración</strong></div>
         <button class="favorite-action" id="favorite-toggle" type="button" aria-pressed="false">☆ Guardar en favoritos</button>
+        <button class="add-to-cart" id="add-to-cart" type="button">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2l2.1 10.1a2 2 0 0 0 2 1.6h8.8a2 2 0 0 0 1.9-1.4L22 8H6"/><path d="M9 19.5a1 1 0 1 0 0 .01M18 19.5a1 1 0 1 0 0 .01"/></svg>
+          añadir al carrito
+        </button>
         <div class="modal-footnote">No está disponible para su compra desde esta página. Consulta los canales oficiales de la plataforma para conocer las opciones autorizadas.</div>
+      </section>
+    </div>
+    <div class="cart-backdrop" id="shopping-cart" hidden>
+      <section class="cart-panel" role="dialog" aria-modal="true" aria-labelledby="cart-title">
+        <div class="cart-header">
+          <div><span class="modal-kicker">tu selección</span><h2 id="cart-title">carrito de compras</h2></div>
+          <button class="cart-close" id="cart-close" type="button" aria-label="Cerrar carrito">×</button>
+        </div>
+        <div class="cart-items" id="cart-items" aria-live="polite"></div>
+        <div class="cart-footer">
+          <span id="cart-summary">0 artículos</span>
+          <button class="cart-clear" id="cart-clear" type="button">vaciar carrito</button>
+        </div>
+        <p class="cart-note">carrito de demostración. los paquetes no están disponibles para compra desde esta página.</p>
       </section>
     </div>
   </main>
@@ -1408,6 +1458,61 @@
     const suggestions=document.getElementById('suggestions');
     const modal=document.getElementById('package-modal');
     const closeModal=document.getElementById('modal-close');
+    const cartTrigger=document.getElementById('cart-trigger');
+    const cartBackdrop=document.getElementById('shopping-cart');
+    const cartClose=document.getElementById('cart-close');
+    const cartItemsNode=document.getElementById('cart-items');
+    const cartCountNode=document.getElementById('cart-count');
+    const cartSummaryNode=document.getElementById('cart-summary');
+    const cart=[];
+    const cartNumberFormat=n=>Number(n).toLocaleString('es-CO');
+    function renderCart(){
+      const total=cart.reduce((sum,item)=>sum+item.quantity,0);
+      cartCountNode.textContent=String(total);
+      cartSummaryNode.textContent=total+' '+(total===1?'artículo':'artículos');
+      cartItemsNode.replaceChildren();
+      if(!cart.length){
+        const emptyMessage=document.createElement('p');
+        emptyMessage.className='cart-empty';
+        emptyMessage.textContent='todavía no has añadido paquetes.';
+        cartItemsNode.append(emptyMessage);
+        return;
+      }
+      cart.forEach(item=>{
+        const row=document.createElement('article');
+        row.className='cart-item';
+        const info=document.createElement('div');
+        info.className='cart-item-info';
+        const title=document.createElement('strong');
+        title.textContent=cartNumberFormat(item.amount)+' Robux';
+        const description=document.createElement('span');
+        description.textContent='paquete de demostración';
+        info.append(title,description);
+        const quantity=document.createElement('span');
+        quantity.className='cart-item-quantity';
+        quantity.textContent='cantidad: '+item.quantity;
+        row.append(info,quantity);
+        cartItemsNode.append(row);
+      });
+    }
+    function openCart(){
+      renderCart();
+      cartBackdrop.hidden=false;
+      cartTrigger.setAttribute('aria-expanded','true');
+      document.body.style.overflow='hidden';
+      cartClose.focus();
+    }
+    function closeCart(){
+      cartBackdrop.hidden=true;
+      cartTrigger.setAttribute('aria-expanded','false');
+      document.body.style.overflow=modal.hidden?'':'hidden';
+      cartTrigger.focus();
+    }
+    cartTrigger.addEventListener('click',openCart);
+    cartClose.addEventListener('click',closeCart);
+    cartBackdrop.addEventListener('click',event=>{if(event.target===cartBackdrop)closeCart();});
+    // el botón "vaciar carrito" se muestra, pero no ejecuta ninguna acción.
+    renderCart();
     const interest={};
     const numberFormat=n=>Number(n).toLocaleString('es-CO');
     function updateSuggestions(){
@@ -1436,12 +1541,26 @@
       document.getElementById('modal-description').textContent='Ficha demostrativa del paquete de '+numberFormat(amount)+' Robux. Aquí se mostrarían sus características y condiciones cuando exista una oferta autorizada.';
       modal.hidden=false;document.body.style.overflow='hidden';closeModal.focus();updateSuggestions();
     }
+    document.getElementById('add-to-cart').addEventListener('click',()=>{
+      if(!activePackage)return;
+      const existing=cart.find(item=>item.amount===activePackage);
+      if(existing)existing.quantity++;
+      else cart.push({amount:activePackage,quantity:1});
+      renderCart();
+      const addButton=document.getElementById('add-to-cart');
+      addButton.textContent='añadido al carrito';
+      window.setTimeout(()=>{addButton.textContent='añadir al carrito';},1400);
+    });
     cards.forEach(card=>card.addEventListener('click',()=>openPackage(card)));
     search.addEventListener('input',filterPackages);
     function hideModal(){modal.hidden=true;document.body.style.overflow='';}
     closeModal.addEventListener('click',hideModal);
     modal.addEventListener('click',event=>{if(event.target===modal)hideModal();});
-    document.addEventListener('keydown',event=>{if(event.key==='Escape'&&!modal.hidden)hideModal();if(event.key==='/'&&document.activeElement!==search){event.preventDefault();search.focus();}});
+    document.addEventListener('keydown',event=>{
+      if(event.key==='Escape'&&!cartBackdrop.hidden){closeCart();return;}
+      if(event.key==='Escape'&&!modal.hidden)hideModal();
+      if(event.key==='/'&&document.activeElement!==search){event.preventDefault();search.focus();}
+    });
     filterPackages();
   </script>
   <script>
