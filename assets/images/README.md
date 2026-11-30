@@ -17,7 +17,6 @@ esta carpeta contiene las imágenes utilizadas por la interfaz del sitio.
 | `genshinlogo.png` | logotipo de Genshin Impact utilizado en la tarjeta de Genesis Crystals y en su página de categoría. |
 | `genshinlogo.jpg` | variante adicional del logotipo de Genshin Impact, conservada como recurso alternativo. |
 | `genshinbanner.jpeg` | imagen de fondo de la tarjeta de Genesis Crystals. |
-| `images (3).png` | logotipo asignado a la categoría FC Points (EA Sports FC). |
 
 | ` afterstorebackground1.jpeg` | fondo fotográfico de la portada y del catálogo. el nombre del archivo contiene un espacio inicial; las rutas css lo representan como `%20afterstorebackground1.jpeg`. |
 
