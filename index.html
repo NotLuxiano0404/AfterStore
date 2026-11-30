@@ -903,6 +903,26 @@
     .checkout-result[hidden]{display:none!important}
     @media(max-width:420px){.checkout-panel{padding:23px 16px 18px}.payment-choice,.network-choice{font-size:.78rem}}
 
+  
+    /* pantallas de progreso y confirmación: flujo 100 % simulado */
+    .demo-flow{position:fixed;inset:0;z-index:120;display:grid;place-items:center;overflow-y:auto;padding:20px;background:radial-gradient(circle at 50% 15%,#4a142b,#10070a 62%)}
+    .demo-flow[hidden]{display:none!important}
+    .demo-flow-card{width:min(100%,520px);padding:clamp(24px,5vw,42px);border:1px solid #71324b;border-radius:25px;background:linear-gradient(155deg,#24101a,#16090e);box-shadow:0 25px 90px #0009;text-align:center}
+    .demo-flow-icon{width:88px;height:88px;margin:0 auto 22px;display:grid;place-items:center;border:1px solid #a83a5a;border-radius:25px;background:#351020;color:#ff91aa;box-shadow:0 12px 34px #d3264f30}
+    .demo-flow-icon svg{width:48px;height:48px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+    .demo-flow-card h2{margin:0 0 12px;font-size:clamp(1.45rem,5vw,2rem);line-height:1.2}
+    .demo-flow-card p{margin:0 auto 18px;max-width:410px;color:#c9aeb6}
+    .demo-flow-note{font-size:.82rem!important;color:#e8cbd4!important}
+    .demo-flow-spinner{width:34px;height:34px;margin:22px auto 0;border:3px solid #71324b;border-top-color:#ff91aa;border-radius:50%;animation:demo-spin .85s linear infinite}
+    @keyframes demo-spin{to{transform:rotate(360deg)}}
+    .demo-email-form{display:grid;gap:12px;margin-top:20px;text-align:left}
+    .demo-email-form label{font-size:.85rem;font-weight:750;color:#f4dce3}
+    .demo-email-form input{width:100%;min-height:48px;margin-top:7px;padding:11px 13px;border:1px solid #71324b;border-radius:11px;background:#10070a;color:white;font:inherit}
+    .demo-email-form input:focus{outline:2px solid #ff91aa;outline-offset:2px}
+    .demo-email-form button,.demo-flow-done{min-height:47px;padding:11px 18px;border:0;border-radius:11px;background:linear-gradient(110deg,#e63862,#9d173d);color:white;font:inherit;font-weight:850;cursor:pointer}
+    .demo-flow-error{min-height:1.3em;color:#ff9bb2;font-size:.8rem}
+    @media(prefers-reduced-motion:reduce){.demo-flow-spinner{animation:none;border-top-color:#ff91aa}}
+
   </style>
 </head>
 <body>
@@ -943,7 +963,7 @@
       <div class="hero-copy">
         <span class="hero-brand">AFTERSTORE</span>
         <h1>Lo digital, <span>más simple.</span></h1>
-        <p class="lead">Bienvenido a Afterstore. Un espacio para descubrir productos digitales autorizados, conocer novedades y encontrar información clara antes de elegir.</p>
+        <p class="lead">Bienvenido a Afterstore, un espacio para descubrir productos digitales de referencia, conocer novedades y encontrar información clara antes de elegir.</p>
         <div class="actions"><a class="primary" id="open-catalog" href="#catalogo">Ver catálogo <span class="button-arrow" aria-hidden="true">→</span></a></div>
       </div>
       <div class="visual" aria-label="Logotipo de Afterstore"><img class="hero-logo" src="assets/images/afterstorelogo1.png" alt="Logo de Afterstore"></div>
@@ -951,7 +971,7 @@
     <section id="catalogo" class="catalog-section" hidden>
       <button class="catalog-back" id="catalog-back" type="button" aria-label="Volver a la introducción"><span aria-hidden="true">←</span> Volver</button>
       <div class="catalog-brand"><img src="assets/images/afterstorelogo1.png" alt=""><span class="hero-brand">AFTERSTORE</span></div>
-      <div class="category-search-wrap"><label class="category-search" for="category-search"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8" stroke="currentColor" stroke-width="1.8"/><path d="m16 16 4.5 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><input id="category-search" type="search" placeholder="Buscar categorías..." autocomplete="off"></label><p id="category-empty" hidden>No se encontraron categorías.</p></div>
+      <div class="category-search-wrap"><label class="category-search" for="category-search"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8" stroke="currentColor" stroke-width="1.8"/><path d="m16 16 4.5 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><input id="category-search" type="search" placeholder="Buscar categorías…" autocomplete="off"></label><p id="category-empty" hidden>No se encontraron categorías.</p></div>
       <div class="wrap catalog-shared-heading"><div class="section-head"><span class="kicker">Catálogo y más</span><h2>Explora el <span class="catalog-gradient">catálogo y mucho más.</span></h2><p>Descubre plataformas, juegos, nuevas categorías y próximas novedades: aquí encontrarás mucho más que el catálogo.</p></div></div>
       <div class="catalog-pages-viewport" id="catalog-pages-viewport" tabindex="0" aria-label="Páginas del catálogo. Usa las flechas izquierda y derecha para cambiar de página.">
         <div class="catalog-pages-track" id="catalog-pages-track">
@@ -1078,7 +1098,7 @@
         <button class="favorite-star" id="favorite-toggle" type="button" aria-label="Añadir a favoritos" aria-pressed="false" title="Añadir a favoritos"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m12 2.8 2.85 5.78 6.38.93-4.62 4.5 1.09 6.35L12 17.36l-5.7 3 1.09-6.35-4.62-4.5 6.38-.93L12 2.8Z"/></svg></button>
         <button class="add-to-cart" id="add-to-cart" type="button">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2l2.1 10.1a2 2 0 0 0 2 1.6h8.8a2 2 0 0 0 1.9-1.4L22 8H6"/><path d="M9 19.5a1 1 0 1 0 0 .01M18 19.5a1 1 0 1 0 0 .01"/></svg>
-          añadir al carrito
+          Añadir al carrito
         </button>
         <button class="add-to-cart" id="checkout-next" type="button">siguiente</button>
       </section>
@@ -1089,7 +1109,7 @@
         <span class="modal-kicker">proceso de demostración</span>
         <h2 id="checkout-title">confirmación ficticia</h2>
         <p class="checkout-intro" id="checkout-package">paquete seleccionado</p>
-        <p class="checkout-disclaimer">simulación universitaria: no se realiza ningún cobro. no escribas datos reales. los datos de tarjeta son valores de muestra fijos y no se envía ni guarda información.</p>
+        <p class="checkout-disclaimer">Simulación universitaria: no se realiza ningún cobro. No introduzcas datos reales. Los datos de tarjeta son valores de muestra fijos; no se envía ni se guarda información.</p>
         <div class="payment-choices" role="group" aria-label="método de pago">
           <button class="payment-choice" id="pay-quine" type="button" aria-pressed="true">quine</button>
           <button class="payment-choice" id="pay-card" type="button" aria-pressed="false">tarjeta de crédito o débito</button>
@@ -1135,6 +1155,46 @@
         </form>
       </section>
     </div>
+    <div class="demo-flow" id="demo-flow" hidden>
+      <section class="demo-flow-card" role="dialog" aria-modal="true" aria-labelledby="demo-flow-title">
+        <div class="demo-flow-icon" aria-hidden="true">
+          <svg viewBox="0 0 48 48"><path d="M5 13h5l4 21h21l5-16H12"/><path d="M18 19v10m6-10v10m6-10v10"/><circle cx="18" cy="39" r="2"/><circle cx="33" cy="39" r="2"/></svg>
+        </div>
+        <div id="demo-stage-payment">
+          <span class="modal-kicker">simulación de pago</span>
+          <h2 id="demo-flow-title">Procesando el pago ficticio...</h2>
+          <p>Esta operación es una demostración y podría tardar unos minutos.</p>
+          <p class="demo-flow-note">No se está realizando ningún cobro real.</p>
+          <div class="demo-flow-spinner" aria-hidden="true"></div>
+        </div>
+        <div id="demo-stage-email" hidden>
+          <span class="modal-kicker">siguiente paso</span>
+          <h2>Introduce el correo electrónico ficticio al que quieres que llegue el producto ficticio.</h2>
+          <p>Utiliza únicamente una dirección de prueba terminada en <strong>@example.test</strong>. No introduzcas tu correo personal.</p>
+          <form class="demo-email-form" id="demo-email-form" novalidate>
+            <label for="demo-email">Correo electrónico ficticio</label>
+            <input id="demo-email" type="email" autocomplete="off" placeholder="usuario@example.test" required>
+            <span class="demo-flow-error" id="demo-email-error" role="alert"></span>
+            <button type="submit">Siguiente</button>
+          </form>
+        </div>
+        <div id="demo-stage-processing" hidden>
+          <span class="modal-kicker">verificación de prueba</span>
+          <h2>Procesando la información...</h2>
+          <p>La simulación podría tardar unos minutos.</p>
+          <div class="demo-flow-spinner" aria-hidden="true"></div>
+        </div>
+        <div id="demo-stage-done" hidden>
+          <div class="demo-flow-icon" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="m10 25 9 9 19-21"/></svg></div>
+          <span class="modal-kicker">proceso finalizado</span>
+          <h2>¡Información procesada correctamente!</h2>
+          <p>La simulación ha finalizado. No se realizará ningún cobro ni se enviará ningún producto real.</p>
+          <p class="demo-flow-note">El correo ficticio se utilizó únicamente para esta demostración y no se guardó.</p>
+          <p><strong>¡Gracias por confiar en Afterstore!</strong></p>
+          <button class="demo-flow-done" id="demo-flow-done" type="button">Finalizar</button>
+        </div>
+      </section>
+    </div>
     <div class="cart-backdrop" id="shopping-cart" hidden>
       <section class="cart-panel" role="dialog" aria-modal="true" aria-labelledby="cart-title">
         <div class="cart-header">
@@ -1146,7 +1206,7 @@
           <span id="cart-summary">0 artículos</span>
           <button class="cart-clear" id="cart-clear" type="button">vaciar carrito</button>
         </div>
-        <p class="cart-note">carrito de demostración. los paquetes no están disponibles para compra desde esta página.</p>
+        <p class="cart-note">Carrito de demostración. Los paquetes no están disponibles para su compra desde esta página.</p>
       </section>
     </div>
   </main>
@@ -1557,7 +1617,7 @@
       if(!cart.length){
         const emptyMessage=document.createElement('p');
         emptyMessage.className='cart-empty';
-        emptyMessage.textContent='todavía no has añadido paquetes.';
+        emptyMessage.textContent='Todavía no has añadido paquetes.';
         cartItemsNode.append(emptyMessage);
         return;
       }
@@ -1569,11 +1629,11 @@
         const title=document.createElement('strong');
         title.textContent=cartNumberFormat(item.amount)+' Robux';
         const description=document.createElement('span');
-        description.textContent='paquete de demostración';
+        description.textContent='Paquete de demostración';
         info.append(title,description);
         const quantity=document.createElement('span');
         quantity.className='cart-item-quantity';
-        quantity.textContent='cantidad: '+item.quantity;
+        quantity.textContent='Cantidad: '+item.quantity;
         row.append(info,quantity);
         cartItemsNode.append(row);
       });
@@ -1631,7 +1691,7 @@
       else cart.push({amount:activePackage,quantity:1});
       renderCart();
       const addButton=document.getElementById('add-to-cart');
-      addButton.textContent='añadido al carrito';
+      addButton.textContent='Añadido al carrito';
       window.setTimeout(()=>{addButton.textContent='añadir al carrito';},1400);
     });
 
@@ -1684,6 +1744,32 @@
     checkoutClose.addEventListener('click',()=>closeCheckout(false));
     checkoutBack.addEventListener('click',()=>closeCheckout(true));
     checkoutBackdrop.addEventListener('click',event=>{if(event.target===checkoutBackdrop)closeCheckout(false);});
+    const demoFlow=document.getElementById('demo-flow');
+    const demoStages=['demo-stage-payment','demo-stage-email','demo-stage-processing','demo-stage-done'].map(id=>document.getElementById(id));
+    const demoEmailForm=document.getElementById('demo-email-form');
+    const demoEmail=document.getElementById('demo-email');
+    const demoEmailError=document.getElementById('demo-email-error');
+    let demoTimer=null;
+    function showDemoStage(index){
+      demoStages.forEach((stage,i)=>stage.hidden=i!==index);
+    }
+    function startDemoFlow(){
+      checkoutBackdrop.hidden=true;
+      demoFlow.hidden=false;
+      document.body.style.overflow='hidden';
+      showDemoStage(0);
+      window.clearTimeout(demoTimer);
+      demoTimer=window.setTimeout(()=>{
+        showDemoStage(1);
+        demoEmail.focus();
+      },15000);
+    }
+    function finishDemoFlow(){
+      window.clearTimeout(demoTimer);
+      demoFlow.hidden=true;
+      document.body.style.overflow='';
+      hideModal();
+    }
     checkoutForm.addEventListener('submit',event=>{
       event.preventDefault();
       if(paymentMethod==='quine'){
@@ -1692,13 +1778,25 @@
         const doc=document.getElementById('quine-document');
         if(!/^Q-0{10}$/.test(number.value.trim())||!name.value.trim()||!/^DOC-0{6}$/.test(doc.value.trim())){
           checkoutResult.hidden=false;
-          checkoutResult.textContent='revisa los campos: usa Q-0000000000 y DOC-000000, además de un nombre inventado.';
+          checkoutResult.textContent='Revisa los campos: utiliza Q-0000000000 y DOC-000000, además de un nombre inventado.';
           return;
         }
       }
-      checkoutResult.hidden=false;
-      checkoutResult.textContent='¡demostración completada! método: '+(paymentMethod==='quine'?'quine':'tarjeta '+cardNetwork)+'. no se realizó ningún pago.';
+      startDemoFlow();
     });
+    demoEmailForm.addEventListener('submit',event=>{
+      event.preventDefault();
+      const address=demoEmail.value.trim().toLowerCase();
+      if(!/^[a-z0-9._%+-]+@example\.test$/.test(address)){
+        demoEmailError.textContent='Introduce un correo de prueba válido que termine en @example.test.';
+        demoEmail.focus();
+        return;
+      }
+      demoEmailError.textContent='';
+      showDemoStage(2);
+      demoTimer=window.setTimeout(()=>showDemoStage(3),15000);
+    });
+    document.getElementById('demo-flow-done').addEventListener('click',finishDemoFlow);;
 
         cards.forEach(card=>card.addEventListener('click',()=>openPackage(card)));
     search.addEventListener('input',filterPackages);
@@ -1706,6 +1804,7 @@
     closeModal.addEventListener('click',hideModal);
     modal.addEventListener('click',event=>{if(event.target===modal)hideModal();});
     document.addEventListener('keydown',event=>{
+      if(event.key==='Escape'&&!demoFlow.hidden){window.clearTimeout(demoTimer);finishDemoFlow();return;}
       if(event.key==='Escape'&&!checkoutBackdrop.hidden){closeCheckout(false);return;}
       if(event.key==='Escape'&&!cartBackdrop.hidden){closeCart();return;}
       if(event.key==='Escape'&&!modal.hidden)hideModal();
