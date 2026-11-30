@@ -1,4 +1,4 @@
-# AfterStore
+# AfterStore.  
 
 sitio web responsive de afterstore, desarrollado con html, css y javascript. presenta la identidad visual del proyecto, un catálogo demostrativo, información de plataformas y herramientas de navegación.
 
