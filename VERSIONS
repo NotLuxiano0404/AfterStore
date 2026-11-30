@@ -131,4 +131,6 @@ NOTAS
 - afterstore mantiene su carácter informativo y demostrativo.
 
 
-v7.1 - corrección del desplazamiento vertical del catálogo, altura idéntica para las cuatro páginas y ajuste de los indicadores para situarlos más cerca del contenido, justo debajo del área de categorías.
+v7.1 - correcciones de desplazamiento y altura del carrusel, con los indicadores de navegación situados debajo del contenido de categorías.
+
+v7.2 - reorganización del carrusel a tres páginas; traslado del centro de información oficial al menú; encabezado compartido por todas las páginas; controles del carrusel con posición fija según la altura de la primera página; y traslado de los ajustes de accesibilidad a un botón de engranaje junto al menú.
