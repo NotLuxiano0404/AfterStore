@@ -1632,7 +1632,7 @@
       const modalOrbImage=modalOrb.querySelector('img');
       modalOrb.setAttribute('aria-label',numberFormat(amount)+' '+game);
       if(game==='V-Bucks'){
-        modalOrbImage.hidden=true;
+        if(modalOrbImage)modalOrbImage.hidden=true;
         modalOrb.textContent='V';
         modalOrb.classList.add('vbucks-icon');
       }else{
