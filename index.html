@@ -993,12 +993,7 @@
         </div>
         <div class="category-grid"><button class="category-tile" data-category-type="platform" id="roblox-category" data-official-key="roblox" type="button" aria-controls="roblox" aria-expanded="false" aria-pressed="false"><span class="category-badge">Popular</span><span class="category-label">Plataforma</span><img loading="lazy" decoding="async" class="roblox-category-logo" src="assets/images/robloxlogo1.png" alt="Roblox"><span id="roblox-category-hint">Ver los 22 paquetes <b>↗</b></span></button><button class="category-tile category-more-trigger" id="more-categories-trigger" type="button" aria-controls="more-categories-panel" aria-expanded="false" aria-pressed="false"><span class="category-badge">Explora más</span><span class="category-label">Nuevas categorías</span><span class="more-categories-symbol" aria-hidden="true">✦</span><strong>TOCA PARA VER MÁS CATEGORÍAS</strong><span>Descubre más monedas y universos de videojuegos.</span></button><div id="more-categories-panel" class="more-categories-panel" hidden aria-label="Más categorías"><div class="more-categories-grid"><article class="more-category-card category-tile"><span class="category-badge">Moneda virtual</span><span class="category-label">Fortnite</span><strong>V-Bucks</strong><span>Moneda del juego</span></article><article class="more-category-card category-tile"><span class="category-badge">Moneda virtual</span><span class="category-label">Minecraft</span><strong>Minecoins</strong><span>Moneda del juego</span></article><article class="more-category-card category-tile"><span class="category-badge">Moneda virtual</span><span class="category-label">Genshin Impact</span><strong>Genesis Crystals</strong><span>Moneda del juego</span></article><article class="more-category-card category-tile"><span class="category-badge">Moneda virtual</span><span class="category-label">EA Sports FC</span><strong>FC Points</strong><span>Moneda del juego</span></article></div></div></div>
       </div>
-      <div class="catalog-page-controls" aria-label="Controles de páginas">
-        <button type="button" class="catalog-page-arrow" id="catalog-page-prev" aria-label="Página anterior" disabled>←</button>
-        <div class="catalog-page-dots" id="catalog-page-dots" role="group" aria-label="Seleccionar página"></div>
-        <button type="button" class="catalog-page-arrow" id="catalog-page-next" aria-label="Página siguiente">→</button>
-        <span class="catalog-page-status" id="catalog-page-status" aria-live="polite">1 de 3</span>
-      </div>
+
             <div class="catalog-pages-viewport" id="catalog-pages-viewport" tabindex="0" aria-label="Páginas 1 a 3 del catálogo. Usa las flechas izquierda y derecha para cambiar de página.">
         <div class="catalog-pages-track" id="catalog-pages-track">
           <section class="catalog-page" aria-label="Página 2: vistos recientemente y tu espacio">
@@ -1016,6 +1011,13 @@
       </div>
       
 
+      <div class="catalog-page-controls" aria-label="Controles de páginas">
+        <button type="button" class="catalog-page-arrow" id="catalog-page-prev" aria-label="Página anterior" disabled>←</button>
+        <div class="catalog-page-dots" id="catalog-page-dots" role="group" aria-label="Seleccionar página"></div>
+        <button type="button" class="catalog-page-arrow" id="catalog-page-next" aria-label="Página siguiente">→</button>
+        <span class="catalog-page-status" id="catalog-page-status" aria-live="polite">1 de 3</span>
+      </div>
+      
               <div id="roblox" hidden>
         <div class="section-head category-detail-head"><span class="kicker">Categoría</span><h2 class="roblox-detail-title"><img loading="lazy" decoding="async" class="roblox-detail-logo" src="assets/images/robloxlogo1.png" alt="Roblox"></h2></div>
         <div class="catalog-toolbar">
@@ -1320,7 +1322,7 @@
     links.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{links.classList.remove('open');menu.setAttribute('aria-expanded','false');}));
     document.getElementById('year').textContent=new Date().getFullYear();
 
-    // navegación por páginas del catálogo: gesto táctil, ratón, teclado y puntos
+    // navegación por páginas del catálogo: los filtros y controles quedan fijos; solo se deslizan las páginas.
     const catalogViewport=document.getElementById('catalog-pages-viewport');
     const catalogTrack=document.getElementById('catalog-pages-track');
     const robloxPanel=document.getElementById('roblox');
@@ -1332,10 +1334,9 @@
     firstCatalogPage.setAttribute('aria-label','Página 1: Roblox y más categorías');
     const firstPageWrap=document.createElement('div');
     firstPageWrap.className='wrap';
-    firstPageWrap.append(categoryFilters,categoryGrid);
+    firstPageWrap.append(categoryGrid);
     firstCatalogPage.append(firstPageWrap,robloxPanel);
     catalogTrack.prepend(firstCatalogPage);
-    categoryWrap.remove();
     const catalogPages=[...catalogTrack.querySelectorAll('.catalog-page')];
     function equalizeCatalogPages(){
       catalogViewport.hidden=false;
