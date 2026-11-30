@@ -4,6 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#17070c">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" type="image/svg+xml" href="./assets/icons/afterstore-app.svg">
   <link rel="icon" type="image/png" sizes="any" href="assets/images/afterstorelogo1.png?v=2">
   <link rel="apple-touch-icon" href="assets/images/afterstorelogo1.png">
   <meta name="description" content="Afterstore: catálogo digital, novedades y atención.">
@@ -1219,6 +1224,13 @@
     modal.addEventListener('click',event=>{if(event.target===modal)hideModal();});
     document.addEventListener('keydown',event=>{if(event.key==='Escape'&&!modal.hidden)hideModal();if(event.key==='/'&&document.activeElement!==search){event.preventDefault();search.focus();}});
     filterPackages();
+  </script>
+  <script>
+    if ("serviceWorker" in navigator && location.protocol !== "file:") {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./service-worker.js").catch(error => console.warn("AfterStore: no se pudo activar el modo offline.", error));
+      }, { once: true });
+    }
   </script>
 </body>
 </html>

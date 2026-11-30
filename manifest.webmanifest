@@ -1,0 +1,19 @@
+{
+  "name": "AfterStore",
+  "short_name": "AfterStore",
+  "description": "Tu espacio digital: catálogo, novedades y atención.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#10070a",
+  "theme_color": "#17070c",
+  "icons": [
+    {
+      "src": "./assets/icons/afterstore-app.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
