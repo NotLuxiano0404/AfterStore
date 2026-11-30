@@ -928,6 +928,15 @@
       .more-category-card{min-height:202px;height:202px;padding:17px}
     }
 
+    .catalog-coming-soon{position:relative;isolation:isolate;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;width:min(900px,calc(100% - 48px));min-height:150px;margin:34px auto 46px;padding:28px 20px;overflow:hidden;text-align:center;border:1px solid #71334d;border-radius:22px;background:radial-gradient(ellipse at 50% 0%,#d3264f2b 0%,transparent 62%),linear-gradient(135deg,#24101b,#100910 72%);box-shadow:0 14px 38px #0005,inset 0 1px 0 #ffffff12}
+    .catalog-coming-soon::before,.catalog-coming-soon::after{content:"";position:absolute;z-index:-1;width:170px;height:170px;border:1px solid #ff91aa24;border-radius:50%;pointer-events:none}
+    .catalog-coming-soon::before{left:-92px;top:-100px;box-shadow:0 0 0 18px #ff91aa08,0 0 0 38px #ff91aa06}
+    .catalog-coming-soon::after{right:-92px;bottom:-112px;box-shadow:0 0 0 18px #ff91aa08,0 0 0 38px #ff91aa06}
+    .catalog-coming-soon .coming-soon-spark{color:#ff91aa;font-size:1.15rem;letter-spacing:.55em;margin-right:-.55em;text-shadow:0 0 18px #ff91aa88}
+    .catalog-coming-soon strong{font-family:Georgia,"Times New Roman",serif;font-size:clamp(1.1rem,3.2vw,1.65rem);font-weight:700;letter-spacing:.13em;line-height:1.35;color:#fff1f5;text-shadow:0 0 22px #d3264f66}
+    .catalog-coming-soon span:last-child{color:#c9aeb6;font-size:.78rem;letter-spacing:.16em;text-transform:uppercase}
+    @media(max-width:600px){.catalog-coming-soon{width:calc(100% - 24px);min-height:132px;margin:24px auto 32px;padding:23px 14px;border-radius:17px}.catalog-coming-soon strong{letter-spacing:.08em}.catalog-coming-soon span:last-child{font-size:.68rem;letter-spacing:.1em}}
+
     /* tipografía elegante y uniforme para todos los nombres visibles de Afterstore */
     .brand,
     .hero-brand,
@@ -998,6 +1007,7 @@
         </div>
         <h2 class="section-title">Categorías principales</h2>
         <div class="category-grid"><button class="category-tile" data-category-type="platform" id="roblox-category" data-official-key="roblox" type="button" aria-controls="categoria-roblox" aria-expanded="false" aria-pressed="false"><span class="category-badge">Popular</span><span class="category-label">Plataforma</span><img loading="lazy" decoding="async" class="roblox-category-logo" src="assets/images/robloxlogo1.png" alt="Roblox"><span id="roblox-category-hint">Ver los 22 paquetes <b>↗</b></span></button><section id="more-categories-panel" class="more-categories-panel" aria-label="Nuevas categorías"><h2 class="section-title">Nuevas categorías</h2><div class="more-categories-grid"><button type="button" class="more-category-card category-tile" data-category-route="categoria-vbucks"><span class="category-badge">Moneda virtual</span><span class="category-label">Fortnite</span><strong>V-Bucks</strong><span>Moneda del juego</span></button><button type="button" class="more-category-card category-tile" data-category-route="categoria-minecoins"><span class="category-badge">Moneda virtual</span><span class="category-label">Minecraft</span><strong>Minecoins</strong><span>Moneda del juego</span></button><button type="button" class="more-category-card category-tile" data-category-route="categoria-genesis-crystals"><span class="category-badge">Moneda virtual</span><span class="category-label">Genshin Impact</span><strong>Genesis Crystals</strong><span>Moneda del juego</span></button><button type="button" class="more-category-card category-tile" data-category-route="categoria-fc-points"><span class="category-badge">Moneda virtual</span><span class="category-label">EA Sports FC</span><strong>FC Points</strong><span>Moneda del juego</span></button></div></section></div>
+        <div class="catalog-coming-soon" role="note" aria-label="Más categorías pronto"><span class="coming-soon-spark" aria-hidden="true">✦ · ✧ · ✦</span><strong>MÁS CATEGORÍAS PRONTO</strong><span>Nuevas opciones llegarán próximamente</span></div>
       </div>
 
 
