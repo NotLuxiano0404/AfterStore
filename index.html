@@ -984,6 +984,21 @@
     .loader-wordmark{text-indent:.09em}
 
 
+
+    /* ampliar los logotipos de Fortnite y Minecraft sin alterar las demás tarjetas */
+    #vbucks-category .category-tile-logo,
+    #minecoins-category .category-tile-logo{
+      width:min(260px,92%);
+      height:78px;
+    }
+    @media(max-width:600px){
+      #vbucks-category .category-tile-logo,
+      #minecoins-category .category-tile-logo{
+        width:min(225px,94%);
+        height:68px;
+      }
+    }
+
     /* alinear la composición de las nuevas categorías con la tarjeta de Roblox */
     .more-category-card{
       padding:22px;
