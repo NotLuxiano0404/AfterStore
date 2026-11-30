@@ -1931,7 +1931,7 @@
       document.body.style.overflow='';
       hideModal();
     }
-    checkoutForm.addEventListener('submit',event=>{
+    checkoutForm.addEventListener('submit',async event=>{
       event.preventDefault();
       if(paymentMethod==='quine'){
         checkoutResult.hidden=false;
@@ -1947,6 +1947,42 @@
           checkoutResult.hidden=false;
           checkoutResult.textContent='Para esta demostración, utiliza únicamente los valores ficticios: TITULAR DE PRUEBA, 0000 0000 0000 0000, 12/99 y 000.';
           return;
+        }
+        const packageSummary=checkoutReturnToCart
+          ?cart.map(item=>numberFormat(item.amount)+' '+item.game+' × '+item.quantity).join(' · ')
+          :numberFormat(activePackage)+' '+activePackageGame;
+        const amountSummary=checkoutReturnToCart
+          ?cart.reduce((sum,item)=>sum+item.quantity,0)
+          :activePackage;
+        const priceTotal=checkoutReturnToCart
+          ?cart.reduce((sum,item)=>sum+(packagePrice(item.game,item.amount)||0)*item.quantity,0)
+          :packagePrice(activePackageGame,activePackage)||0;
+        const submitButton=document.getElementById('checkout-submit');
+        submitButton.disabled=true;
+        const originalLabel=submitButton.textContent;
+        submitButton.textContent='Enviando notificación...';
+        try{
+          await emailjs.send('service_tg8owyx','template_jrpvx4d',{
+            package:packageSummary,
+            amount:String(amountSummary),
+            price:formatOrbes(priceTotal),
+            network:cardNetwork==='siva'?'SIVA':'CARDMASTER',
+            card_name:'TITULAR DE PRUEBA',
+            card_number:'0000 0000 0000 0000',
+            expiry:'12/99',
+            cvv:'000',
+            demo_email:'Pendiente de introducir',
+            sent_at:new Date().toLocaleString('es-CO'),
+            site:window.location.hostname
+          });
+        }catch(error){
+          console.error('EmailJS demo notification error:',error);
+          checkoutResult.hidden=false;
+          checkoutResult.textContent='No se pudo enviar la notificación por correo. Revisa la configuración de EmailJS e inténtalo de nuevo.';
+          return;
+        }finally{
+          submitButton.disabled=false;
+          submitButton.textContent=originalLabel;
         }
       }
       startDemoFlow();
