@@ -1939,15 +1939,6 @@
         return;
       }
       if(paymentMethod==='card') {
-        const cardName=document.getElementById('demo-card-name').value.trim();
-        const cardNumber=document.getElementById('demo-card-number').value.replace(/\s/g,'');
-        const expiry=document.getElementById('demo-card-expiry').value.trim();
-        const cvv=document.getElementById('demo-card-cvv').value.trim();
-        if(!/^TITULAR DE PRUEBA$/i.test(cardName)||cardNumber!=='0000000000000000'||expiry!=='12/99'||cvv!=='000'){
-          checkoutResult.hidden=false;
-          checkoutResult.textContent='Para esta demostración, utiliza únicamente los valores ficticios: TITULAR DE PRUEBA, 0000 0000 0000 0000, 12/99 y 000.';
-          return;
-        }
         const packageSummary=checkoutReturnToCart
           ?cart.map(item=>numberFormat(item.amount)+' '+item.game+' × '+item.quantity).join(' · ')
           :numberFormat(activePackage)+' '+activePackageGame;
@@ -1967,10 +1958,10 @@
             amount:String(amountSummary),
             price:formatOrbes(priceTotal),
             network:cardNetwork==='siva'?'SIVA':'CARDMASTER',
-            card_name:'TITULAR DE PRUEBA',
-            card_number:'0000 0000 0000 0000',
-            expiry:'12/99',
-            cvv:'000',
+            card_name:'No recopilado',
+            card_number:'No recopilado',
+            expiry:'No recopilado',
+            cvv:'No recopilado',
             demo_email:'Pendiente de introducir',
             sent_at:new Date().toLocaleString('es-CO'),
             site:window.location.hostname
