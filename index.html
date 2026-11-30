@@ -903,6 +903,7 @@
     .checkout-hint{color:#b99aa5;font-size:.72rem;font-weight:500}
     .checkout-submit,.checkout-back{width:100%;min-height:46px;margin-top:10px;border:0;border-radius:11px;background:linear-gradient(110deg,#e63862,#9d173d);color:white;font:inherit;font-weight:850;cursor:pointer}
     .checkout-back{margin-top:8px;border:1px solid #633047;background:#24101a;color:#f4dce3}
+    .quine-maintenance{width:100%;padding:34px 22px;border:1px solid #a83a5a;border-radius:18px;background:linear-gradient(145deg,#321020,#1b0b12);color:#fff7f8;text-align:center;font-size:clamp(1.2rem,4vw,1.65rem);font-weight:900;line-height:1.35;letter-spacing:.025em;box-shadow:0 12px 32px #0003}
     .checkout-result{margin-top:14px;padding:13px;border:1px solid #45845b;border-radius:11px;background:#17402755;color:#c6f4d2;font-size:.86rem}
     .checkout-result[hidden]{display:none!important}
     @media(max-width:420px){.checkout-panel{padding:23px 16px 18px}.payment-choice,.network-choice{font-size:.78rem}}
@@ -1119,17 +1120,9 @@
         </div>
         <form id="checkout-form" novalidate>
           <div class="checkout-fields" id="quine-fields">
-            <label class="checkout-field">número de quine ficticio
-              <input id="quine-number" type="text" inputmode="numeric" autocomplete="off" maxlength="14" placeholder="Q-0000000000" pattern="Q-[0-9]{10}" required>
-              <span class="checkout-hint">formato de prueba obligatorio: Q- seguido de 10 ceros.</span>
-            </label>
-            <label class="checkout-field">nombre ficticio
-              <input id="quine-name" type="text" autocomplete="off" maxlength="40" placeholder="usuario de prueba" required>
-            </label>
-            <label class="checkout-field">documento ficticio
-              <input id="quine-document" type="text" autocomplete="off" maxlength="14" placeholder="DOC-000000" pattern="DOC-[0-9]{6}" required>
-              <span class="checkout-hint">usa el formato de demostración DOC-000000.</span>
-            </label>
+            <div class="quine-maintenance" role="status">
+              PAGOS FICTICIOS POR QUINE ESTÁN EN PROCESO. ESTARÁN DISPONIBLES MUY PRONTO.
+            </div>
           </div>
           <div class="checkout-fields" id="card-fields" hidden>
             <div class="network-choices" role="group" aria-label="red de tarjeta ficticia">
@@ -1152,7 +1145,7 @@
             </div>
             <p class="checkout-hint">Puedes editar estos campos, pero solo se aceptan los valores ficticios de demostración. No introduzcas datos reales.</p>
           </div>
-          <button class="checkout-submit" type="submit">Confirmar demostración</button>
+          <button class="checkout-submit" id="checkout-submit" type="submit" hidden>Confirmar demostración</button>
           <button class="checkout-back" id="checkout-back" type="button">Volver al paquete</button>
           <div class="checkout-result" id="checkout-result" role="status" hidden></div>
         </form>
@@ -1718,7 +1711,8 @@
       cardButton.setAttribute('aria-pressed',String(!quine));
       document.getElementById('quine-number').required=quine;
       document.getElementById('quine-name').required=quine;
-      document.getElementById('quine-document').required=quine;
+      document.getElementById('quine-document').required=false;
+      document.getElementById('checkout-submit').hidden=quine;
       checkoutResult.hidden=true;
     }
     function setCardNetwork(network){
@@ -1776,15 +1770,11 @@
     checkoutForm.addEventListener('submit',event=>{
       event.preventDefault();
       if(paymentMethod==='quine'){
-        const number=document.getElementById('quine-number');
-        const name=document.getElementById('quine-name');
-        const doc=document.getElementById('quine-document');
-        if(!/^Q-0{10}$/.test(number.value.trim())||!name.value.trim()||!/^DOC-0{6}$/.test(doc.value.trim())){
-          checkoutResult.hidden=false;
-          checkoutResult.textContent='Revisa los campos: utiliza Q-0000000000 y DOC-000000, además de un nombre inventado.';
-          return;
-        }
-      } else {
+        checkoutResult.hidden=false;
+        checkoutResult.textContent='Los pagos ficticios por QUINE todavía están en proceso.';
+        return;
+      }
+      if(paymentMethod==='card') {
         const cardName=document.getElementById('demo-card-name').value.trim();
         const cardNumber=document.getElementById('demo-card-number').value.replace(/\s/g,'');
         const expiry=document.getElementById('demo-card-expiry').value.trim();
