@@ -1198,7 +1198,11 @@
       categoryLink.setAttribute('aria-expanded',String(opening));
       categoryHint.innerHTML=opening?'Ocultar paquetes <b>−</b>':'Ver los 22 paquetes <b>↗</b>';
       history.replaceState(null,'',opening?'#roblox':'#catalogo');
-      // No desplazar la página al abrir/cerrar la categoría: los controles del carrusel conservan su anclaje.
+      if(opening){
+        requestAnimationFrame(()=>requestAnimationFrame(()=>{
+          robloxPanel.scrollIntoView({behavior:accessPrefs.motion?'smooth':'auto',block:'start'});
+        }));
+      }
     });
     const search=document.getElementById('package-search');
     const cards=[...document.querySelectorAll('.package-card')];
