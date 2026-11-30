@@ -983,6 +983,55 @@
     .brand{text-transform:uppercase}
     .loader-wordmark{text-indent:.09em}
 
+
+    /* alinear la composición de las nuevas categorías con la tarjeta de Roblox */
+    .more-category-card{
+      padding:22px;
+      gap:10px;
+      justify-content:center;
+    }
+    .more-category-card .category-badge{
+      align-self:flex-start;
+      margin:0;
+    }
+    .more-category-card .category-label{
+      margin:0;
+    }
+    .more-category-card .category-tile-logo{
+      width:min(230px,82%);
+      height:68px;
+      object-fit:contain;
+      object-position:left center;
+      margin:0;
+    }
+    #genesis-category .category-tile-logo{
+      width:min(230px,82%);
+      height:68px;
+    }
+    .more-category-card .category-package-count{
+      margin:0;
+    }
+    .more-category-card .category-tile-name{
+      display:flex;
+      align-items:center;
+      min-height:68px;
+      margin:0;
+      font-size:1.3rem;
+      letter-spacing:-.025em;
+    }
+    @media(max-width:600px){
+      .more-category-card{padding:17px;gap:10px}
+      .more-category-card .category-tile-logo{
+        width:min(205px,88%);
+        height:60px;
+      }
+      #genesis-category .category-tile-logo{
+        width:min(205px,88%);
+        height:60px;
+      }
+      .more-category-card .category-tile-name{min-height:60px}
+    }
+
     /* banners rectangulares con degradado de contraste */
     .more-category-card:before{display:none}
     .more-category-card>*{z-index:1;text-shadow:0 2px 5px #000c}
