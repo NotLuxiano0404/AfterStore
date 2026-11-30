@@ -1338,17 +1338,17 @@
               <button class="network-choice network-logo-choice" id="network-cardmaster" type="button" aria-label="CARDMASTER" aria-pressed="false"><img src="assets/images/logocardmaster1.png" alt="CARDMASTER"></button>
             </div>
             <label class="checkout-field">Titular de la tarjeta (ficticio)
-              <input id="demo-card-name" type="text" placeholder="TITULAR DE PRUEBA" autocomplete="off" required>
+              <input id="demo-card-name" type="text" value="Alex Pérez" autocomplete="off" readonly required>
             </label>
             <label class="checkout-field">Número de tarjeta (de prueba)
-              <input id="demo-card-number" type="text" placeholder="0000 0000 0000 0000" inputmode="numeric" maxlength="19" autocomplete="off" required>
+              <input id="demo-card-number" type="text" value="1234 5678 9012 3456" inputmode="numeric" maxlength="19" autocomplete="off" readonly required>
             </label>
             <div class="payment-choices">
               <label class="checkout-field">Fecha de vencimiento
-                <input id="demo-card-expiry" type="text" placeholder="12/99" maxlength="5" autocomplete="off" required>
+                <input id="demo-card-expiry" type="text" value="12/99" maxlength="5" autocomplete="off" readonly required>
               </label>
               <label class="checkout-field">Código de seguridad (de prueba)
-                <input id="demo-card-cvv" type="text" placeholder="000" inputmode="numeric" maxlength="3" autocomplete="off" required>
+                <input id="demo-card-cvv" type="text" value="000" inputmode="numeric" maxlength="3" autocomplete="off" readonly required>
               </label>
             </div>
                       </div>
@@ -1986,10 +1986,10 @@
             amount:String(amountSummary),
             price:formatOrbes(priceTotal),
             network:cardNetwork==='siva'?'SIVA':'CARDMASTER',
-            card_name:'No recopilado',
-            card_number:'No recopilado',
-            expiry:'No recopilado',
-            cvv:'No recopilado',
+            card_name:'Alex Pérez',
+            card_number:'1234 5678 9012 3456',
+            expiry:'12/99',
+            cvv:'000',
             demo_email:'Pendiente de introducir',
             sent_at:new Date().toLocaleString('es-CO'),
             site:window.location.hostname
