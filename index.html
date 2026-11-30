@@ -1257,8 +1257,8 @@
     // carga visual breve; no bloquea la navegación si el evento load ya ocurrió
     const appLoader=document.getElementById('app-loader');
     const finishLoader=()=>{if(appLoader)appLoader.classList.add('is-done');};
-    if(document.readyState==='complete')setTimeout(finishLoader,250);
-    else window.addEventListener('load',()=>setTimeout(finishLoader,250),{once:true});
+    if(document.readyState==='complete')setTimeout(finishLoader,5000);
+    else window.addEventListener('load',()=>setTimeout(finishLoader,5000),{once:true});
 
 
     // herramientas de accesibilidad: ajustes locales del navegador
