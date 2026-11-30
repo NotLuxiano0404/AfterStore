@@ -1463,10 +1463,26 @@
       categoryEmpty.hidden=true;
     });
 
+    let categoryLoading=false;
+    function loadCategory(route){
+      if(categoryLoading)return;
+      categoryLoading=true;
+      const loaderCaption=appLoader.querySelector('.loader-caption');
+      loaderCaption.textContent='cargando categoría';
+      appLoader.classList.remove('is-done');
+      window.setTimeout(()=>{
+        showRoute(route);
+        appLoader.classList.add('is-done');
+        window.setTimeout(()=>{
+          loaderCaption.textContent='preparando tu espacio';
+          categoryLoading=false;
+        },350);
+      },3000);
+    }
     const categoryLink=document.getElementById('roblox-category');
-    categoryLink.addEventListener('click',()=>showRoute('categoria-roblox'));
+    categoryLink.addEventListener('click',()=>loadCategory('categoria-roblox'));
     document.querySelectorAll('[data-category-route]').forEach(tile=>{
-      tile.addEventListener('click',()=>showRoute(tile.dataset.categoryRoute));
+      tile.addEventListener('click',()=>loadCategory(tile.dataset.categoryRoute));
     });
     const search=document.getElementById('package-search');
     const cards=[...document.querySelectorAll('.package-card')];
