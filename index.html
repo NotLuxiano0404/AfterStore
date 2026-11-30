@@ -600,7 +600,7 @@
     .catalog-page-arrow{width:42px;height:42px;display:grid;place-items:center;border:1px solid #633047;border-radius:50%;background:#21101a;color:#fff;font-size:1.2rem;cursor:pointer;transition:background .2s,border-color .2s,transform .2s}
     .catalog-page-arrow:hover:not(:disabled){background:#5a1832;border-color:#ff91aa;transform:scale(1.06)}
     .catalog-page-arrow:disabled{opacity:.3;cursor:not-allowed}
-    .catalog-page-dots{display:grid;grid-template-columns:repeat(4,27px);align-items:center;justify-items:center;justify-content:center;gap:0;width:108px;min-width:108px;height:30px;flex:0 0 108px}
+    .catalog-page-dots{display:grid;grid-template-columns:repeat(3,27px);align-items:center;justify-items:center;justify-content:center;gap:0;width:108px;min-width:108px;height:30px;flex:0 0 108px}
     .catalog-page-dot{width:9px;height:9px;padding:0;border:0;border-radius:99px;background:#754054;cursor:pointer;transition:width .32s ease,background .32s ease,transform .32s ease}
     .catalog-page-dot[aria-current="page"]{width:27px;background:#ff7898;box-shadow:0 0 14px #ff789866}
     .catalog-page-dot:active{transform:scale(.88)}
@@ -694,15 +694,7 @@
           <section class="feature-panel"><h3>Tu espacio</h3><p>Guarda referencias y vuelve rápidamente a lo que ya consultaste. Esta información se conserva solo en este dispositivo.</p><div class="feature-actions"><button class="feature-action" type="button" id="clear-recent">Limpiar vistos</button></div></section>
         </div>
           </section>
-          <section class="catalog-page" aria-label="Página 3: novedades e información oficial">
-        <section class="updates-section" id="info-oficial"><span class="kicker">Fuentes verificadas</span><h2>Centro de información oficial</h2><p style="color:#c9aeb6">Selecciona el juego o plataforma del catálogo para consultar sus canales oficiales. Al abrirlos, saldrás de Afterstore.</p>
-          <label class="official-selector-label" for="official-category-select">Categoría seleccionada</label>
-          <select class="official-selector" id="official-category-select"><option value="">Selecciona una categoría</option></select>
-          <p class="official-current" id="official-current" aria-live="polite">Elige una categoría para mostrar su información oficial.</p>
-          <div class="official-links" id="official-links"></div>
-        </section>
-          </section>
-          <section class="catalog-page" aria-label="Página 4: ayuda y sugerencias">
+          <section class="catalog-page" aria-label="Página 3: ayuda y sugerencias">
         <section class="suggestions-section" id="sugerencias"><span class="kicker">Tu opinión</span><h2>Enviar una sugerencia</h2><p style="color:#c9aeb6;font-size:.88rem">Escribe una idea para mejorar Afterstore. Se enviará por correo para revisar tu sugerencia. No incluyas contraseñas, datos personales ni información privada.</p>
           <form class="suggestion-form" id="suggestion-form"><textarea id="suggestion-text" name="suggestion" maxlength="500" placeholder="¿Qué te gustaría ver en Afterstore?" required></textarea><div class="feature-actions"><button class="feature-action" id="suggestion-submit" type="submit">Enviar sugerencia</button></div><div class="suggestion-status" id="suggestion-status" role="status" aria-live="polite"></div></form>
         </section>
@@ -713,7 +705,7 @@
         <button type="button" class="catalog-page-arrow" id="catalog-page-prev" aria-label="Página anterior" disabled>←</button>
         <div class="catalog-page-dots" id="catalog-page-dots" role="group" aria-label="Seleccionar página"></div>
         <button type="button" class="catalog-page-arrow" id="catalog-page-next" aria-label="Página siguiente">→</button>
-        <span class="catalog-page-status" id="catalog-page-status" aria-live="polite">1 de 4</span>
+        <span class="catalog-page-status" id="catalog-page-status" aria-live="polite">1 de 3</span>
       </div>
       <section class="details-panel" id="detalles" hidden aria-labelledby="details-title">
         <div class="details-inner">
@@ -741,6 +733,17 @@
           <details class="faq-item"><summary>¿Cómo se actualiza el catálogo?</summary><p>Las novedades aparecen cuando se publica una nueva versión del sitio.</p></details>
           <details class="faq-item"><summary>¿Dónde puedo consultar opciones autorizadas?</summary><p>Consulta directamente los canales oficiales de cada plataforma.</p></details>
         </section>
+        </div>
+      </section>
+      <section class="details-panel official-panel" id="info-oficial" hidden aria-labelledby="official-title">
+        <div class="details-inner">
+          <span class="kicker">fuentes verificadas</span>
+          <h2 id="official-title">centro de información oficial.</h2>
+          <p style="color:#c9aeb6;text-align:center">Selecciona el juego o plataforma para consultar sus canales oficiales. Al abrirlos, saldrás de Afterstore.</p>
+          <label class="official-selector-label" for="official-category-select">Categoría seleccionada</label>
+          <select class="official-selector" id="official-category-select"><option value="">Selecciona una categoría</option></select>
+          <p class="official-current" id="official-current" aria-live="polite">Elige una categoría para mostrar su información oficial.</p>
+          <div class="official-links" id="official-links"></div>
         </div>
       </section>
     </section>
@@ -974,6 +977,7 @@
       intro.hidden=true;
       catalog.hidden=false;
       detailsPanel.hidden=true;
+      officialPanel.hidden=true;
       requestAnimationFrame(equalizeCatalogPages);
       history.replaceState(null,'','#catalogo');
       catalog.scrollIntoView({behavior:'smooth',block:'start'});
@@ -1002,12 +1006,14 @@
     });
 
     const detailsPanel=document.getElementById('detalles');
+    const officialPanel=document.getElementById('info-oficial');
     links.querySelectorAll('a[href="#detalles"],a[href="#novedades"],a[href="#preguntas-frecuentes"]').forEach(link=>{
       link.addEventListener('click',event=>{
         event.preventDefault();
         showCatalog();
         document.getElementById('roblox').hidden=true;
         document.getElementById('roblox-category').setAttribute('aria-expanded','false');
+        officialPanel.hidden=true;
         detailsPanel.hidden=false;
         const targetId=link.getAttribute('href').slice(1);
         history.replaceState(null,'','#'+targetId);
@@ -1020,20 +1026,36 @@
     document.getElementById('catalog-back').addEventListener('click',()=>{
       detailsPanel.hidden=true;
     });
+    document.getElementById('official-back')?.addEventListener('click',()=>{
+      officialPanel.hidden=true;
+      history.replaceState(null,'','#catalogo');
+      catalog.scrollIntoView({behavior:'smooth',block:'start'});
+    });
 
 
 
-    links.querySelectorAll('a[href="#favoritos"],a[href="#info-oficial"]').forEach(link=>{
+    links.querySelectorAll('a[href="#favoritos"]').forEach(link=>{
       link.addEventListener('click',event=>{
         event.preventDefault();
         showCatalog();
         detailsPanel.hidden=true;
+        officialPanel.hidden=true;
         robloxPanel.hidden=true;
         categoryLink.setAttribute('aria-expanded','false');
-        const href=link.getAttribute('href');
-        if(href==='#favoritos')goToCatalogPage(1);
-        else if(href==='#info-oficial')goToCatalogPage(2);
+        goToCatalogPage(1);
         catalogViewport.scrollIntoView({behavior:'smooth',block:'start'});
+      });
+    });
+    links.querySelectorAll('a[href="#info-oficial"]').forEach(link=>{
+      link.addEventListener('click',event=>{
+        event.preventDefault();
+        showCatalog();
+        detailsPanel.hidden=true;
+        officialPanel.hidden=false;
+        robloxPanel.hidden=true;
+        categoryLink.setAttribute('aria-expanded','false');
+        history.replaceState(null,'','#info-oficial');
+        requestAnimationFrame(()=>officialPanel.scrollIntoView({behavior:'smooth',block:'start'}));
       });
     });
 
