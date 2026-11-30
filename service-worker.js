@@ -1,5 +1,5 @@
-const CACHE_NAME="afterstore-pwa-v2";
-const CORE=["./","./index.html","./manifest.webmanifest","./offline.html","./assets/icons/afterstore-app.svg","./assets/images/afterstorelogo1.png"];
+const CACHE_NAME="afterstore-pwa-v3";
+const CORE=["./","./index.html","./manifest.webmanifest","./offline.html","./assets/icons/afterstore-app.svg","./assets/images/afterstorelogo1.png","./assets/icons/afterstorelogo1-app.svg"];
 self.addEventListener("install",event=>{event.waitUntil(caches.open(CACHE_NAME).then(cache=>cache.addAll(CORE)).then(()=>self.skipWaiting()));});
 self.addEventListener("activate",event=>{event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(key=>key.startsWith("afterstore-pwa-")&&key!==CACHE_NAME).map(key=>caches.delete(key)))).then(()=>self.clients.claim()));});
 self.addEventListener("fetch",event=>{
