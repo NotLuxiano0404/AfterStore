@@ -835,6 +835,14 @@
     .cart-count{display:grid;place-items:center;min-width:19px;height:19px;padding:0 5px;border-radius:99px;background:#e63862;color:white;font-size:.68rem;line-height:1}
     .add-to-cart{width:100%;display:flex;align-items:center;justify-content:center;gap:9px;margin-top:12px;padding:13px 16px;border:0;border-radius:12px;background:linear-gradient(110deg,#e63862,#9d173d);color:white;font:inherit;font-weight:850;cursor:pointer;box-shadow:0 8px 22px #d3264f30}
     .add-to-cart:hover{filter:brightness(1.12)}
+    .add-to-cart:disabled{cursor:wait;filter:none;opacity:.9}
+    .add-to-cart.is-loading svg{display:none}
+    .add-to-cart-loading{min-width:28px;display:inline-block;letter-spacing:.2em;animation:cart-dots-pulse .8s ease-in-out infinite}
+    @keyframes cart-dots-pulse{0%,100%{opacity:.35;transform:translateY(0)}50%{opacity:1;transform:translateY(-2px)}}
+    .cart-added-toast{position:fixed;top:22px;left:50%;z-index:120;transform:translate(-50%,-12px);padding:13px 20px;border:1px solid #55d98a;border-radius:12px;background:linear-gradient(135deg,#17683c,#104b30);color:#f0fff5;font-size:.84rem;font-weight:900;letter-spacing:.045em;box-shadow:0 12px 35px #0007,0 0 24px #39c87835;opacity:0;pointer-events:none;transition:opacity .25s ease,transform .25s ease;white-space:nowrap}
+    .cart-added-toast.is-visible{opacity:1;transform:translate(-50%,0)}
+    .cart-added-toast[hidden]{display:none!important}
+    @media(prefers-reduced-motion:reduce){.add-to-cart-loading{animation:none}.cart-added-toast{transition:none}}
     .cart-backdrop{position:fixed;inset:0;z-index:90;display:flex;justify-content:flex-end;background:#080307c9;backdrop-filter:blur(5px)}
     .cart-backdrop[hidden]{display:none!important}
     .cart-panel{width:min(100%,430px);height:100%;display:flex;flex-direction:column;padding:25px 22px 20px;border-left:1px solid #71324b;background:radial-gradient(circle at 80% 0%,#461329,#1a0a11 48%);box-shadow:-20px 0 70px #0008;overflow:hidden}
@@ -1147,11 +1155,12 @@
         <div class="modal-detail"><span>Estado</span><strong class="demo-status">Solo demostración</strong></div>
         <button class="add-to-cart" id="add-to-cart" type="button">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2l2.1 10.1a2 2 0 0 0 2 1.6h8.8a2 2 0 0 0 1.9-1.4L22 8H6"/><path d="M9 19.5a1 1 0 1 0 0 .01M18 19.5a1 1 0 1 0 0 .01"/></svg>
-          Añadir al carrito
+          <span id="add-to-cart-label">Añadir al carrito</span>
         </button>
         <button class="add-to-cart" id="checkout-next" type="button">Siguiente</button>
       </section>
     </div>
+    <div class="cart-added-toast" id="cart-added-toast" role="status" aria-live="polite" hidden>¡AÑADIDO AL CARRITO!</div>
     <div class="checkout-backdrop" id="checkout-backdrop" hidden>
       <section class="checkout-panel" role="dialog" aria-modal="true" aria-labelledby="checkout-title">
         <button class="checkout-close" id="checkout-close" type="button" aria-label="Cerrar formulario">×</button>
@@ -1588,16 +1597,38 @@
       document.getElementById('modal-description').textContent='Ficha demostrativa del paquete de '+numberFormat(amount)+' Robux. Aquí se mostrarían sus características y condiciones cuando exista una oferta autorizada.';
       modal.hidden=false;document.body.style.overflow='hidden';closeModal.focus();updateSuggestions();
     }
-    document.getElementById('add-to-cart').addEventListener('click',()=>{
-      if(!activePackage)return;
+    const addButton=document.getElementById('add-to-cart');
+    const addButtonLabel=document.getElementById('add-to-cart-label');
+    const cartAddedToast=document.getElementById('cart-added-toast');
+    let cartToastTimer=null;
+    addButton.addEventListener('click',()=>{
+      if(!activePackage||addButton.disabled)return;
       const existing=cart.find(item=>item.amount===activePackage);
       if(existing)existing.quantity++;
       else cart.push({amount:activePackage,quantity:1});
       saveCart();
       renderCart();
-      const addButton=document.getElementById('add-to-cart');
-      addButton.textContent='Añadido al carrito';
-      window.setTimeout(()=>{addButton.textContent='añadir al carrito';},1400);
+      addButton.disabled=true;
+      addButton.classList.add('is-loading');
+      addButton.setAttribute('aria-busy','true');
+      addButtonLabel.textContent='...';
+      addButtonLabel.classList.add('add-to-cart-loading');
+      cartAddedToast.hidden=true;
+      cartAddedToast.classList.remove('is-visible');
+      window.clearTimeout(cartToastTimer);
+      window.setTimeout(()=>{
+        addButtonLabel.textContent='Añadir al carrito';
+        addButtonLabel.classList.remove('add-to-cart-loading');
+        addButton.classList.remove('is-loading');
+        addButton.removeAttribute('aria-busy');
+        addButton.disabled=false;
+        cartAddedToast.hidden=false;
+        window.requestAnimationFrame(()=>cartAddedToast.classList.add('is-visible'));
+        cartToastTimer=window.setTimeout(()=>{
+          cartAddedToast.classList.remove('is-visible');
+          window.setTimeout(()=>{cartAddedToast.hidden=true;},260);
+        },2400);
+      },2000);
     });
 
     const checkoutBackdrop=document.getElementById('checkout-backdrop');
