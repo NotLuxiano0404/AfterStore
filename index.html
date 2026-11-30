@@ -1500,13 +1500,19 @@
     const cartCountNode=document.getElementById('cart-count');
     const cartSummaryNode=document.getElementById('cart-summary');
     const cartNext=document.getElementById('cart-next');
-    const cart=[];
+    const cartClear=document.getElementById('cart-clear');
+    const cartStorageKey='afterstore-cart';
+    const availableCartAmounts=new Set(cards.map(card=>Number(card.dataset.amount)));
+    const storedCart=safeRead(cartStorageKey,[]);
+    const cart=Array.isArray(storedCart)?storedCart.filter(item=>item&&availableCartAmounts.has(Number(item.amount))&&Number.isSafeInteger(item.quantity)&&item.quantity>0).map(item=>({amount:Number(item.amount),quantity:item.quantity})):[];
+    const saveCart=()=>safeWrite(cartStorageKey,cart);
     const cartNumberFormat=n=>Number(n).toLocaleString('es-CO');
     function renderCart(){
       const total=cart.reduce((sum,item)=>sum+item.quantity,0);
       cartCountNode.textContent=String(total);
       cartSummaryNode.textContent=total+' '+(total===1?'artículo':'artículos');
       cartNext.disabled=total===0;
+      cartClear.disabled=total===0;
       cartItemsNode.replaceChildren();
       if(!cart.length){
         const emptyMessage=document.createElement('p');
@@ -1548,7 +1554,11 @@
     cartTrigger.addEventListener('click',openCart);
     cartClose.addEventListener('click',closeCart);
     cartBackdrop.addEventListener('click',event=>{if(event.target===cartBackdrop)closeCart();});
-    // el botón "vaciar carrito" se muestra, pero no ejecuta ninguna acción.
+    cartClear.addEventListener('click',()=>{
+      cart.length=0;
+      saveCart();
+      renderCart();
+    });
     renderCart();
     const interest={};
     const numberFormat=n=>Number(n).toLocaleString('es-CO');
@@ -1583,6 +1593,7 @@
       const existing=cart.find(item=>item.amount===activePackage);
       if(existing)existing.quantity++;
       else cart.push({amount:activePackage,quantity:1});
+      saveCart();
       renderCart();
       const addButton=document.getElementById('add-to-cart');
       addButton.textContent='Añadido al carrito';
@@ -1681,6 +1692,7 @@
       demoFlow.hidden=true;
       if(checkoutReturnToCart){
         cart.length=0;
+        saveCart();
         renderCart();
         checkoutReturnToCart=false;
       }
