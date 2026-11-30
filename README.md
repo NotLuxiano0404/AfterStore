@@ -4,12 +4,11 @@ sitio web responsive de afterstore, desarrollado con html, css y javascript. pre
 
 ## publicación actual
 
-- **versión de publicación:** v8.9
-- **despliegues registrados:** 80, según el contador de Cloudflare Pages.
+- **versión de publicación:** v9.1
 - **sitio:** https://afterstore.pages.dev/
 - **repositorio:** https://github.com/NotLuxiano0404/AfterStore
 
-la numeración v8.9 refleja el total de despliegues indicado por el contador. no significa que existan 80 funcionalidades distintas. consulta [VERSIONS](./VERSIONS) para el historial y las notas sobre despliegues sin cambios de código identificables.
+la versión actual registrada del proyecto es v9.1. consulta [VERSIONS](./VERSIONS) para el historial completo.
 
 ## funcionalidades
 
