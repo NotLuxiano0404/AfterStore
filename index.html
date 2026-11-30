@@ -1372,11 +1372,11 @@
         </div>
         <div id="demo-stage-email" hidden>
           <span class="modal-kicker">Siguiente paso</span>
-          <h2>Introduce el correo electrónico ficticio al que quieres que llegue el producto ficticio.</h2>
-          <p>Utiliza únicamente una dirección de prueba terminada en <strong>@example.test</strong>. No introduzcas tu correo personal.</p>
+          <h2>Escribe cualquier texto para continuar con la demostración.</h2>
+          <p>No necesitas escribir una dirección de correo electrónico. Puedes introducir cualquier texto, por ejemplo: HOLA.</p>
           <form class="demo-email-form" id="demo-email-form" novalidate>
             <label for="demo-email">Correo electrónico ficticio</label>
-            <input id="demo-email" type="email" autocomplete="off" placeholder="usuario@example.test" required>
+            <input id="demo-email" type="text" autocomplete="off" placeholder="HOLA" required>
             <span class="demo-flow-error" id="demo-email-error" role="alert"></span>
             <button type="submit">Siguiente</button>
           </form>
@@ -2009,9 +2009,9 @@
     });
     demoEmailForm.addEventListener('submit',event=>{
       event.preventDefault();
-      const address=demoEmail.value.trim().toLowerCase();
-      if(!/^[a-z0-9._%+-]+@example\.test$/.test(address)){
-        demoEmailError.textContent='Introduce un correo de prueba válido que termine en @example.test.';
+      const address=demoEmail.value.trim();
+      if(!address){
+        demoEmailError.textContent='Escribe cualquier texto para continuar.';
         demoEmail.focus();
         return;
       }
